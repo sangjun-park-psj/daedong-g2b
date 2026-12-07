@@ -264,6 +264,19 @@ header.site{
 .btn-dark{background:var(--teal);color:#fff}
 .btn-dark:hover{background:var(--teal-2)}
 .hero-note{margin-top:16px;font-size:13.5px;color:#A9C6CC}
+/* CTA 버튼 바로 아래 — 신뢰·리스크 제거 배지 */
+.cta-trust{
+  display:flex;gap:9px;align-items:flex-start;margin-top:12px;
+  padding:10px 14px;border-radius:11px;
+  background:rgba(232,163,61,.13);border:1px solid rgba(232,163,61,.46);
+  font-size:13.5px;line-height:1.62;font-weight:700;color:#F6E6C8;letter-spacing:-.2px;
+}
+.cta-trust .ck{flex:none;color:var(--amber);font-weight:900;line-height:1.5}
+.cta-trust b{color:#fff;font-weight:800}
+.cta-trust--light{background:var(--teal-3);border-color:#CBE1E6;color:#2C4A53}
+.cta-trust--light .ck{color:var(--teal-2)}
+.cta-trust--light b{color:var(--teal)}
+.hero .cta-trust{max-width:37em}
 
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px;max-width:520px}
 .stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px}
@@ -549,6 +562,10 @@ footer.site .meta{margin-top:12px;line-height:1.7}
         <a class="btn btn-primary" href="tel:01032031347">15분 무료 자격 진단 받기</a>
         <a class="btn btn-ghost" href="#package">100만 원 패키지 보기</a>
       </div>
+      <div class="cta-trust">
+        <span class="ck">✓</span>
+        <span><b>15분 무료 자격 진단</b> · 상담 후 미진행 시 <b>비용 0원</b> · 2006년 조달등록, 실제 낙찰 실적 <b>5건(6.46억 원)</b> 보유한 대표가 직접 자문</span>
+      </div>
       <p class="hero-note">전화 010-3203-1347 · 진단은 무료, 세팅 계약은 자격이 맞을 때만 진행합니다.</p>
 
       <div class="stats">
@@ -704,6 +721,10 @@ footer.site .meta{margin-top:12px;line-height:1.7}
           <li>업종·지역이 맞지 않으면 계약하지 않습니다</li>
         </ul>
         <a class="btn btn-dark" href="tel:01032031347">전화로 무료 진단 신청</a>
+        <div class="cta-trust cta-trust--light">
+          <span class="ck">✓</span>
+          <span>상담 후 미진행 시 <b>비용 0원</b> · 낙찰 실적 <b>5건(6.46억 원)</b> 보유 대표가 직접 진행</span>
+        </div>
         <p class="fine">계약 전에 가능·불가능을 먼저 말씀드립니다. 자격이 안 되는 경우 진단에서 끝내고 비용을 받지 않습니다.</p>
       </div>
     </div>
@@ -971,6 +992,10 @@ footer.site .meta{margin-top:12px;line-height:1.7}
       <h2>내 회사가 나라장터에서<br>입찰할 수 있는지, 15분이면 알 수 있습니다</h2>
       <p>사업자등록증의 업종과 직원 수, 지역만 말씀해 주시면 참가 가능한 공고 범위를 바로 짚어 드립니다.</p>
       <a class="btn btn-primary" href="tel:01032031347">010-3203-1347 로 전화하기</a>
+      <div class="cta-trust">
+        <span class="ck">✓</span>
+        <span><b>15분 무료 자격 진단</b> · 상담 후 미진행 시 <b>비용 0원</b> · 2006년 조달등록, 실제 낙찰 실적 <b>5건(6.46억 원)</b> 보유한 대표가 직접 자문</span>
+      </div>
     </div>
     <div class="contact-card">
       <div class="lab">무료 자격 진단 · 평일 상담</div>

@@ -1,4 +1,11 @@
 User-agent: *
 Allow: /
 
+# 네이버 검색 로봇(Yeti) 명시 허용
+User-agent: Yeti
+Allow: /
+
+User-agent: NaverBot
+Allow: /
+
 Sitemap: https://sangjun-park-psj.github.io/daedong-g2b/sitemap.xml

@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!--
+  ============================================================
+  (주)대동기업 · 공공입찰 세팅 연구소 — 나라장터 입찰 첫 세팅 안내 페이지
+  단일 HTML 파일 (외부 CDN·웹폰트 없이 동작)
+  ------------------------------------------------------------
+  · 자주 바꾸는 값은 아래 SITE_CONFIG 한 곳에서 수정합니다.
+  · 금액은 <section id="package"> 의 100만 원 표기, 전화번호는 tel: 링크 두 곳(상단·하단 CTA)에 있습니다.
+  · 카카오톡 오픈채팅은 개설 후 SITE_CONFIG.kakao 에 주소를 넣고,
+    본문의 <div id="kakao-slot"> 주석을 풀면 바로 연결됩니다.
+  ============================================================
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0C3B4A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="대동기업 입찰세팅">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="application-name" content="(주)대동기업 공공입찰 세팅 연구소">
+
+<title>나라장터 입찰 첫 세팅 100만 원 | (주)대동기업 공공입찰 세팅 연구소</title>
+<meta name="description" content="34년 업력 경비·건물위생관리 법인 (주)대동기업이 2022년부터 매년 나라장터 낙찰을 이어온 실전 방식으로, 건물위생관리업·건물시설유지관리업 입찰 첫 세팅을 100만 원 올인원으로 잡아 드립니다. 15분 무료 자격 진단부터.">
+<meta name="keywords" content="나라장터 입찰, 나라장터 등록, 건물위생관리업, 건물시설유지관리업, 청소용역 입찰, 시설관리용역 입찰, 적격심사, 입찰 세팅, 공공입찰 컨설팅, 대동기업, 포항 나라장터, 경북 나라장터">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://sangjun-park-psj.github.io/daedong-g2b/">
+<meta property="og:title" content="나라장터 입찰 첫 세팅 100만 원 | (주)대동기업 공공입찰 세팅 연구소">
+<meta property="og:description" content="34년 업력 법인 대표가 직접 잡아 주는 건물위생관리업·건물시설유지관리업 나라장터 입찰 첫 세팅. 등록·인증서·업종코드·적격심사 서류·첫 투찰 코칭까지 올인원 100만 원.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="(주)대동기업 공공입찰 세팅 연구소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://sangjun-park-psj.github.io/daedong-g2b/">
+<meta property="og:image" content="https://sangjun-park-psj.github.io/daedong-g2b/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="나라장터 입찰 첫 세팅 100만 원 | (주)대동기업">
+<meta name="twitter:description" content="건물위생관리업·건물시설유지관리업 나라장터 입찰 첫 세팅 올인원 자문. 15분 무료 자격 진단.">
+<meta name="twitter:image" content="https://sangjun-park-psj.github.io/daedong-g2b/og-image.png">
+
+<style>
+:root{
+  --ink:#12222B;
+  --ink-soft:#41535D;
+  --teal:#0C3B4A;
+  --teal-2:#12566A;
+  --teal-3:#E7F1F3;
+  --amber:#E8A33D;
+  --amber-soft:#FDF3E2;
+  --paper:#FFFFFF;
+  --paper-2:#F6F8F9;
+  --line:#DEE5E8;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(12,59,74,.08);
+  --max:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",sans-serif;
+  font-size:17px;line-height:1.72;-webkit-text-size-adjust:100%;
+  word-break:keep-all;
+}
+img{max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:8px;top:8px;background:#fff;padding:8px 12px;z-index:99}
+
+/* ---------- header ---------- */
+header.site{
+  position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);
+  backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line);
+}
+.site-inner{display:flex;align-items:center;gap:14px;height:66px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.brand-mark{
+  width:34px;height:34px;border-radius:9px;flex:none;
+  background:linear-gradient(150deg,var(--teal) 0%,var(--teal-2) 100%);
+  color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:-.5px;
+}
+.brand-txt{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.brand-txt b{font-size:15.5px;letter-spacing:-.3px;white-space:nowrap}
+.brand-txt span{font-size:11.5px;color:var(--ink-soft);letter-spacing:.2px;white-space:nowrap}
+.head-cta{
+  margin-left:auto;display:inline-flex;align-items:center;gap:8px;
+  background:var(--teal);color:#fff;text-decoration:none;font-weight:700;font-size:15px;
+  padding:11px 16px;border-radius:999px;white-space:nowrap;
+}
+.head-cta:hover{background:var(--teal-2)}
+.head-cta small{font-weight:500;opacity:.8;font-size:12px}
+
+/* ---------- hero ---------- */
+.hero{
+  background:
+    radial-gradient(1100px 420px at 82% -10%,rgba(232,163,61,.16),transparent 62%),
+    linear-gradient(180deg,#0C3B4A 0%,#0A3240 100%);
+  color:#fff;padding:64px 0 56px;position:relative;overflow:hidden;
+}
+.hero:after{
+  content:"";position:absolute;inset:auto 0 0 0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;
+  letter-spacing:.4px;color:#BFE0E6;background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.16);padding:7px 13px;border-radius:999px;
+}
+.hero h1{
+  font-size:clamp(30px,4.4vw,46px);line-height:1.28;margin:20px 0 16px;
+  letter-spacing:-1.1px;font-weight:800;
+}
+.hero h1 em{font-style:normal;color:var(--amber);}
+.hero p.lead{font-size:17.5px;color:#D6E6EA;margin:0 0 26px;max-width:36em}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:15px 24px;border-radius:12px;text-decoration:none;font-weight:800;font-size:16.5px;
+  border:1px solid transparent;transition:transform .12s ease,background .15s ease;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--amber);color:#2B1B00}
+.btn-primary:hover{background:#f0b055}
+.btn-ghost{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.28)}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btn-dark{background:var(--teal);color:#fff}
+.btn-dark:hover{background:var(--teal-2)}
+.hero-note{margin-top:16px;font-size:13.5px;color:#A9C6CC}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px;max-width:520px}
+.stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font-size:23px;letter-spacing:-.6px;color:#fff;line-height:1.2}
+.stat span{font-size:12.5px;color:#BBD6DB}
+
+.hero-card{
+  background:#fff;color:var(--ink);border-radius:20px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.26);
+}
+.hero-card h3{margin:0 0 4px;font-size:16px;letter-spacing:-.4px}
+.hero-card .sub{margin:0 0 16px;font-size:13px;color:var(--ink-soft)}
+.hero-card ol{margin:0;padding:0;list-style:none;display:grid;gap:11px}
+.hero-card li{display:flex;gap:11px;align-items:flex-start;font-size:14.5px;line-height:1.5}
+.hero-card li i{
+  flex:none;width:22px;height:22px;border-radius:50%;background:var(--teal-3);color:var(--teal);
+  font-style:normal;font-weight:800;font-size:12px;display:grid;place-items:center;margin-top:1px;
+}
+.hero-card .price-line{
+  margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+}
+.hero-card .price-line b{font-size:25px;letter-spacing:-1px}
+.hero-card .price-line span{font-size:12.5px;color:var(--ink-soft)}
+
+/* ---------- generic section ---------- */
+section{padding:74px 0}
+section.alt{background:var(--paper-2)}
+.sec-head{max-width:760px;margin-bottom:38px}
+.sec-kicker{
+  font-size:13px;font-weight:800;letter-spacing:1.2px;color:var(--teal-2);text-transform:uppercase;
+}
+.sec-head h2{
+  font-size:clamp(24px,3.1vw,32px);line-height:1.32;letter-spacing:-.9px;margin:10px 0 12px;font-weight:800;
+}
+.sec-head p{margin:0;color:var(--ink-soft);font-size:16.5px}
+
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);
+}
+.card h3{margin:0 0 8px;font-size:18px;letter-spacing:-.5px}
+.card p{margin:0;color:var(--ink-soft);font-size:15.5px}
+.card .num{
+  display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;
+  background:var(--teal-3);color:var(--teal);font-weight:800;font-size:14px;margin-bottom:12px;
+}
+
+/* pain */
+.pain .card{border-left:4px solid var(--amber)}
+.pain h3{font-size:17px}
+
+/* industry */
+.industry .card{position:relative;overflow:hidden}
+.industry .code{
+  font-size:12px;font-weight:800;letter-spacing:.6px;color:var(--teal-2);
+  background:var(--teal-3);border-radius:999px;padding:5px 10px;display:inline-block;margin-bottom:12px;
+}
+.industry ul{margin:12px 0 0;padding-left:18px;color:var(--ink-soft);font-size:15px}
+.industry ul li{margin:6px 0}
+
+/* package */
+#package{background:linear-gradient(180deg,#0C3B4A,#0A3240);color:#fff}
+#package .sec-kicker{color:#9FCFD8}
+#package .sec-head p{color:#C8DDE2}
+.pkg{display:grid;grid-template-columns:1.25fr .75fr;gap:26px;align-items:start}
+.pkg-list{display:grid;gap:14px}
+.pkg-item{
+  display:flex;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+  border-radius:14px;padding:18px 20px;
+}
+.pkg-item .n{
+  flex:none;width:28px;height:28px;border-radius:50%;background:var(--amber);color:#2B1B00;
+  font-weight:800;display:grid;place-items:center;font-size:14px;
+}
+.pkg-item h4{margin:0 0 4px;font-size:16.5px;letter-spacing:-.4px}
+.pkg-item p{margin:0;font-size:14.5px;color:#C9DEE3;line-height:1.62}
+.pkg-box{background:#fff;color:var(--ink);border-radius:18px;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.pkg-box .tag{font-size:12.5px;font-weight:800;color:var(--teal-2);letter-spacing:.5px}
+.pkg-box .amount{display:flex;align-items:baseline;gap:6px;margin:8px 0 2px}
+.pkg-box .amount b{font-size:40px;letter-spacing:-2px;line-height:1}
+.pkg-box .amount span{font-size:15px;color:var(--ink-soft)}
+.pkg-box hr{border:0;border-top:1px dashed var(--line);margin:18px 0}
+.pkg-box ul{margin:0;padding:0;list-style:none;display:grid;gap:9px;font-size:14.5px;color:var(--ink-soft)}
+.pkg-box ul li{display:flex;gap:8px}
+.pkg-box ul li:before{content:"✓";color:var(--teal-2);font-weight:800}
+.pkg-box .btn{width:100%;margin-top:20px}
+.pkg-box .fine{margin:12px 0 0;font-size:12px;color:var(--ink-soft);line-height:1.55}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;counter-reset:s}
+.step{position:relative;padding:26px 26px 26px 0}
+.step:not(:last-child):after{
+  content:"";position:absolute;right:18px;top:44px;width:calc(100% - 60px);height:1px;
+  background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 12px);
+  display:none;
+}
+.step .no{
+  width:38px;height:38px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;
+  display:grid;place-items:center;font-size:15px;margin-bottom:14px;
+}
+.step h3{margin:0 0 6px;font-size:18px}
+.step p{margin:0;color:var(--ink-soft);font-size:15px}
+.step .t{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:800;color:var(--teal-2);background:var(--teal-3);padding:4px 9px;border-radius:999px}
+.between{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+.note-box{background:var(--amber-soft);border:1px solid #F2DCB4;border-radius:14px;padding:18px 20px;font-size:15px;color:#6B4B12}
+.note-box b{display:block;margin-bottom:4px;color:#4A3309}
+
+/* sample table */
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;background:#fff}
+table.sample{border-collapse:collapse;width:100%;min-width:820px;font-size:14px}
+table.sample th,table.sample td{padding:13px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.sample th{background:var(--paper-2);font-size:12.5px;letter-spacing:.3px;color:var(--ink-soft);font-weight:800;white-space:nowrap}
+table.sample td b{display:block;font-size:14.5px;letter-spacing:-.3px}
+table.sample td small{color:var(--ink-soft);font-size:12.5px}
+table.sample tr:last-child td{border-bottom:0}
+.pill{display:inline-block;font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.pill.yes{background:#FDECEC;color:#9B2C2C}
+.pill.no{background:#EAF5EE;color:#1F6B3C}
+.pill.mid{background:var(--teal-3);color:var(--teal)}
+.sample-cap{margin-top:14px;font-size:13px;color:var(--ink-soft)}
+
+/* expert */
+.expert{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:center}
+.expert-photo{
+  border-radius:20px;background:linear-gradient(160deg,#0C3B4A,#12566A);
+  color:#fff;padding:30px;min-height:280px;display:flex;flex-direction:column;justify-content:space-between;
+  box-shadow:var(--shadow);
+}
+.expert-photo .q{font-size:19px;line-height:1.55;letter-spacing:-.4px;font-weight:700}
+.expert-photo .who{font-size:13.5px;color:#BFDCE1}
+.expert h2{font-size:clamp(23px,2.9vw,30px);letter-spacing:-.8px;margin:0 0 14px}
+.expert p{color:var(--ink-soft);font-size:16px;margin:0 0 14px}
+.cred{display:grid;gap:10px;margin-top:18px}
+.cred div{display:flex;gap:10px;font-size:15px}
+.cred span{color:var(--teal-2);font-weight:800;flex:none}
+
+/* faq */
+details.faq{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0;margin-bottom:10px;overflow:hidden}
+details.faq summary{
+  cursor:pointer;list-style:none;padding:17px 20px;font-weight:800;font-size:16px;letter-spacing:-.3px;
+  display:flex;justify-content:space-between;gap:14px;align-items:center;
+}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary:after{content:"+";font-weight:700;color:var(--teal-2);font-size:20px;line-height:1}
+details.faq[open] summary:after{content:"–"}
+details.faq .a{padding:0 20px 18px;color:var(--ink-soft);font-size:15.5px}
+
+/* legal + cta */
+.legal{
+  background:#fff;border:1px solid var(--line);border-left:4px solid var(--teal-2);
+  border-radius:12px;padding:20px 22px;font-size:14.5px;color:var(--ink-soft);
+}
+.legal b{color:var(--ink);display:block;margin-bottom:6px;font-size:15px}
+.cta-final{background:linear-gradient(180deg,#0A3240,#0C3B4A);color:#fff;padding:70px 0}
+.cta-final .inner{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center}
+.cta-final h2{font-size:clamp(24px,3.2vw,33px);letter-spacing:-1px;line-height:1.32;margin:0 0 12px}
+.cta-final p{color:#C6DCE1;margin:0 0 22px;font-size:16px}
+.contact-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:24px}
+.contact-card .lab{font-size:12.5px;color:#A9C7CD;letter-spacing:.4px;margin-bottom:6px}
+.contact-card .tel{font-size:27px;font-weight:800;letter-spacing:-.6px;text-decoration:none;color:#fff;display:block;margin-bottom:14px}
+.contact-card .tel:hover{color:var(--amber)}
+.contact-card .kakao{display:block;font-size:13.5px;color:#BFD8DD;text-decoration:none;border-top:1px solid rgba(255,255,255,.14);padding-top:14px}
+.kakao-pending{font-size:13px;color:#9FBFC6;border-top:1px solid rgba(255,255,255,.14);padding-top:14px}
+
+/* footer */
+footer.site{background:#081F27;color:#8FAAB1;padding:34px 0 96px;font-size:13px}
+footer.site .row{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+footer.site b{color:#D7E6E9;font-size:14px}
+footer.site .meta{margin-top:12px;line-height:1.7}
+
+/* mobile sticky call */
+.mobile-bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;
+  background:rgba(10,50,64,.97);border-top:1px solid rgba(255,255,255,.14);
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  gap:10px;
+}
+.mobile-bar a{flex:1;text-align:center;padding:13px 10px;border-radius:11px;font-weight:800;text-decoration:none;font-size:15px}
+.mobile-bar .m1{background:var(--amber);color:#2B1B00}
+.mobile-bar .m2{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25)}
+
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .pkg{grid-template-columns:1fr}
+  .expert{grid-template-columns:1fr}
+  .cta-final .inner{grid-template-columns:1fr}
+  .grid-3{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr}
+  .step{padding:6px 0 22px}
+  .between{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  section{padding:52px 0}
+  .hero{padding:44px 0 44px}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .brand-txt span{display:none}
+  .head-cta{padding:10px 13px;font-size:14px}
+  .head-cta small{display:none}
+  .mobile-bar{display:flex}
+  .stats{grid-template-columns:repeat(3,1fr);gap:8px}
+  .stat{padding:11px 10px}
+  .stat b{font-size:18px}
+  .stat span{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site">
+  <div class="wrap site-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">대동</span>
+      <span class="brand-txt">
+        <b>(주)대동기업</b>
+        <span>공공입찰 세팅 연구소</span>
+      </span>
+    </a>
+    <a class="head-cta" href="tel:01032031347">
+      <span>무료 자격 진단</span><small>15분</small>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">건물위생관리업 · 건물시설유지관리업 전문</span>
+      <h1>나라장터 첫 세팅,<br>34년 법인의 <em>실전 방식</em>으로.</h1>
+      <p class="lead">
+        아버지 때부터 34년 이어온 경비·건물위생관리 법인을 물려받아
+        2022년부터 매년 나라장터에서 실제로 낙찰받아 온 대표가,
+        처음 입찰하는 사업자의 등록부터 첫 투찰까지 직접 잡아 드립니다.
+      </p>
+      <div class="hero-btns">
+        <a class="btn btn-primary" href="tel:01032031347">15분 무료 자격 진단 받기</a>
+        <a class="btn btn-ghost" href="#package">100만 원 패키지 보기</a>
+      </div>
+      <p class="hero-note">전화 010-3203-1347 · 진단은 무료, 세팅 계약은 자격이 맞을 때만 진행합니다.</p>
+
+      <div class="stats">
+        <div class="stat"><b>34년</b><span>경비·건물위생관리 법인 업력</span></div>
+        <div class="stat"><b>2022~</b><span>매년 나라장터 실제 낙찰</span></div>
+        <div class="stat"><b>100만 원</b><span>첫 세팅 올인원 단일가</span></div>
+      </div>
+    </div>
+
+    <aside class="hero-card">
+      <h3>세팅이 끝나면 남는 것</h3>
+      <p class="sub">강의가 아니라, 내 회사가 입찰할 수 있는 상태</p>
+      <ol>
+        <li><i>1</i><span>나라장터 <b>경쟁입찰참가자격</b>과 업종코드가 등록된 상태</span></li>
+        <li><i>2</i><span>인증서·보안매체로 <b>실제 투찰이 되는</b> 환경</span></li>
+        <li><i>3</i><span>적격심사 때 낼 <b>서류 목록과 사본</b>이 정리된 상태</span></li>
+        <li><i>4</i><span>내 업종 공고를 <b>스스로 골라 투찰</b>할 수 있는 눈</span></li>
+      </ol>
+      <div class="price-line">
+        <b>1,000,000원</b>
+        <span>부가세 별도 · 단일 패키지</span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= PAIN ================= -->
+<section class="pain">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">먼저 확인하세요</div>
+      <h2>입찰은 실력보다 <em>세팅</em>에서 먼저 갈립니다</h2>
+      <p>청소·시설관리 일은 해 본 사람이 많은데, 나라장터에서 첫 투찰까지 가는 사람은 적습니다. 대부분은 아래 세 곳에서 멈춥니다.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h3>등록은 했는데 투찰이 안 된다</h3>
+        <p>업종코드(건물위생관리업 1162 등)와 직접생산증명, 인증서·보안매체가 하나라도 어긋나면 마감일에 입찰서가 제출되지 않습니다. 화면에 뜨는 오류 문구만으로는 원인을 알기 어렵습니다.</p>
+      </div>
+      <div class="card">
+        <h3>공고를 봐도 참가가 되는지 모른다</h3>
+        <p>지역제한, 업종제한, 중소기업 확인서, 이행실적. 같은 청소용역이라도 공고마다 조건이 다릅니다. 조건을 잘못 읽으면 애초에 참가할 수 없는 공고에 시간을 씁니다.</p>
+      </div>
+      <div class="card">
+        <h3>적격심사에서 점수가 모자란다</h3>
+        <p>낙찰하한율만 넘기면 되는 게 아닙니다. 실적·경영상태·신인도 배점을 미리 계산해 두지 않으면, 낮은 가격으로 투찰하고도 적격심사에서 탈락합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INDUSTRY ================= -->
+<section class="alt industry">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">특화 업종</div>
+      <h2>두 업종만 다룹니다 — <em>건물위생관리업 · 건물시설유지관리업</em></h2>
+      <p>직접 낙찰받아 본 분야만 자문합니다. 다른 업종은 받지 않습니다.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <span class="code">건물위생관리업 · 업종코드 1162</span>
+        <h3>청소·위생 용역 입찰</h3>
+        <p>관공서·공공기관·의료기관·학교의 정기 청소용역이 매달 공고됩니다. 우리 법인이 실제로 참여해 온 분야입니다.</p>
+        <ul>
+          <li>건물청소서비스 직접생산증명(세부품명 7611150101) 준비</li>
+          <li>공고별 면적·인원 기준 이행실적 산정 방식</li>
+          <li>복수예가 15개 중 2개 추첨 → 4개 평균 구조 이해</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="code">건물시설유지관리업 계열 · 업종코드 1260 등</span>
+        <h3>시설관리·유지관리 용역 입찰</h3>
+        <p>안내·시설관리·방호·미화가 묶인 종합관리 용역입니다. 단가가 크고 계약이 길어, 한 건이 1년 매출이 됩니다.</p>
+        <ul>
+          <li>건물(시설)관리용역 업종 등록과 복수 업종 요건 확인</li>
+          <li>시설분야용역 적격심사(5억 원 기준) 배점 해석</li>
+          <li>지역제한 공고에서 본사 소재지 요건 점검</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PACKAGE ================= -->
+<section id="package">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">단일 패키지</div>
+      <h2>나라장터 입찰 첫 세팅 올인원 자문 — 100만 원</h2>
+      <p>“등록만 해 주는 곳”이 아니라, 실제 투찰까지 되는 상태로 끝냅니다. 항목을 쪼개 팔지 않습니다.</p>
+    </div>
+
+    <div class="pkg">
+      <div class="pkg-list">
+        <div class="pkg-item">
+          <span class="n">1</span>
+          <div>
+            <h4>나라장터 경쟁입찰참가자격 등록 · 업종코드 정비</h4>
+            <p>이용자 등록부터 경쟁입찰참가자격 신청까지 함께 진행하고, 건물위생관리업(1162)·건물(시설)관리용역(1260) 등 필요한 업종코드가 제대로 올라갔는지 확인합니다. 직접생산증명·중소기업확인서처럼 등록 전에 준비해야 하는 서류도 같이 점검합니다.</p>
+          </div>
+        </div>
+        <div class="pkg-item">
+          <span class="n">2</span>
+          <div>
+            <h4>인증서 · 보안매체 세팅 가이드</h4>
+            <p>공동인증서(범용/전자입찰용) 발급부터 저장 위치, 보안토큰·지문보안토큰 사용, 나라장터·홈택스에서의 등록 순서까지 화면 단위로 안내합니다. 집 PC와 사무실 PC 중 어디서 투찰할지에 맞춰 잡아 드립니다.</p>
+          </div>
+        </div>
+        <div class="pkg-item">
+          <span class="n">3</span>
+          <div>
+            <h4>적격심사 기본 서류 · 신용평가 · 실적 점검</h4>
+            <p>입찰 참가 시 계속 꺼내 쓰게 되는 서류(사업자등록증, 직접생산증명, 중소기업확인서, 신용평가등급확인서, 이행실적증명 등)를 한 세트로 정리하고, 우리 회사가 실제로 어느 공고에 참가 가능한지 점수로 계산해 드립니다.</p>
+          </div>
+        </div>
+        <div class="pkg-item">
+          <span class="n">4</span>
+          <div>
+            <h4>첫 1개월 (또는 3~5건) 실전 공고 분석 및 투찰 코칭</h4>
+            <p>세팅이 끝난 뒤가 진짜 시작입니다. 내 업종·지역에 맞는 공고를 골라 공고문·과업지시서에서 무엇을 봐야 하는지, 예정가격과 낙찰하한율을 어떻게 다루는지, 실제 투찰 화면에서 무엇을 확인해야 하는지 3~5건을 함께 짚습니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pkg-box">
+        <span class="tag">올인원 · 단일가</span>
+        <div class="amount"><b>1,000,000</b><span>원</span></div>
+        <p style="margin:0;font-size:13px;color:var(--ink-soft)">부가세 별도 · 진단 후 계약</p>
+        <hr>
+        <ul>
+          <li>15분 무료 자격 진단 포함</li>
+          <li>등록·인증서·서류·투찰 코칭 4항목</li>
+          <li>첫 1개월 또는 3~5건 코칭</li>
+          <li>업종·지역이 맞지 않으면 계약하지 않습니다</li>
+        </ul>
+        <a class="btn btn-dark" href="tel:01032031347">전화로 무료 진단 신청</a>
+        <p class="fine">계약 전에 가능·불가능을 먼저 말씀드립니다. 자격이 안 되는 경우 진단에서 끝내고 비용을 받지 않습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">진행 순서</div>
+      <h2>15분 진단 → 계약 → 입찰 가능 상태</h2>
+      <p>세 단계뿐입니다. 진단에서 “안 된다”고 판정되면 거기서 끝납니다.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="no">1</div>
+        <h3>15분 무료 자격 진단</h3>
+        <p>사업자등록증상 업종, 직원 수, 보유 면허·신고, 지역, 최근 실적을 확인합니다. 전화로 충분합니다.</p>
+        <span class="t">무료</span>
+      </div>
+      <div class="step">
+        <div class="no">2</div>
+        <h3>적합 판정 → 100만 원 세팅 계약</h3>
+        <p>참가 가능한 업종과 예상 공고 범위, 필요한 서류를 정리해 드리고 범위를 확정한 뒤 계약합니다.</p>
+        <span class="t">1,000,000원</span>
+      </div>
+      <div class="step">
+        <div class="no">3</div>
+        <h3>입찰 가능 상태 완성</h3>
+        <p>등록·인증서·서류 세트를 끝내고, 첫 1개월(또는 3~5건) 공고 분석과 투찰 코칭까지 진행합니다.</p>
+        <span class="t">1개월</span>
+      </div>
+    </div>
+
+    <div class="between">
+      <div class="note-box">
+        <b>먼저 준비해 두면 진단이 빨라집니다</b>
+        사업자등록증, 보유한 업종 신고증(건물위생관리업 신고증 등), 직원 수, 공동인증서 보유 여부, 최근 3년 청소·시설관리 수행 실적.
+      </div>
+      <div class="note-box" style="background:#EFF6F8;border-color:#CFE0E5;color:#1D4753">
+        <b>이런 분은 시작하지 않는 편이 낫습니다</b>
+        실적도 인력도 없이 첫해부터 5억 원 이상 공고만 노리는 경우, 대리 투찰이나 낙찰 보장을 원하는 경우. 그 부분은 분명히 말씀드립니다.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SAMPLE ================= -->
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">샘플 리포트</div>
+      <h2>2026년 12월 7일, 실제 진행 중인 공고 <em>5건</em></h2>
+      <p>자문을 시작하면 이런 형태로 내 업종 공고를 정리해 드립니다. 아래는 오늘 나라장터에 실제로 올라온 건물위생관리·시설관리 분야 공고입니다.</p>
+    </div>
+
+    <div class="table-scroll">
+      <table class="sample">
+        <thead>
+          <tr>
+            <th>공고명 / 발주기관</th>
+            <th>금액</th>
+            <th>마감</th>
+            <th>지역제한</th>
+            <th>업종제한</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>2027년 경상북도포항의료원 건물 청소용역</b><small>R26BK01878309 · 경상북도포항의료원</small></td>
+            <td><b>기초 599,288,000</b><small>추정 544,807,273</small></td>
+            <td><b>12.11(금) 10:00</b><small>개찰 12.11 11:00</small></td>
+            <td><span class="pill no">없음</span></td>
+            <td><span class="pill yes">건물위생관리업</span></td>
+          </tr>
+          <tr>
+            <td><b>시청사 청소 용역</b><small>R26BK01878698 · 경상북도 영주시</small></td>
+            <td><b>4억 104만 원</b><small>추정 3억 6,458만 원</small></td>
+            <td><b>12.09(수) 12:00</b><small>개찰 12.09 13:00</small></td>
+            <td><span class="pill yes">경상북도</span></td>
+            <td><span class="pill yes">건물위생관리업</span></td>
+          </tr>
+          <tr>
+            <td><b>2027년 주택관리공단 사옥 시설물 종합 관리용역</b><small>R26BK01882807 · 주택관리공단(주)</small></td>
+            <td><b>기초 183,480,000</b><small>추정 166,800,000</small></td>
+            <td><b>12.15(화) 12:00</b><small>개찰 12.15 13:00</small></td>
+            <td><span class="pill yes">경상남도</span></td>
+            <td><span class="pill mid">건물위생관리업 + 건물(시설)관리용역</span></td>
+          </tr>
+          <tr>
+            <td><b>청소 및 경비 용역</b><small>R26BK01876726 · 대한적십자사 중앙혈액검사센터</small></td>
+            <td><b>5억 336만 원</b><small>추정 4억 5,760만 원</small></td>
+            <td><b>12.11(금) 10:00</b><small>개찰 12.11 11:00</small></td>
+            <td><span class="pill no">없음</span></td>
+            <td><span class="pill mid">건물위생관리업 + 시설경비업무</span></td>
+          </tr>
+          <tr>
+            <td><b>나노종합기술원 청소관리 용역</b><small>R26BK01875631 · 나노종합기술원</small></td>
+            <td><b>10억 6,638만 원</b><small>추정 9억 6,944만 원</small></td>
+            <td><b>12.14(월) 10:00</b><small>개찰 12.14 11:00</small></td>
+            <td><span class="pill no">없음</span></td>
+            <td><span class="pill yes">건물위생관리업</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sample-cap">
+      ※ 2026-12-07 기준 나라장터에 게시된 공고를 정리한 것입니다. 금액·일정은 발주기관 사정으로 변경될 수 있으니, 투찰 전 나라장터 공고 원문을 반드시 확인하세요.
+    </p>
+  </div>
+</section>
+
+<!-- ================= EXPERT ================= -->
+<section>
+  <div class="wrap expert">
+    <div class="expert-photo">
+      <div class="q">“강의 들은 사람이 아니라,<br>매년 유찰과 개찰을 겪으며<br>낙찰을 이어온 사람에게 배우셔야 합니다.”</div>
+      <div class="who">
+        (주)대동기업 대표<br>
+        경비업 · 건물위생관리업 운영
+      </div>
+    </div>
+    <div>
+      <h2>아버지의 34년을 물려받아,<br>2022년부터 직접 나라장터에 섰습니다</h2>
+      <p>
+        (주)대동기업은 34년 전 시작된 경비·건물위생관리 법인입니다.
+        저는 그 법인을 이어받아 2022년부터 나라장터 입찰을 직접 집행하며
+        해마다 낙찰을 이어왔습니다. 좋은 공고를 고르는 법, 예정가격을 다루는 법,
+        적격심사에서 떨어지지 않는 준비는 책이 아니라 개찰 결과로 배웠습니다.
+      </p>
+      <p>
+        그래서 이 자문은 “입찰 대행”이 아니라 <b>내 회사가 스스로 입찰하게 만드는 세팅</b>입니다.
+        세팅이 끝난 뒤에도 공고를 읽고 판단하는 기준이 남도록 정리해 드립니다.
+      </p>
+      <div class="cred">
+        <div><span>업력</span>경비업·건물위생관리업 법인 34년</div>
+        <div><span>실적</span>2022년부터 매년 나라장터 낙찰 이행</div>
+        <div><span>업종</span>건물위생관리업(1162) · 건물시설유지관리업 계열</div>
+        <div><span>지역</span>포항·경북 기반, 전국 공고 분석 가능</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">자주 묻는 질문</div>
+      <h2>계약 전에 확인하실 것들</h2>
+    </div>
+
+    <details class="faq">
+      <summary>회사가 아직 작은데 100만 원을 쓸 가치가 있나요?</summary>
+      <div class="a">첫 세팅을 한 번 제대로 해 두면 다음 공고부터는 직접 투찰할 수 있습니다. 반대로 등록이 어긋난 채로 몇 달을 보내면 그 사이 마감되는 공고를 그냥 흘려보내게 됩니다. 진단에서 참가 가능한 공고 범위가 좁다고 판단되면 계약을 권하지 않습니다.</div>
+    </details>
+    <details class="faq">
+      <summary>낙찰을 보장해 주시나요?</summary>
+      <div class="a">보장하지 않습니다. 낙찰은 경쟁과 예정가격 추첨으로 결정되며, 어떤 자문도 결과를 보장할 수 없습니다. 저희가 하는 일은 참가 자격을 갖추고, 조건을 정확히 읽고, 떨어지지 않을 서류를 준비하는 것까지입니다.</div>
+    </details>
+    <details class="faq">
+      <summary>대리 투찰이나 대신 입찰해 주는 서비스인가요?</summary>
+      <div class="a">아닙니다. 타인 명의 대리 투찰은 제공하지 않습니다. 투찰은 대표님(사업자) 명의로 직접 하시고, 저희는 그 과정을 세팅하고 코칭합니다.</div>
+    </details>
+    <details class="faq">
+      <summary>업종이 청소·시설관리가 아니어도 되나요?</summary>
+      <div class="a">현재는 건물위생관리업과 건물시설유지관리업 계열만 받습니다. 그 외 업종은 직접 낙찰받아 본 경험이 없어 정확한 자문이 어렵습니다.</div>
+    </details>
+    <details class="faq">
+      <summary>지방에 있는데 가능한가요?</summary>
+      <div class="a">가능합니다. 등록·인증서 세팅과 서류 점검은 화면 공유와 전화로 진행하고, 공고 분석과 투찰 코칭도 원격으로 충분합니다. 오프라인 미팅이 필요하면 별도로 협의합니다.</div>
+    </details>
+    <details class="faq">
+      <summary>세팅은 얼마나 걸리나요?</summary>
+      <div class="a">서류가 준비된 경우 등록과 인증서 세팅은 보통 1~2주 안에 끝납니다. 직접생산증명이나 신고증을 새로 받아야 하면 그 기간만큼 늘어납니다.</div>
+    </details>
+  </div>
+</section>
+
+<!-- ================= LEGAL ================= -->
+<section>
+  <div class="wrap">
+    <div class="legal">
+      <b>법적 고지</b>
+      본 서비스는 조달청 규정을 준수하는 입찰 준비 세팅 및 실전 코칭 자문이며, 타인 명의 대리 투찰이나 낙찰 보장은 제공하지 않습니다.
+      모든 입찰은 사업자 본인 명의로 직접 진행하셔야 하며, 공고별 참가자격·과업 내용은 나라장터 공고 원문과 발주기관 안내가 기준입니다.
+      본 페이지의 금액·일정은 작성 시점(2026년 12월 7일) 기준 공개 정보이며, 이후 변경될 수 있습니다.
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="cta-final" id="contact">
+  <div class="wrap inner">
+    <div>
+      <h2>내 회사가 나라장터에서<br>입찰할 수 있는지, 15분이면 알 수 있습니다</h2>
+      <p>사업자등록증의 업종과 직원 수, 지역만 말씀해 주시면 참가 가능한 공고 범위를 바로 짚어 드립니다.</p>
+      <a class="btn btn-primary" href="tel:01032031347">010-3203-1347 로 전화하기</a>
+    </div>
+    <div class="contact-card">
+      <div class="lab">무료 자격 진단 · 평일 상담</div>
+      <a class="tel" href="tel:01032031347">010-3203-1347</a>
+      <p style="margin:0 0 14px;font-size:14px;color:#C6DCE1">
+        (주)대동기업 · 공공입찰 세팅 연구소<br>
+        통화가 어려우시면 문자로 “입찰 진단”과 업종만 남겨 주세요.
+      </p>
+      <div id="kakao-slot" class="kakao-pending">카카오톡 오픈채팅 상담은 준비 중입니다.</div>
+      <!-- 카카오톡 오픈채팅 개설 후 아래 주석을 풀고 주소를 넣으세요.
+      <a class="kakao" href="https://open.kakao.com/o/XXXXXXX" target="_blank" rel="noopener">카카오톡 오픈채팅으로 상담하기 →</a>
+      -->
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="row">
+      <b>(주)대동기업 · 공공입찰 세팅 연구소</b>
+      <span>건물위생관리업 · 건물시설유지관리업 나라장터 입찰 세팅 자문</span>
+    </div>
+    <div class="meta">
+      대표 박상준 · 경북 포항<br>
+      상담 010-3203-1347 · 평일 09:00~18:00<br>
+      본 페이지는 서비스 안내용이며, 계약 조건은 상담 후 서면으로 확정합니다.
+    </div>
+  </div>
+</footer>
+
+<nav class="mobile-bar" aria-label="빠른 상담">
+  <a class="m1" href="tel:01032031347">전화 상담</a>
+  <a class="m2" href="#package">패키지 보기</a>
+</nav>
+
+<script>
+/* 서비스워커 (PWA) */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>

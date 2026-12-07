@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sangjun-park-psj.github.io/daedong-g2b/sitemap.xml

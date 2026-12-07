@@ -339,6 +339,24 @@ footer.site .meta{margin-top:12px;line-height:1.7}
   .stat span{font-size:11px}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+@media (max-width:640px){
+  .table-scroll{border:0;background:transparent;overflow:visible}
+  table.sample{min-width:0;display:block;width:100%}
+  table.sample thead{display:none}
+  table.sample tbody{display:block}
+  table.sample tr{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;box-shadow:var(--shadow)}
+  table.sample td{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border:0;padding:5px 0;text-align:right}
+  table.sample td:before{content:attr(data-label);flex:none;font-size:12.5px;font-weight:800;color:var(--ink-soft);text-align:left}
+  table.sample td:first-child{display:block;text-align:left;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:6px}
+  table.sample td:first-child:before{content:none}
+  table.sample td b{font-size:15.5px}
+  table.sample td:nth-child(2){display:block;text-align:left}
+  table.sample td:nth-child(2):before{display:block;margin-bottom:3px}
+  table.sample td:nth-child(2) b{display:block;font-size:18.5px;letter-spacing:-.6px;white-space:nowrap}
+  table.sample td:nth-child(2) small{display:block;margin-top:2px}
+  .sample-cap{margin-top:6px}
+}
 </style>
 </head>
 <body>
@@ -583,39 +601,39 @@ footer.site .meta{margin-top:12px;line-height:1.7}
         </thead>
         <tbody>
           <tr>
-            <td><b>2027년 경상북도포항의료원 건물 청소용역</b><small>R26BK01878309 · 경상북도포항의료원</small></td>
-            <td><b>5억 9,928만 원</b><small>기초금액 · 추정 5억 4,480만 원</small></td>
-            <td><b>12.11(금) 10:00</b><small>개찰 12.11 11:00</small></td>
-            <td><span class="pill no">없음</span></td>
-            <td><span class="pill yes">건물위생관리업</span></td>
+            <td data-label="공고명"><b>2027년 경상북도포항의료원 건물 청소용역</b><small>R26BK01878309 · 경상북도포항의료원</small></td>
+            <td data-label="금액"><b>5억 9,928만 원</b><small>기초금액 · 추정 5억 4,480만 원</small></td>
+            <td data-label="마감"><b>12.11(금) 10:00</b><small>개찰 12.11 11:00</small></td>
+            <td data-label="지역제한"><span class="pill no">없음</span></td>
+            <td data-label="업종제한"><span class="pill yes">건물위생관리업</span></td>
           </tr>
           <tr>
-            <td><b>시청사 청소 용역</b><small>R26BK01878698 · 경상북도 영주시</small></td>
-            <td><b>4억 104만 원</b><small>배정예산 · 추정 3억 6,458만 원</small></td>
-            <td><b>12.09(수) 12:00</b><small>개찰 12.09 13:00</small></td>
-            <td><span class="pill yes">경상북도</span></td>
-            <td><span class="pill yes">건물위생관리업</span></td>
+            <td data-label="공고명"><b>시청사 청소 용역</b><small>R26BK01878698 · 경상북도 영주시</small></td>
+            <td data-label="금액"><b>4억 104만 원</b><small>배정예산 · 추정 3억 6,458만 원</small></td>
+            <td data-label="마감"><b>12.09(수) 12:00</b><small>개찰 12.09 13:00</small></td>
+            <td data-label="지역제한"><span class="pill yes">경상북도</span></td>
+            <td data-label="업종제한"><span class="pill yes">건물위생관리업</span></td>
           </tr>
           <tr>
-            <td><b>2027년 주택관리공단 사옥 시설물 종합 관리용역</b><small>R26BK01882807 · 주택관리공단(주)</small></td>
-            <td><b>1억 8,348만 원</b><small>기초금액 · 추정 1억 6,680만 원</small></td>
-            <td><b>12.15(화) 12:00</b><small>개찰 12.15 13:00</small></td>
-            <td><span class="pill yes">경상남도</span></td>
-            <td><span class="pill mid">건물위생관리업 + 건물(시설)관리용역</span></td>
+            <td data-label="공고명"><b>2027년 주택관리공단 사옥 시설물 종합 관리용역</b><small>R26BK01882807 · 주택관리공단(주)</small></td>
+            <td data-label="금액"><b>1억 8,348만 원</b><small>기초금액 · 추정 1억 6,680만 원</small></td>
+            <td data-label="마감"><b>12.15(화) 12:00</b><small>개찰 12.15 13:00</small></td>
+            <td data-label="지역제한"><span class="pill yes">경상남도</span></td>
+            <td data-label="업종제한"><span class="pill mid">건물위생관리업 + 건물(시설)관리용역</span></td>
           </tr>
           <tr>
-            <td><b>청소 및 경비 용역</b><small>R26BK01876726 · 대한적십자사 중앙혈액검사센터</small></td>
-            <td><b>5억 336만 원</b><small>배정예산 · 추정 4억 5,760만 원</small></td>
-            <td><b>12.11(금) 10:00</b><small>개찰 12.11 11:00</small></td>
-            <td><span class="pill no">없음</span></td>
-            <td><span class="pill mid">건물위생관리업 + 시설경비업무</span></td>
+            <td data-label="공고명"><b>청소 및 경비 용역</b><small>R26BK01876726 · 대한적십자사 중앙혈액검사센터</small></td>
+            <td data-label="금액"><b>5억 336만 원</b><small>배정예산 · 추정 4억 5,760만 원</small></td>
+            <td data-label="마감"><b>12.11(금) 10:00</b><small>개찰 12.11 11:00</small></td>
+            <td data-label="지역제한"><span class="pill no">없음</span></td>
+            <td data-label="업종제한"><span class="pill mid">건물위생관리업 + 시설경비업무</span></td>
           </tr>
           <tr>
-            <td><b>나노종합기술원 청소관리 용역</b><small>R26BK01875631 · 나노종합기술원</small></td>
-            <td><b>10억 6,638만 원</b><small>배정예산 · 추정 9억 6,944만 원</small></td>
-            <td><b>12.14(월) 10:00</b><small>개찰 12.14 11:00</small></td>
-            <td><span class="pill no">없음</span></td>
-            <td><span class="pill yes">건물위생관리업</span></td>
+            <td data-label="공고명"><b>나노종합기술원 청소관리 용역</b><small>R26BK01875631 · 나노종합기술원</small></td>
+            <td data-label="금액"><b>10억 6,638만 원</b><small>배정예산 · 추정 9억 6,944만 원</small></td>
+            <td data-label="마감"><b>12.14(월) 10:00</b><small>개찰 12.14 11:00</small></td>
+            <td data-label="지역제한"><span class="pill no">없음</span></td>
+            <td data-label="업종제한"><span class="pill yes">건물위생관리업</span></td>
           </tr>
         </tbody>
       </table>

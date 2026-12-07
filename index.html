@@ -345,6 +345,36 @@ section.alt{background:var(--paper-2)}
 .industry ul{margin:12px 0 0;padding-left:18px;color:var(--ink-soft);font-size:15px}
 .industry ul li{margin:6px 0}
 
+/* real award cases — 나라장터 공개 계약 5선 카드 */
+.cases{background:linear-gradient(180deg,#FFFFFF 0%,var(--paper-2) 100%)}
+.case-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.case{
+  grid-column:span 2;position:relative;display:flex;flex-direction:column;overflow:hidden;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px 20px 16px;box-shadow:var(--shadow);
+}
+.case:nth-child(n+4){grid-column:span 3}
+.case:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--teal-2))}
+.case-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px}
+.case-date{font-size:12px;font-weight:800;letter-spacing:.5px;color:var(--teal-2);background:var(--teal-3);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.case-amt{font-size:15.5px;font-weight:800;color:var(--teal);letter-spacing:-.5px;white-space:nowrap}
+.case h3{margin:0 0 5px;font-size:16.5px;line-height:1.45;letter-spacing:-.45px}
+.case-org{margin:0 0 13px;font-size:12.8px;line-height:1.55;color:var(--ink-soft)}
+.case-org b{color:var(--ink);font-weight:700}
+.case-pt{margin:0 0 14px;padding:11px 13px;border-radius:10px;background:var(--amber-soft);border-left:3px solid var(--amber);font-size:13.5px;line-height:1.62;color:#3B2C15}
+.case-pt b{display:block;margin-bottom:3px;font-size:11px;letter-spacing:.7px;color:#A2660F}
+.case-meta{margin-top:auto;padding-top:9px;border-top:1px dashed var(--line);font-size:11.3px;line-height:1.55;color:#6B7C85}
+.cases .sum{margin:20px 0 0;font-size:15px;color:var(--ink-soft)}
+.cases .sum b{color:var(--teal);font-size:16.5px;letter-spacing:-.3px}
+@media (max-width:960px){
+  .case-grid{grid-template-columns:1fr 1fr}
+  .case,.case:nth-child(n+4){grid-column:auto}
+}
+@media (max-width:640px){
+  .case-grid{grid-template-columns:1fr}
+  .case{padding:20px 18px 15px}
+}
+
 /* package */
 #package{background:linear-gradient(180deg,#0C3B4A,#0A3240);color:#fff}
 #package .sec-kicker{color:#9FCFD8}
@@ -651,6 +681,77 @@ footer.site .meta{margin-top:12px;line-height:1.7}
         </ul>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ================= REAL AWARD CASES ================= -->
+<section class="cases" id="cases">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">대표 실전 낙찰 사례 5선</div>
+      <h2>나라장터에 남아 있는 <em>실제 낙찰·계약</em> 5건, 합계 <em>6억 4,639만 원</em></h2>
+      <p>주식회사 대동기업(사업자등록번호 506-81-32412)의 2024~2026년 나라장터 계약현황입니다. 같은 사업자등록번호로 나라장터에서 직접 조회하면 그대로 나옵니다. 각 건에는 그 입찰에서 실제로 갈린 실무 포인트를 함께 적었습니다.</p>
+    </div>
+
+    <div class="case-grid">
+      <article class="case">
+        <div class="case-top">
+          <span class="case-date">2026.03</span>
+          <span class="case-amt">179,394,870원</span>
+        </div>
+        <h3>2026년 영농폐기물 수거사업소 운영관리 용역</h3>
+        <p class="case-org"><b>한국환경공단 대구경북환경본부</b> · 건물(시설)관리용역</p>
+        <p class="case-pt"><b>실무 포인트</b>개찰 1순위(113개사)로 끝난 것이 아니라, 적격심사에서 ‘적격’(2026.03.11)을 받아야 계약입니다. 1억 원대 시설분야용역은 개찰 전에 수행인력·경영상태 배점으로 내 점수를 먼저 계산해 두어야 합니다.</p>
+        <div class="case-meta">계약번호 R26TA01605313 · 공고 R26BK01352714</div>
+      </article>
+
+      <article class="case">
+        <div class="case-top">
+          <span class="case-date">2026.02</span>
+          <span class="case-amt">85,645,960원</span>
+        </div>
+        <h3>2026학년도 세명고등학교 당직 및 청소 용역</h3>
+        <p class="case-org"><b>경상북도교육청 세명고등학교</b> · 시설경비 + 건물위생관리</p>
+        <p class="case-pt"><b>실무 포인트</b>당직(시설경비)과 청소(건물위생관리)가 한 공고에 묶인 복합 용역입니다. 두 업종을 모두 갖추고 23개사 견적 중 1순위로 들어가야 하므로, 업종 등록 상태가 곧 참가 자격입니다.</p>
+        <div class="case-meta">계약번호 R26TA01563435 · 공고 R26BK01339853</div>
+      </article>
+
+      <article class="case">
+        <div class="case-top">
+          <span class="case-date">2025.01</span>
+          <span class="case-amt">268,587,640원</span>
+        </div>
+        <h3>2025년 (재)영주문화관광재단 선비촌·수련원 청소 및 경비 용역</h3>
+        <p class="case-org"><b>(재)영주문화관광재단</b> · 건물위생관리 + 시설경비</p>
+        <p class="case-pt"><b>실무 포인트</b>제한경쟁·낙찰하한율 이상 최저가 방식이었고, 개찰 뒤 낙찰하한율 정정으로 순위가 바뀌어 대동기업이 1순위가 된 건입니다. 하한율 아래 투찰은 무효이므로, 하한율을 확인하고 그 위에서 가격을 정하는 계산이 결과를 갈랐습니다.</p>
+        <div class="case-meta">계약번호 R25TA00036150 · 공고 20241230828</div>
+      </article>
+
+      <article class="case">
+        <div class="case-top">
+          <span class="case-date">2024.12</span>
+          <span class="case-amt">27,134,260원</span>
+        </div>
+        <h3>2025년 경상북도 도립교향악단 및 무용단 청소용역</h3>
+        <p class="case-org"><b>경상북도</b> · 건물위생관리업</p>
+        <p class="case-pt"><b>실무 포인트</b>2,700만 원대 소규모 공고에 199개사가 몰렸고 그중 1순위였습니다. 금액이 작을수록 예정가격 추첨과 1원 단위 투찰가가 순위를 가르므로, 작은 공고일수록 가격 계산을 생략하면 안 됩니다.</p>
+        <div class="case-meta">공고 20241231132 · 계약일은 계약현황 집계값(2024.12.27)</div>
+      </article>
+
+      <article class="case">
+        <div class="case-top">
+          <span class="case-date">2024.01</span>
+          <span class="case-amt">85,627,000원</span>
+        </div>
+        <h3>2024년 환동해산업연구원 시설경비용역</h3>
+        <p class="case-org"><b>재단법인 환동해산업연구원</b> · 시설경비업무</p>
+        <p class="case-pt"><b>실무 포인트</b>시설경비 단독 용역은 경비업 신고와 현장 배치 인력이 참가 자격의 핵심입니다. 1년 단위로 이어지는 계약이라 첫해 세팅이 다음 해 재계약의 실적이 됩니다.</p>
+        <div class="case-meta">계약번호 202312153DA · 공고 2023121117900</div>
+      </article>
+    </div>
+
+    <p class="sum">2024~2026년 공개 계약 5건 합계 <b>646,389,730원</b> (6억 4,639만 원)</p>
+    <p class="sample-cap">※ 2026-12-07 기준 나라장터 계약현황에서 확인한 계약만 센 숫자입니다. 계약금액은 계약현황 표기 기준이라 공고 금액·부가세 포함 여부에 따라 다를 수 있습니다. 조회는 나라장터 → 계약정보 → 계약현황에서 사업자등록번호 506-81-32412로 하실 수 있습니다.</p>
   </div>
 </section>
 

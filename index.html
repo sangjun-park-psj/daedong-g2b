@@ -238,6 +238,18 @@ header.site{
 }
 .hero h1 em{font-style:normal;color:var(--amber);white-space:nowrap;}
 .hero p.lead{font-size:17.5px;color:#D6E6EA;margin:0 0 26px;max-width:36em}
+/* 손실회피 훅 — 가격(100만 원)보다 먼저 보이는 자리 */
+.loss-hook{
+  margin:0 0 24px;padding:16px 19px 16px;max-width:37em;
+  background:rgba(232,163,61,.10);border:1px solid rgba(232,163,61,.4);
+  border-left:4px solid var(--amber);border-radius:12px;
+  font-size:15px;line-height:1.68;color:#DCEBEE;
+}
+.loss-hook .lh-k{
+  display:block;font-size:11.5px;font-weight:800;letter-spacing:1px;
+  color:var(--amber);margin-bottom:6px;
+}
+.loss-hook b{color:#fff;font-weight:800}
 .hero-btns{display:flex;flex-wrap:wrap;gap:12px}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:9px;
@@ -269,8 +281,15 @@ header.site{
   flex:none;width:22px;height:22px;border-radius:50%;background:var(--teal-3);color:var(--teal);
   font-style:normal;font-weight:800;font-size:12px;display:grid;place-items:center;margin-top:1px;
 }
+.hero-card .anchor-line{
+  margin-top:16px;padding:10px 12px;border-radius:10px;
+  background:var(--amber-soft);border:1px solid #F2DCB4;
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+}
+.hero-card .anchor-line span{font-size:11.5px;font-weight:700;color:#7A5713;letter-spacing:-.2px}
+.hero-card .anchor-line b{font-size:15px;color:#4A3309;letter-spacing:-.4px;white-space:nowrap}
 .hero-card .price-line{
-  margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);
+  margin-top:12px;padding-top:14px;border-top:1px dashed var(--line);
   display:flex;align-items:baseline;justify-content:space-between;gap:10px;
 }
 .hero-card .price-line b{font-size:25px;letter-spacing:-1px}
@@ -317,6 +336,17 @@ section.alt{background:var(--paper-2)}
 #package{background:linear-gradient(180deg,#0C3B4A,#0A3240);color:#fff}
 #package .sec-kicker{color:#9FCFD8}
 #package .sec-head p{color:#C8DDE2}
+/* 앵커링 박스 — 100만 원 표보다 먼저 보이는 시장 규모 */
+.anchor-box{
+  margin:0 0 26px;padding:20px 22px;border-radius:14px;
+  background:rgba(232,163,61,.08);border:1px solid rgba(232,163,61,.34);
+  border-left:4px solid var(--amber);
+}
+.anchor-box .ab-k{font-size:12.5px;font-weight:800;letter-spacing:.6px;color:var(--amber);margin-bottom:7px}
+.anchor-box p{margin:0;font-size:15.5px;line-height:1.72;color:#D6E6EA}
+.anchor-box p + p{margin-top:9px}
+.anchor-box b{color:#fff;font-weight:800}
+.anchor-box .ab-fine{display:block;margin-top:10px;font-size:12.5px;line-height:1.6;color:#9FC3CA}
 .pkg{display:grid;grid-template-columns:1.25fr .75fr;gap:26px;align-items:start}
 .pkg-list{display:grid;gap:14px}
 .pkg-item{
@@ -509,6 +539,11 @@ footer.site .meta{margin-top:12px;line-height:1.7}
         2006년 나라장터 조달업체 등록 이후 20년 넘게 한 해도 거르지 않고 매년 실제로 낙찰받아 온 대표가,
         처음 입찰하는 사업자의 등록부터 첫 투찰까지 직접 잡아 드립니다.
       </p>
+      <div class="loss-hook">
+        <span class="lh-k">놓치는 쪽부터 보세요</span>
+        <b>오늘 하루 나라장터에만 1억 8,348만 ~ 10억 6,638만 원짜리 청소·시설관리 공고 5건이 올라왔습니다.</b>
+        첫 세팅을 몰라 1년을 흘려보내면, 그 1년 동안 매주 쏟아지는 공고는 내 회사와 상관없이 마감됩니다. 기회는 쌓이지 않고 사라집니다.
+      </div>
       <div class="hero-btns">
         <a class="btn btn-primary" href="tel:01032031347">15분 무료 자격 진단 받기</a>
         <a class="btn btn-ghost" href="#package">100만 원 패키지 보기</a>
@@ -531,6 +566,10 @@ footer.site .meta{margin-top:12px;line-height:1.7}
         <li><i>3</i><span>적격심사 때 낼 <b>서류 목록과 사본</b>이 정리된 상태</span></li>
         <li><i>4</i><span>내 업종 공고를 <b>스스로 골라 투찰</b>할 수 있는 눈</span></li>
       </ol>
+      <div class="anchor-line">
+        <span>오늘 하루 이 업종 공고 5건</span>
+        <b>27억 5,354만 원</b>
+      </div>
       <div class="price-line">
         <b>1,000,000원</b>
         <span>부가세 별도 · 단일 패키지</span>
@@ -606,6 +645,20 @@ footer.site .meta{margin-top:12px;line-height:1.7}
       <p>“등록만 해 주는 곳”이 아니라, 실제 투찰까지 되는 상태로 끝냅니다. 항목을 쪼개 팔지 않습니다.</p>
     </div>
 
+    <div class="anchor-box">
+      <div class="ab-k">100만 원을 쓰기 전에, 놓치는 쪽부터 보세요</div>
+      <p>
+        <b>2026년 12월 7일 하루.</b> 나라장터에 올라온 청소·시설관리 공고 5건의 금액만
+        <b>1억 8,348만 원 ~ 10억 6,638만 원</b>, 합계 <b>27억 5,354만 원</b>입니다.
+        가장 작은 공고 한 건도 세팅비 100만 원의 <b>180배가 넘습니다.</b>
+      </p>
+      <p>
+        첫 세팅을 몰라 1년을 흘려보내면, 그 1년 동안 매주 올라온 공고는 내 회사와 상관없이 마감됩니다.
+        기회는 쌓이지 않고 사라지고, 놓친 공고는 다시 돌아오지 않습니다.
+      </p>
+      <span class="ab-fine">※ 낙찰 여부는 경쟁과 예정가격 추첨으로 결정됩니다. 위 금액은 2026-12-07 기준 공고의 기초금액·배정예산이며, 낙찰을 보장하지 않습니다.</span>
+    </div>
+
     <div class="pkg">
       <div class="pkg-list">
         <div class="pkg-item">
@@ -675,7 +728,7 @@ footer.site .meta{margin-top:12px;line-height:1.7}
       <div class="step">
         <div class="no">2</div>
         <h3>적합 판정 → 100만 원 세팅 계약</h3>
-        <p>참가 가능한 업종과 예상 공고 범위, 필요한 서류를 정리해 드리고 범위를 확정한 뒤 계약합니다.</p>
+        <p>참가 가능한 업종과 예상 공고 범위, 필요한 서류를 정리해 드리고 범위를 확정한 뒤 계약합니다. 세팅을 미루는 동안에도 마감되는 공고가 있다는 점만 기억하세요.</p>
         <span class="t">1,000,000원</span>
       </div>
       <div class="step">

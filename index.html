@@ -7,7 +7,9 @@
   단일 HTML 파일 (외부 CDN·웹폰트 없이 동작)
   ------------------------------------------------------------
   · 자주 바꾸는 값은 아래 SITE_CONFIG 한 곳에서 수정합니다.
-  · 금액은 <section id="package"> 의 100만 원 표기, 전화번호는 tel: 링크 두 곳(상단·하단 CTA)에 있습니다.
+  · 금액은 <section id="package"> 의 3단 선택지(.tiers)에 있습니다 — 0원 진단 / 1,000,000원 추천 패키지 /
+    프리미엄 별도 견적. 전화번호는 tel: 링크(상단·하단 CTA·각 카드)에 있습니다.
+  · 2026-12-08: 단일가 가격 박스를 3단 선택지 카드로 개편(11교시 미끼 효과), sw v15 → v16.
   · 카카오톡 오픈채팅은 개설 후 SITE_CONFIG.kakao 에 주소를 넣고,
     본문의 <div id="kakao-slot"> 주석을 풀면 바로 연결됩니다.
   ============================================================
@@ -415,6 +417,44 @@ section.alt{background:var(--paper-2)}
 .pkg-box .btn{width:100%;margin-top:20px}
 .pkg-box .fine{margin:12px 0 0;font-size:12px;color:var(--ink-soft);line-height:1.55}
 
+/* 11교시 — 3단 선택지 가격표(미끼 효과) */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch;margin:0 0 30px}
+.tier{
+  position:relative;display:flex;flex-direction:column;
+  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.16);
+  border-radius:16px;padding:24px 20px 20px;color:#D9E8EC;
+}
+.tier h3{margin:10px 0 5px;font-size:17.5px;line-height:1.42;letter-spacing:-.5px;color:#fff}
+.tier-for{margin:0;font-size:13px;line-height:1.55;color:#A9C7CE;min-height:2.7em}
+.tier-tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.5px;color:#9FCFD8}
+.tier-amt{display:flex;align-items:baseline;gap:5px;margin:14px 0 3px}
+.tier-amt b{font-size:30px;line-height:1;letter-spacing:-1.4px;color:#fff}
+.tier-amt span{font-size:14px;color:#A9C7CE}
+.tier-amt--txt b{font-size:22px;letter-spacing:-.6px}
+.tier-cond{margin:0;font-size:12.5px;line-height:1.55;color:#93B8C0}
+.tier ul{
+  margin:16px 0 0;padding:15px 0 0;list-style:none;display:grid;gap:8px;flex:1;
+  border-top:1px solid rgba(255,255,255,.14);font-size:13.5px;line-height:1.55;
+}
+.tier ul li{display:flex;gap:7px}
+.tier ul li:before{content:"✓";flex:none;color:var(--amber);font-weight:800}
+.tier .btn{width:100%;margin-top:18px;padding:12px 10px;font-size:14.5px}
+.tier--rec{background:#fff;color:var(--ink-soft);border:2px solid var(--amber);box-shadow:0 22px 54px rgba(0,0,0,.32);padding-top:32px}
+.tier--rec h3{color:var(--teal)}
+.tier--rec .tier-tag{color:var(--teal-2)}
+.tier--rec .tier-for,.tier--rec .tier-amt span,.tier--rec .tier-cond{color:var(--ink-soft)}
+.tier--rec .tier-amt b{color:var(--ink)}
+.tier--rec ul{border-top-color:var(--line)}
+.tier--rec ul li:before{color:var(--teal-2)}
+.tier-badge{
+  position:absolute;top:-13px;left:50%;transform:translateX(-50%);white-space:nowrap;
+  background:var(--amber);color:#2B1B00;font-size:11.5px;font-weight:800;
+  letter-spacing:-.2px;padding:5px 12px;border-radius:999px;
+}
+.tier--rec .cta-trust{margin-top:11px;font-size:12.5px;padding:9px 11px}
+.pkg-detail h3{margin:0 0 14px;font-size:19px;letter-spacing:-.5px;color:#fff}
+.pkg-detail .pkg-list{grid-template-columns:1fr 1fr}
+
 /* process */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;counter-reset:s}
 .step{position:relative;padding:26px 26px 26px 0}
@@ -510,6 +550,10 @@ footer.site .meta{margin-top:12px;line-height:1.7}
 
 @media (max-width:960px){
   .hero-grid{grid-template-columns:1fr;gap:30px}
+  .tiers{grid-template-columns:1fr;gap:18px;max-width:560px;margin-left:auto;margin-right:auto}
+  .tier--rec{order:-1}
+  .tier-for{min-height:0}
+  .pkg-detail .pkg-list{grid-template-columns:1fr}
   .pkg{grid-template-columns:1fr}
   .expert{grid-template-columns:1fr}
   .cta-final .inner{grid-template-columns:1fr}
@@ -606,7 +650,7 @@ footer.site .meta{margin-top:12px;line-height:1.7}
       <div class="stats">
         <div class="stat"><b>1999</b><span>주식회사 대동기업 설립</span></div>
         <div class="stat"><b>2006~</b><span>20년 넘게 매년 나라장터 낙찰</span></div>
-        <div class="stat"><b>100만 원</b><span>첫 세팅 올인원 단일가</span></div>
+        <div class="stat"><b>100만 원</b><span>첫 세팅 패키지 기준가</span></div>
       </div>
     </div>
 
@@ -764,9 +808,9 @@ footer.site .meta{margin-top:12px;line-height:1.7}
 <section id="package">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-kicker">단일 패키지</div>
-      <h2>나라장터 입찰 첫 세팅 올인원 자문 — 100만 원</h2>
-      <p>“등록만 해 주는 곳”이 아니라, 실제 투찰까지 되는 상태로 끝냅니다. 항목을 쪼개 팔지 않습니다.</p>
+      <div class="sec-kicker">가격 · 3단 선택</div>
+      <h2>진단 0원 · 첫 세팅 100만 원 · 낙찰 동행 별도 견적</h2>
+      <p>칸이 하나면 “할까 말까”를 고민하게 됩니다. 지금 단계에 맞는 칸을 고르시면 됩니다. 등록만 해 주는 곳이 아니라, 실제 투찰까지 되는 상태로 끝냅니다.</p>
     </div>
 
     <div class="anchor-box">
@@ -783,7 +827,60 @@ footer.site .meta{margin-top:12px;line-height:1.7}
       <span class="ab-fine">※ 낙찰 여부는 경쟁과 예정가격 추첨으로 결정됩니다. 위 금액은 2026-12-07 기준 공고의 기초금액·배정예산이며, 낙찰을 보장하지 않습니다.</span>
     </div>
 
-    <div class="pkg">
+    <div class="tiers">
+      <article class="tier">
+        <span class="tier-tag">기본 · 입문</span>
+        <h3>15분 무료 자격 진단</h3>
+        <p class="tier-for">업종·면허·나라장터 등록 가능 여부 1차 점검</p>
+        <div class="tier-amt"><b>0</b><span>원</span></div>
+        <p class="tier-cond">전화 15분 · 부가세 없음 · 진단 결과로 계약 여부 결정</p>
+        <ul>
+          <li>사업자등록증 업종·직원 수·보유 면허 확인</li>
+          <li>건물위생관리업(1162)·시설관리용역(1260) 등록 가능성 판정</li>
+          <li>참가 가능한 공고 범위와 예상 난이도 안내</li>
+          <li>자격이 안 되면 진단에서 끝 — 비용 0원</li>
+        </ul>
+        <a class="btn btn-ghost" href="tel:01032031347">전화로 무료 진단</a>
+      </article>
+
+      <article class="tier tier--rec">
+        <span class="tier-badge">추천 · 가장 많이 선택</span>
+        <span class="tier-tag">두 번째 단계</span>
+        <h3>나라장터 입찰 첫 세팅 패키지</h3>
+        <p class="tier-for">인증서·조달업체 등록·적격심사 서류 세팅 + 첫 한 달 실전 코칭</p>
+        <div class="tier-amt"><b>1,000,000</b><span>원</span></div>
+        <p class="tier-cond">부가세 별도 · 4항목 올인원 · 진단 후 계약</p>
+        <ul>
+          <li>입찰 가능한 상태로 <b>등록·업종코드 정비</b> 완료</li>
+          <li><b>공동인증서·보안매체</b>까지 화면 단위로 세팅</li>
+          <li><b>적격심사 서류 한 세트</b> + 참가 가능 공고 점수 계산</li>
+          <li>첫 한 달 <b>공고 분석·투찰 코칭 3~5건</b></li>
+        </ul>
+        <a class="btn btn-dark" href="tel:01032031347">전화로 무료 진단 신청</a>
+        <div class="cta-trust cta-trust--light">
+          <span class="ck">✓</span>
+          <span>상담 후 미진행 시 <b>비용 0원</b> · 낙찰 실적 <b>5건(6.46억 원)</b> 보유 대표가 직접 진행</span>
+        </div>
+      </article>
+
+      <article class="tier">
+        <span class="tier-tag">프리미엄</span>
+        <h3>첫 낙찰 동행 월간 자문</h3>
+        <p class="tier-for">공고 선별 · 기초금액 분석 · 투찰 전 서류 점검을 계속 동행</p>
+        <div class="tier-amt tier-amt--txt"><b>별도 견적</b></div>
+        <p class="tier-cond">맞춤 협의 · 월 단위 진행 · 범위 확정 후 착수</p>
+        <ul>
+          <li>매주 내 업종·지역 공고 선별과 우선순위 정리</li>
+          <li>기초금액·낙찰하한율 분석, 투찰가 상한 계산</li>
+          <li>투찰 전 입찰서·서류 최종 점검</li>
+          <li>낙찰 후 계약·이행 단계까지 동행</li>
+        </ul>
+        <a class="btn btn-ghost" href="tel:01032031347">월간 자문 상담</a>
+      </article>
+    </div>
+
+    <div class="pkg-detail">
+      <h3>추천 패키지(100만 원)에 들어가는 것 — 항목을 쪼개 팔지 않습니다</h3>
       <div class="pkg-list">
         <div class="pkg-item">
           <span class="n">1</span>
@@ -813,25 +910,6 @@ footer.site .meta{margin-top:12px;line-height:1.7}
             <p>세팅이 끝난 뒤가 진짜 시작입니다. 내 업종·지역에 맞는 공고를 골라 공고문·과업지시서에서 무엇을 봐야 하는지, 예정가격과 낙찰하한율을 어떻게 다루는지, 실제 투찰 화면에서 무엇을 확인해야 하는지 3~5건을 함께 짚습니다.</p>
           </div>
         </div>
-      </div>
-
-      <div class="pkg-box">
-        <span class="tag">올인원 · 단일가</span>
-        <div class="amount"><b>1,000,000</b><span>원</span></div>
-        <p style="margin:0;font-size:13px;color:var(--ink-soft)">부가세 별도 · 진단 후 계약</p>
-        <hr>
-        <ul>
-          <li>15분 무료 자격 진단 포함</li>
-          <li>등록·인증서·서류·투찰 코칭 4항목</li>
-          <li>첫 1개월 또는 3~5건 코칭</li>
-          <li>업종·지역이 맞지 않으면 계약하지 않습니다</li>
-        </ul>
-        <a class="btn btn-dark" href="tel:01032031347">전화로 무료 진단 신청</a>
-        <div class="cta-trust cta-trust--light">
-          <span class="ck">✓</span>
-          <span>상담 후 미진행 시 <b>비용 0원</b> · 낙찰 실적 <b>5건(6.46억 원)</b> 보유 대표가 직접 진행</span>
-        </div>
-        <p class="fine">계약 전에 가능·불가능을 먼저 말씀드립니다. 자격이 안 되는 경우 진단에서 끝내고 비용을 받지 않습니다.</p>
       </div>
     </div>
   </div>

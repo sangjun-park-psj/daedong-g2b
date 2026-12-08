@@ -11,6 +11,7 @@
     프리미엄 별도 견적. 전화번호는 tel: 링크(상단·하단 CTA·각 카드)에 있습니다.
   · 2026-12-08: 단일가 가격 박스를 3단 선택지 카드로 개편(11교시 미끼 효과), sw v15 → v17.
   · 2026-12-08: 13교시 마감선(월 3개사 집중 세팅 · 2027년 1분기 발주 대비 사전 접수)을 #package 아래에 추가, sw v17 → v18.
+  · 2026-12-08: 14교시 지인 소개 우대(.referral)를 .deadline 바로 아래에 추가 — 동종 대표님·자문사 소개 시 소개사·신규사 양쪽 월간 공고 분석 추가 지원. sw v18 → v19.
   · 카카오톡 오픈채팅은 개설 후 SITE_CONFIG.kakao 에 주소를 넣고,
     본문의 <div id="kakao-slot"> 주석을 풀면 바로 연결됩니다.
   ============================================================
@@ -471,6 +472,24 @@ section.alt{background:var(--paper-2)}
   .deadline-ic{width:32px;height:32px;font-size:15px}
   .deadline p{font-size:14px}
 }
+/* 14교시 — 대표님 소개 우대(양방향 추천 혜택) */
+.referral{
+  display:flex;gap:14px;align-items:flex-start;margin:0 0 26px;
+  padding:18px 22px;border-radius:14px;
+  background:rgba(232,163,61,.06);border:1px solid rgba(232,163,61,.4);
+}
+.referral-ic{
+  flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(232,163,61,.16);color:var(--amber);font-size:16px;line-height:1;
+}
+.referral p{margin:0;min-width:0;font-size:15px;line-height:1.7;color:#D6E6EA;word-break:keep-all;overflow-wrap:anywhere}
+.referral .dl-k{display:block;margin-bottom:4px;font-size:12px;font-weight:800;letter-spacing:.6px;color:var(--amber)}
+.referral b{color:#fff;font-weight:800}
+@media (max-width:720px){
+  .referral{padding:15px 16px;gap:11px}
+  .referral-ic{width:32px;height:32px;font-size:15px}
+  .referral p{font-size:14px}
+}
 .pkg-detail h3{margin:0 0 14px;font-size:19px;letter-spacing:-.5px;color:#fff}
 .pkg-detail .pkg-list{grid-template-columns:1fr 1fr}
 
@@ -904,6 +923,15 @@ footer.site .meta{margin-top:12px;line-height:1.7}
         <span class="dl-k">세팅 접수 한도</span>
         인증서·조달등록·적격심사 서류를 대표가 <b>1:1로 직접</b> 잡아 드리기 때문에 동시 진행은 <b>월 3개사</b>까지입니다.
         <b>2027년 1분기 발주 대비 사전 세팅</b> 접수 중이고, 그달 자리가 차면 다음 달 순번으로 안내드립니다.
+      </p>
+    </div>
+
+    <div class="referral" role="note" aria-label="대표님 소개 우대">
+      <span class="referral-ic" aria-hidden="true">🎁</span>
+      <p>
+        <span class="dl-k">대표님 소개 우대</span>
+        기존 자문사·동종 대표님 소개로 첫 세팅을 진행하시면 <b>소개해 주신 회사와 새로 시작하시는 회사 양쪽에 월간 공고 분석을 추가로 지원</b>합니다.
+        무료 진단 신청 시 소개해 주신 대표님 성함(회사명)을 말씀해 주세요.
       </p>
     </div>
 

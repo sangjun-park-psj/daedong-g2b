@@ -9,7 +9,7 @@
   · 자주 바꾸는 값은 아래 SITE_CONFIG 한 곳에서 수정합니다.
   · 금액은 <section id="package"> 의 3단 선택지(.tiers)에 있습니다 — 0원 진단 / 1,000,000원 추천 패키지 /
     프리미엄 별도 견적. 전화번호는 tel: 링크(상단·하단 CTA·각 카드)에 있습니다.
-  · 2026-12-08: 단일가 가격 박스를 3단 선택지 카드로 개편(11교시 미끼 효과), sw v15 → v16.
+  · 2026-12-08: 단일가 가격 박스를 3단 선택지 카드로 개편(11교시 미끼 효과), sw v15 → v17.
   · 카카오톡 오픈채팅은 개설 후 SITE_CONFIG.kakao 에 주소를 넣고,
     본문의 <div id="kakao-slot"> 주석을 풀면 바로 연결됩니다.
   ============================================================
@@ -436,8 +436,8 @@ section.alt{background:var(--paper-2)}
   margin:16px 0 0;padding:15px 0 0;list-style:none;display:grid;gap:8px;flex:1;
   border-top:1px solid rgba(255,255,255,.14);font-size:13.5px;line-height:1.55;
 }
-.tier ul li{display:flex;gap:7px}
-.tier ul li:before{content:"✓";flex:none;color:var(--amber);font-weight:800}
+.tier ul li{position:relative;padding-left:16px}
+.tier ul li:before{content:"✓";position:absolute;left:0;top:0;color:var(--amber);font-weight:800;line-height:1.55}
 .tier .btn{width:100%;margin-top:18px;padding:12px 10px;font-size:14.5px}
 .tier--rec{background:#fff;color:var(--ink-soft);border:2px solid var(--amber);box-shadow:0 22px 54px rgba(0,0,0,.32);padding-top:32px}
 .tier--rec h3{color:var(--teal)}

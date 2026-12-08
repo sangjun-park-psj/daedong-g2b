@@ -12,6 +12,8 @@
   · 2026-12-08: 단일가 가격 박스를 3단 선택지 카드로 개편(11교시 미끼 효과), sw v15 → v17.
   · 2026-12-08: 13교시 마감선(월 3개사 집중 세팅 · 2027년 1분기 발주 대비 사전 접수)을 #package 아래에 추가, sw v17 → v18.
   · 2026-12-08: 14교시 지인 소개 우대(.referral)를 .deadline 바로 아래에 추가 — 동종 대표님·자문사 소개 시 소개사·신규사 양쪽 월간 공고 분석 추가 지원. sw v18 → v19.
+  · 2026-12-08: 10교시 Before & After 비교표(#beforeafter, .ba-*)를 #cases 아래에 신설, 15교시 솔직한 기준(.honest)을 #package 3단 카드 아래에 추가,
+    12교시 검색 의도 FAQ 3문항(업종코드·첫 달 낙찰·협회/조합 단체 자문) 보강, 8교시 대표가 함께 운영하는 사업(스마트팜·더현장) 한 줄 추가. sw v19 → v20.
   · 카카오톡 오픈채팅은 개설 후 SITE_CONFIG.kakao 에 주소를 넣고,
     본문의 <div id="kakao-slot"> 주석을 풀면 바로 연결됩니다.
   ============================================================
@@ -158,6 +160,30 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "서류가 준비된 경우 등록과 인증서 세팅은 보통 1~2주 안에 끝납니다. 직접생산증명이나 신고증을 새로 받아야 하면 그 기간만큼 늘어납니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "업종코드는 어떤 걸 받아야 하나요? 1162만 있으면 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공고마다 요구하는 업종이 달라 하나로 끝나지 않습니다. 청소·위생 용역은 건물위생관리업(업종코드 1162)이 기본이고, 안내·시설·미화가 묶인 종합관리 용역은 건물(시설)관리용역(1260 등)이 함께 필요합니다. 여기에 건물청소서비스 직접생산증명(세부품명 7611150101)과 중소기업확인서가 붙는 경우가 많습니다. 진단에서 사업자등록증 업종과 보유 신고증을 보고 어느 코드까지 등록 가능한지 정리해 드립니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "첫 달에도 낙찰될 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "보장하지 않습니다. 낙찰은 경쟁과 예정가격 추첨으로 결정되므로 첫 달에 떨어질 수 있습니다. 첫 달의 목표는 낙찰이 아니라 자격과 서류를 갖춘 상태로 실제 투찰을 3~5건 해 보는 것입니다. 떨어진 입찰에서도 개찰 결과와 낙찰하한율을 함께 보면 다음 투찰가를 잡는 기준이 남습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "협동조합·협회에서 단체로 교육이나 자문을 받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "가능합니다. 업종 협회·조합·단체에서 나라장터 입찰 교육이나 단체 자문을 문의하시면 인원과 일정에 맞춰 진행합니다. 단체는 회원사별 업종·실적이 달라 사전에 사업자등록증 업종과 보유 면허를 간단히 받아 두면 설명이 정확해집니다. 온라인으로도 진행하며 방문이 필요하면 별도로 협의합니다."
           }
         }
       ]
@@ -489,6 +515,57 @@ section.alt{background:var(--paper-2)}
   .referral{padding:15px 16px;gap:11px}
   .referral-ic{width:32px;height:32px;font-size:15px}
   .referral p{font-size:14px}
+}
+/* 10교시 — Before & After 전후 비교표 */
+.ba-wrap{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+.ba-grid{display:grid;grid-template-columns:150px 1fr 1fr}
+.ba-row{display:contents}
+.ba-grid .ba-head>div{padding:15px 18px;background:var(--paper-2);font-size:14px;font-weight:800;color:var(--teal);line-height:1.5;letter-spacing:-.01em}
+.ba-grid .ba-head>.ba-th--item{display:flex;align-items:center;color:var(--ink-soft);font-size:13px;letter-spacing:.02em}
+.ba-grid .ba-head>.ba-th--after{background:linear-gradient(180deg,#FDF3E2,#FFFBF2);border-left:1px solid #F2DCB4}
+.ba-k{display:block;margin-bottom:3px;font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--ink-soft)}
+.ba-th--after .ba-k{color:#A2660F}
+.ba-grid .ba-row:not(.ba-head)>div{padding:15px 18px;border-top:1px solid var(--line);font-size:14px;line-height:1.68;color:var(--ink-soft)}
+.ba-grid .ba-row:not(.ba-head)>.ba-item{background:var(--paper-2);font-size:14px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.ba-cell--before{color:#6B7C85}
+.ba-cell--before b{color:#4A5B64;font-weight:800}
+.ba-cell--after{border-left:1px solid #F2DCB4;background:var(--amber-soft);color:#3B2C15}
+.ba-cell--after b{color:var(--teal);font-weight:800}
+.ba-cell--after:before{content:"\2713";margin-right:5px;font-weight:800;color:#A2660F}
+.ba-note{margin-top:14px;font-size:13px;line-height:1.72;color:var(--ink-soft)}
+.ba-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+@media (max-width:720px){
+  .ba-grid{display:block}
+  .ba-row{display:block;padding:16px;border-top:1px solid var(--line)}
+  .ba-row.ba-head{display:none}
+  .ba-head + .ba-row{border-top:0}
+  .ba-grid .ba-row:not(.ba-head)>div{padding:0;border:0}
+  .ba-grid .ba-row:not(.ba-head)>.ba-item{margin-bottom:9px;background:none;font-size:16px}
+  .ba-grid .ba-row:not(.ba-head)>.ba-cell{padding:10px 12px;border-radius:10px;font-size:13.5px;line-height:1.62;border:0}
+  .ba-cell--before{background:#F1F4F6;color:#5D6E77}
+  .ba-cell--after{margin-top:7px;background:var(--amber-soft);border:1px solid #F2DCB4}
+  .ba-cell:before{display:block;margin:0 0 4px;font-size:11px;font-weight:800;letter-spacing:.12em}
+  .ba-cell--before:before{content:"BEFORE";color:#84949D}
+  .ba-cell--after:before{content:"AFTER";color:#A2660F}
+  .ba-cta .btn{flex:1 1 100%}
+}
+/* 15교시 — 솔직한 기준(투명성) */
+.honest{
+  display:flex;gap:14px;align-items:flex-start;margin:0 0 26px;
+  padding:18px 22px;border-radius:14px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.22);border-left:4px solid #9FCFD8;
+}
+.honest-ic{
+  flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(159,207,216,.16);color:#BFE0E6;font-weight:900;font-size:16px;line-height:1;
+}
+.honest p{margin:0;min-width:0;font-size:15px;line-height:1.7;color:#D6E6EA;word-break:keep-all;overflow-wrap:anywhere}
+.honest .hn-k{display:block;margin-bottom:4px;font-size:12px;font-weight:800;letter-spacing:.6px;color:#9FCFD8}
+.honest b{color:#fff;font-weight:800}
+@media (max-width:720px){
+  .honest{padding:15px 16px;gap:11px}
+  .honest-ic{width:32px;height:32px;font-size:15px}
+  .honest p{font-size:14px}
 }
 .pkg-detail h3{margin:0 0 14px;font-size:19px;letter-spacing:-.5px;color:#fff}
 .pkg-detail .pkg-list{grid-template-columns:1fr 1fr}
@@ -842,6 +919,61 @@ footer.site .meta{margin-top:12px;line-height:1.7}
   </div>
 </section>
 
+<!-- ================= BEFORE & AFTER (10교시) ================= -->
+<section class="alt" id="beforeafter" aria-labelledby="baTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">Before &amp; After</div>
+      <h2 id="baTitle">혼자 준비한 입찰 vs <em>세팅을 끝낸 입찰</em></h2>
+      <p>같은 회사, 같은 업종이라도 출발선이 다릅니다. 왼쪽은 지금 혼자 준비하실 때, 오른쪽은 대동기업 세팅을 마친 뒤입니다.</p>
+    </div>
+
+    <div class="ba-wrap">
+      <div class="ba-grid">
+        <div class="ba-head ba-row">
+          <div class="ba-th--item">비교 항목</div>
+          <div class="ba-th--before"><span class="ba-k">BEFORE</span>혼자 준비할 때</div>
+          <div class="ba-th--after"><span class="ba-k">AFTER</span>대동기업 세팅 후</div>
+        </div>
+
+        <div class="ba-row">
+          <div class="ba-item">공고 찾기</div>
+          <div class="ba-cell ba-cell--before">업종·지역·면허 조건을 <b>공고마다 하나씩 대조</b>하며 하루를 씁니다. 참가가 되는지 확신 없이 지원합니다.</div>
+          <div class="ba-cell ba-cell--after">내 업종·지역 조건으로 <b>참가 가능한 공고만</b> 추려, 마감·금액·자격을 한눈에 봅니다.</div>
+        </div>
+
+        <div class="ba-row">
+          <div class="ba-item">적격심사 서류</div>
+          <div class="ba-cell ba-cell--before">낼 서류를 <b>공고마다 다시 찾고</b>, 빠진 서류를 마감일에야 발견합니다.</div>
+          <div class="ba-cell ba-cell--after">한 세트로 정리된 서류와 <b>공고별 점수 계산</b>으로, 낼 서류와 순서가 정해져 있습니다.</div>
+        </div>
+
+        <div class="ba-row">
+          <div class="ba-item">투찰 환경</div>
+          <div class="ba-cell ba-cell--before">인증서·보안매체 오류로 <b>마감 직전 제출이 막히고</b>, 원인을 혼자 찾습니다.</div>
+          <div class="ba-cell ba-cell--after">실제 투찰이 되는 환경까지 <b>화면 단위로 세팅</b>하고, 첫 3~5건은 함께 봅니다.</div>
+        </div>
+
+        <div class="ba-row">
+          <div class="ba-item">낙찰 이후</div>
+          <div class="ba-cell ba-cell--before">낙찰돼도 계약·이행 서류에서 다시 막혀 <b>일정을 놓칩니다</b>.</div>
+          <div class="ba-cell ba-cell--after">필요하면 <b>계약·이행 단계까지 동행</b>합니다(월간 자문).</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="ba-note">
+      ※ 세팅은 대표가 1:1로 직접 진행하고, 자격이 안 맞으면 계약 전에 먼저 말씀드립니다.
+      위 비교는 실제 상담에서 가장 자주 나오는 차이 네 가지만 골랐습니다.
+    </p>
+
+    <div class="ba-cta">
+      <a class="btn btn-primary" href="tel:01032031347">15분 무료 자격 진단 받기</a>
+      <a class="btn btn-dark" href="#package">패키지·가격 보기</a>
+    </div>
+  </div>
+</section>
+
 <!-- ================= PACKAGE ================= -->
 <section id="package">
   <div class="wrap">
@@ -915,6 +1047,16 @@ footer.site .meta{margin-top:12px;line-height:1.7}
         </ul>
         <a class="btn btn-ghost" href="tel:01032031347">월간 자문 상담</a>
       </article>
+    </div>
+
+    <div class="honest" role="note" aria-label="솔직한 안내">
+      <span class="honest-ic" aria-hidden="true">!</span>
+      <p>
+        <span class="hn-k">솔직히 말씀드립니다</span>
+        <b>낙찰 100% 보장은 하지 않습니다</b> — 입찰 첫 달엔 떨어질 수 있습니다.
+        대신 1999년 설립·2006년 조달등록 이래 매년 낙찰을 이어온 <b>실전 서류·자격 기준</b>을 그대로 잡아드리고,
+        조건이 안 맞으면 시작 전에 솔직히 말씀드립니다.
+      </p>
     </div>
 
     <div class="deadline" role="note" aria-label="세팅 접수 한도">
@@ -1101,12 +1243,17 @@ footer.site .meta{margin-top:12px;line-height:1.7}
         그래서 이 자문은 “입찰 대행”이 아니라 <b>내 회사가 스스로 입찰하게 만드는 세팅</b>입니다.
         세팅이 끝난 뒤에도 공고를 읽고 판단하는 기준이 남도록 정리해 드립니다.
       </p>
+      <p>
+        대표는 이 법인 외에도 <b>스마트팜공인중개사사무소</b>와 <b>더현장 경매임장센터</b>(법원 매수신청대리인 제12-24-9호)를 직접 운영합니다.
+        여러 사업장의 자격·등록·서류를 스스로 챙겨 온 사람이 상담을 받습니다.
+      </p>
       <div class="cred">
         <div><span>업력</span>1999년 7월 법인 설립 (사업자등록증 개업일)</div>
         <div><span>실적</span>2006년 나라장터 조달업체 등록 이후 20년 넘게 한 해도 거르지 않고 매년 낙찰</div>
         <div><span>업종</span>건물위생관리업(1162) · 건물시설유지관리업 계열</div>
         <div><span>지역</span>포항·경북 기반, 전국 공고 분석 가능</div>
         <div><span>공개실적</span>나라장터 계약현황 2024~2026년 5건 · 합계 6억 4,639만 원</div>
+        <div><span>함께 운영</span>스마트팜공인중개사사무소(공인중개사 제47113-2025-00056호) · 더현장 경매임장센터(법원 매수신청대리인 제12-24-9호)</div>
         <div><span>법인</span>주식회사 대동기업 · 대표 박상준 · 사업자등록번호 506-81-32412</div>
         <div><span>소재</span>경상북도 포항시 북구 칠성로 7-1, 201호(남빈동, 디자인상가)</div>
       </div>
@@ -1207,6 +1354,31 @@ footer.site .meta{margin-top:12px;line-height:1.7}
     <details class="faq">
       <summary>세팅은 얼마나 걸리나요?</summary>
       <div class="a">서류가 준비된 경우 등록과 인증서 세팅은 보통 1~2주 안에 끝납니다. 직접생산증명이나 신고증을 새로 받아야 하면 그 기간만큼 늘어납니다.</div>
+    </details>
+    <details class="faq">
+      <summary>업종코드는 어떤 걸 받아야 하나요? 1162만 있으면 되나요?</summary>
+      <div class="a">
+        공고마다 요구하는 업종이 달라서 하나로 끝나지 않습니다. 청소·위생 용역은 <b>건물위생관리업(업종코드 1162)</b>이 기본이고,
+        안내·시설·미화가 묶인 종합관리 용역은 <b>건물(시설)관리용역(1260 등)</b>이 함께 필요합니다.
+        여기에 건물청소서비스 직접생산증명(세부품명 7611150101)과 중소기업확인서가 붙는 경우가 많습니다.
+        진단에서 사업자등록증의 업종과 보유 신고증을 보고, 어느 코드까지 지금 등록 가능한지 / 무엇을 먼저 받아야 하는지를 정리해 드립니다.
+      </div>
+    </details>
+    <details class="faq">
+      <summary>첫 달에도 낙찰될 수 있나요?</summary>
+      <div class="a">
+        보장하지 않습니다. 낙찰은 경쟁과 예정가격 추첨으로 결정되므로 <b>첫 달에 떨어질 수 있습니다.</b>
+        첫 달의 목표는 낙찰이 아니라 <b>자격과 서류를 갖춘 상태로 실제 투찰을 3~5건 해 보는 것</b>입니다.
+        떨어진 입찰에서도 개찰 결과와 하한율을 함께 보면 다음 투찰가를 잡는 기준이 남습니다.
+      </div>
+    </details>
+    <details class="faq">
+      <summary>협동조합·협회에서 단체로 교육이나 자문을 받을 수 있나요?</summary>
+      <div class="a">
+        가능합니다. 업종 협회·조합·단체에서 나라장터 입찰 교육이나 단체 자문을 문의하시면 인원과 일정에 맞춰 진행합니다.
+        단체는 회원사별 업종·실적이 달라, 사전에 사업자등록증 업종과 보유 면허를 간단히 받아 두면 당일 설명이 훨씬 정확해집니다.
+        온라인으로도 진행하며, 방문이 필요하면 별도로 협의합니다.
+      </div>
     </details>
   </div>
 </section>

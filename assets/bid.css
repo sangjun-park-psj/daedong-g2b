@@ -108,3 +108,39 @@ table.t td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:no
 footer.site{border-top:1px solid var(--line);padding:24px 0 40px;font-size:12.5px;color:var(--ink-soft)}
 footer.site b{color:var(--ink)}
 .hidden{display:none !important}
+/* ===== 2026-12-12 확정 추천 투찰금액 카드 ===== */
+.pickblock{background:linear-gradient(180deg,#FBF6EC 0%,#FFFFFF 320px)}
+.picks{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+@media(max-width:900px){.picks{grid-template-columns:1fr}}
+.pick,.g2pick{position:relative;background:#fff;border:1.5px solid #E4D9C3;border-radius:16px;padding:18px 18px 16px;box-shadow:0 6px 20px rgba(12,59,74,.06)}
+.pick::before,.g2pick::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:16px 0 0 16px;background:linear-gradient(180deg,var(--amber),#C97E17)}
+.pick-top{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pick-dday{margin-left:auto;font-size:12px;font-weight:800;color:var(--ink-soft);white-space:nowrap}
+.pick-dday.soon{color:var(--red)}
+.pick h3,.g2pick h3{margin:10px 0 2px;font-size:16px;letter-spacing:-.3px;line-height:1.4}
+.pick h3 span{display:block;font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-top:2px}
+.pick-amt{margin:12px 0 2px;display:flex;align-items:baseline;gap:4px;flex-wrap:wrap}
+.pick-amt .k{font-size:11.5px;font-weight:800;color:#8A5A12;background:var(--amber-soft);padding:3px 8px;border-radius:999px;margin-right:6px}
+.pick-amt b{font-size:clamp(22px,4.4vw,29px);font-weight:900;letter-spacing:-1px;color:var(--teal);font-variant-numeric:tabular-nums}
+.pick-amt i{font-style:normal;font-size:15px;font-weight:800;color:var(--teal)}
+.pick-amt .unit{font-size:11.5px;color:var(--ink-soft);font-weight:700;margin-left:2px}
+.pick-vat{font-size:12.5px;color:var(--ink-soft);font-weight:700}
+.pick-basis{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--paper-2);font-size:12.5px;line-height:1.65;color:var(--ink-soft)}
+.pick-basis b{color:var(--ink)}
+.pick-note{margin-top:8px;font-size:12px;line-height:1.6;color:#8A5A12}
+.pick-foot{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.pick-foot a.go{margin-left:auto;text-decoration:none;font-size:13px;font-weight:800;color:#fff;background:var(--teal);padding:9px 14px;border-radius:10px;white-space:nowrap}
+.pick-foot a.go:hover{background:var(--teal-2)}
+.pickrule{margin-top:16px;font-size:13px;line-height:1.75}
+.pickrule code{display:inline-block;background:#0C3B4A;color:#fff;padding:4px 9px;border-radius:8px;font-size:12.5px}
+.pending{margin-top:14px}
+.g2picks{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+@media(max-width:900px){.g2picks{grid-template-columns:1fr}}
+.g2pick .meta{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+.g2pick .chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 8px}
+.g2row{display:flex;gap:8px;align-items:baseline;font-size:13px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.g2row span{min-width:76px;color:var(--ink-soft);font-weight:700;font-size:12.5px}
+.g2row b{font-variant-numeric:tabular-nums}
+.g2row em{font-style:normal;font-size:11.5px;color:var(--ink-soft)}
+.pick-foot a.go.ghost{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}
+.pick-foot a.go.ghost:hover{background:var(--teal-3)}

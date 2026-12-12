@@ -179,7 +179,7 @@
       '마감 전 ' + DATA.counts.total + '건 가운데 ' + DATA.counts.analyzed +
       '건은 공고문 산출내역서까지 확인해 최저 유효 투찰가를 계산했습니다. 금액은 부가세 제외 기준입니다.';
 
-    document.getElementById('picks').innerHTML = DATA.picks.map(pickCard).join('');
+    document.getElementById('picks').innerHTML = DATA.picks.slice().sort((a, b) => a.deadline.localeCompare(b.deadline)).map(pickCard).join('');
 
     document.getElementById('pickRule').innerHTML =
       '<b>추천 금액을 어떻게 계산했나</b><br>' + DATA.pickNote +
@@ -234,7 +234,7 @@
       '<h3>' + esc(p.apt) + ' <span>' + esc(p.title) + '</span></h3>' +
       '<div class="pick-amt"><span class="k">추천 투찰금액</span><b>' + D.won(p.amount) + '</b><i>원</i>' +
       '<span class="unit">부가세 제외 · ' + p.months + '개월 총액</span></div>' +
-      '<div class="pick-vat">부가세 포함 ' + D.won(p.vat) + '원 · 월 ' + D.won(Math.round(p.amount / p.months)) + '원</div>' +
+      '<div class="pick-vat">부가세 포함 ' + D.won(p.vat) + '원</div>' +
       '<div class="pick-basis"><b>산출 근거</b><br>' + esc(p.basis) + '</div>' +
       (p.note ? '<div class="pick-note">' + esc(p.note) + '</div>' : '') +
       '<div class="pick-foot"><span class="chip gray">' + p.suc + '</span>' +

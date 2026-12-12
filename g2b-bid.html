@@ -183,9 +183,9 @@
   });
 
   function kindOf(p) {
-    if (/경비/.test(p.title)) return '경비';
-    if (/시설관리|건물관리|청사|시설/.test(p.title)) return '시설';
-    return '청소';
+    if (/청소|미화/.test(p.title)) return '청소';
+    if (/경비|주차/.test(p.title)) return '경비';
+    return '시설';
   }
 
   function init() {
@@ -248,7 +248,7 @@
     const ord = p.no.split('-')[1];
     return '<article class="g2pick">' +
       '<div class="chips"><span class="chip">' + p.region + '</span><span class="chip gray">' + kindOf(p) + '</span>' +
-      '<span class="chip">' + (p.regional === '지역제한' ? '지역제한' : '전국') + '</span>' +
+      (p.regional === '지역제한' ? '<span class="chip">지역제한</span>' : '') +
       '<span class="chip">' + p.method.split('-')[0] + '</span>' +
       '<span class="pick-dday' + (soon ? ' soon' : '') + '">' + p.deadline.slice(0, 16) + ' · ' + D.ddayLabel(p.deadline) + '</span></div>' +
       '<h3>' + esc(p.title) + '</h3>' +

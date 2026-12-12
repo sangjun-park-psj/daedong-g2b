@@ -254,6 +254,18 @@ header.site{
 }
 .head-cta:hover{background:var(--teal-2)}
 .head-cta small{font-weight:500;opacity:.8;font-size:12px}
+.head-menu{margin-left:auto;display:flex;align-items:center;gap:2px}
+.head-menu a{
+  text-decoration:none;font-size:13.5px;font-weight:700;color:var(--ink-soft);
+  padding:8px 10px;border-radius:999px;white-space:nowrap;
+}
+.head-menu a:hover{background:var(--teal-3);color:var(--teal)}
+.head-menu + .head-cta{margin-left:10px}
+@media(max-width:720px){
+  .head-menu a{font-size:12.5px;padding:7px 7px}
+  .head-menu a:first-child{display:none}
+  .site-inner{gap:6px}
+}
 
 /* ---------- hero ---------- */
 .hero{
@@ -743,6 +755,11 @@ footer.site .meta{margin-top:12px;line-height:1.7}
         <span>공공입찰 세팅 연구소</span>
       </span>
     </a>
+    <nav class="head-menu" aria-label="주요 메뉴">
+      <a href="./#package">세팅 안내</a>
+      <a href="apt-bid.html">아파트 입찰</a>
+      <a href="g2b-bid.html">공공입찰</a>
+    </nav>
     <a class="head-cta" href="tel:01032031347">
       <span>무료 자격 진단</span><small>15분</small>
     </a>

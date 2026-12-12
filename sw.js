@@ -1,12 +1,16 @@
 /* (주)대동기업 공공입찰 세팅 연구소 — 서비스워커 */
-const CACHE = 'daedong-g2b-v22';
+const CACHE = 'daedong-g2b-v23';
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
-  './og-image.png'
+  './og-image.png',
+  './apt-bid.html',
+  './g2b-bid.html',
+  './assets/bid.css',
+  './assets/gate.js'
 ];
 
 self.addEventListener('install', (event) => {

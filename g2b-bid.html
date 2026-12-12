@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0C3B4A">
+<title>공공입찰 — 나라장터·국방부·한전 (인증) | (주)대동기업</title>
+<link rel="stylesheet" href="assets/bid.css">
+<link rel="icon" href="icon-192.png">
+</head>
+<body>
+<header class="site">
+  <div class="wrap site-inner">
+    <a class="brand" href="./">
+      <span class="brand-mark">대동</span>
+      <span class="brand-txt"><b>(주)대동기업</b><span>공공입찰 세팅 연구소</span></span>
+    </a>
+    <nav class="menu">
+      <a href="./">홈</a>
+      <a href="apt-bid.html">아파트 입찰</a>
+      <a class="on" href="g2b-bid.html">공공입찰</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">인증 전용 · 나라장터 · 국방부 · 한전</span>
+    <h1>공공입찰 낙찰하한율 · 투찰가 제시</h1>
+    <p>2026년 기준 낙찰하한율과 사정률 구간으로 건물위생관리·경비·시설관리 용역 투찰가를 계산합니다.</p>
+  </div>
+</section>
+
+<section class="gate" id="gate">
+  <div class="wrap">
+    <form class="gate-box" id="gateForm">
+      <h2>비밀번호</h2>
+      <p>공공입찰 자료실입니다. 비밀번호를 입력하면 기준표와 계산기가 열립니다.</p>
+      <input id="gateInput" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••">
+      <button id="gateBtn" type="submit">열기</button>
+      <div class="gate-msg" id="gateMsg"></div>
+      <div class="gate-note">자료는 암호화되어 저장되어 있으며, 비밀번호는 서버·화면 어디에도 남지 않습니다.</div>
+    </form>
+  </div>
+</section>
+
+<main id="content" class="hidden">
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">입찰가 제시란</div>
+        <h2>발주처·기초금액만 넣으면 투찰가가 나옵니다</h2>
+        <p>낙찰하한율은 공고문 값이 최종입니다. 아래는 2026-12-12 기준 공개 기준값으로 계산합니다.</p>
+      </div>
+      <div class="card calc">
+        <div class="row">
+          <div>
+            <label class="f" for="gOrg">발주처</label>
+            <select class="f" id="gOrg">
+              <option value="state">국가기관·조달청 (복수예가 ±2%)</option>
+              <option value="local">지방자치단체 (±3%)</option>
+            </select>
+          </div>
+          <div>
+            <label class="f" for="gRateKind">적용 기준</label>
+            <select class="f" id="gRateKind"></select>
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label class="f" for="gBase">기초금액 (부가세 포함 금액)</label>
+            <input class="f" id="gBase" type="number" inputmode="numeric" min="0" step="1000" placeholder="예: 185533700">
+            <div class="hint">공고문 ‘기초금액’ 칸의 금액을 그대로 넣으세요.</div>
+          </div>
+          <div>
+            <label class="f" for="gVat">계산 기준</label>
+            <select class="f" id="gVat">
+              <option value="in">기초금액은 부가세 포함</option>
+              <option value="ex">기초금액은 부가세 제외</option>
+            </select>
+            <div class="hint">나라장터는 총액을 부가세 포함으로 표시하는 경우가 많습니다.</div>
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label class="f" for="gCustom">낙찰하한율 직접 입력 (%)</label>
+            <input class="f" id="gCustom" type="number" step="0.001" placeholder="공고문 값 (예: 89.995)">
+            <div class="hint">입력하면 위 기준 대신 이 값을 씁니다.</div>
+          </div>
+          <div>
+            <label class="f">사정률 가정</label>
+            <div class="hint" id="gSpread"></div>
+          </div>
+        </div>
+
+        <div class="scen" id="gScen"></div>
+        <div class="note" style="margin-top:12px" id="gNote"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">2026년 기준표</div>
+        <h2>발주처별 낙찰하한율</h2>
+        <p>2026년 5월 26일·7월 27일 개정으로 청소·경비·시설관리는 <b>89.995%</b>가 기준입니다. 재공고는 최초 공고 기준을 따릅니다.</p>
+      </div>
+      <div class="card" style="overflow-x:auto">
+        <table class="t" id="gTable">
+          <thead><tr><th>발주처</th><th>구분</th><th class="num">낙찰하한율</th><th>산식·근거</th><th>시행</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">최근 동향</div>
+        <h2>이번 주 공공 용역 시장</h2>
+        <p>나라장터 공개 정보를 정리한 주간 집계입니다. 시설관리·청소는 이번 주 836건으로 지난주(668건)보다 늘었습니다.</p>
+      </div>
+      <div class="grid g2" id="gMarket"></div>
+      <div class="foot-note" id="gNotes"></div>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">바로 조회</div>
+        <h2>진행 중 공고는 여기서 확인</h2>
+        <p>나라장터·국방전자조달·한전 SRMS는 로그인과 업종 등록이 필요해 목록을 그대로 옮겨 오지 않습니다. 아래 링크로 최신 공고를 확인하세요.</p>
+      </div>
+      <div class="grid g2" id="gLinks"></div>
+      <div class="card" style="margin-top:14px">
+        <h3 style="margin:0 0 8px;font-size:15px">검색 조건 예시 (건물위생관리·경비·시설관리)</h3>
+        <div class="note" id="gSample"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <b>(주)대동기업</b> · 대표 박상준 · 사업자등록번호 506-81-32412 · 포항시 북구 칠성로 7-1, 201호<br>
+    기준일 <span id="upd"></span> · 근거: 조달청 일반용역 적격심사 세부기준(공고 제2026-260호·제2026-390호), 행정안전부 지방자치단체 입찰시 낙찰자 결정기준, 국방부 적격심사 기준 · 문의 010-3203-1347
+  </div>
+</footer>
+
+<script src="assets/gate.js"></script>
+<script>
+(function () {
+  const D = window.DaedongBid;
+  let DATA = null;
+
+  D.mountGate({
+    formId: 'gateForm', inputId: 'gateInput', buttonId: 'gateBtn',
+    msgId: 'gateMsg', gateId: 'gate', contentId: 'content',
+    dataUrl: 'data/g2b-bid.json',
+    onReady(data) { DATA = data; init(); }
+  });
+
+  function init() {
+    document.getElementById('upd').textContent = DATA.updated;
+
+    const sel = document.getElementById('gRateKind');
+    DATA.rates.forEach((r, i) => {
+      const o = document.createElement('option');
+      o.value = i; o.textContent = '[' + r.group + '] ' + r.name + ' — ' + r.rate + (r.rate !== '공고문' ? '%' : '');
+      sel.appendChild(o);
+    });
+    sel.value = '0';
+
+    document.getElementById('gTable').querySelector('tbody').innerHTML = DATA.rates.map(r =>
+      '<tr><td>' + r.group + '</td><td>' + r.name + '</td><td class="num"><b>' + r.rate + '</b>' + (r.rate !== '공고문' ? '%' : '') + '</td>' +
+      '<td>' + r.base + (r.was && r.was !== '-' ? '<br><span style="color:#41535D">종전 ' + r.was + '</span>' : '') + '</td>' +
+      '<td>' + r.since + '</td></tr>').join('');
+
+    document.getElementById('gMarket').innerHTML = DATA.market.map(m =>
+      '<div class="stat"><b>' + m.v + '</b><span>' + m.k + '</span></div>').join('');
+
+    document.getElementById('gNotes').innerHTML = DATA.notes.map(n => '· ' + n).join('<br>');
+
+    document.getElementById('gLinks').innerHTML = DATA.links.map(l =>
+      '<div class="card"><h3 style="margin:0 0 4px;font-size:15.5px"><a href="' + l.url + '" target="_blank" rel="noopener" style="text-decoration:none;color:#0C3B4A">' + l.name + ' →</a></h3>' +
+      '<div class="note">' + l.note + '</div></div>').join('');
+
+    document.getElementById('gSample').innerHTML = DATA.samples.map(s =>
+      '<b>' + s.org + ' · ' + s.name + '</b><br>기초금액 ' + s.base + ' / 추정가격 ' + s.est + ' / 낙찰하한율 ' + s.rate + '<br><span style="color:#41535D">' + s.note + '</span>').join('<br><br>') +
+      '<br><br>· 나라장터: 입찰 → 입찰공고 → 용역 → 업종(건물위생관리업 1162 / 건물시설유지관리 1260 등) + 지역 + 마감일 필터' +
+      '<br>· 국방부: 국방전자조달시스템에서 ‘청소·경비·시설관리’ 키워드로 조회 (군부대 관할 지역 확인)' +
+      '<br>· 한전: SRMS 협력업체 등록 후 ‘용역’ 공고 열람, 하한율은 공고문 기준';
+
+    render();
+    ['gOrg','gRateKind','gBase','gVat','gCustom'].forEach(id =>
+      document.getElementById(id).addEventListener('input', render));
+    document.getElementById('gRateKind').addEventListener('change', render);
+  }
+
+  function render() {
+    const org = document.getElementById('gOrg').value;
+    const idx = Number(document.getElementById('gRateKind').value);
+    const rate = DATA.rates[idx];
+    const vat = document.getElementById('gVat').value;
+    let base = Number(document.getElementById('gBase').value) || 0;
+    if (vat === 'in') base = Math.round(base / 1.1);
+    const custom = Number(document.getElementById('gCustom').value) || 0;
+    const lower = custom > 0 ? custom : (parseFloat(rate.rate) || 0);
+    document.getElementById('gSpread').textContent =
+      '기초금액 ' + (org === 'local' ? '±3%' : '±2%') + ' 범위 15개 복수예비가격 중 4개 추첨 평균 → 예정가격. 계산기는 보수 ' +
+      (org === 'local' ? '98.5' : '99.0') + '% · 표준 100.0% · 공격 ' + (org === 'local' ? '100.75' : '100.5') + '%로 가정합니다.';
+
+    if (!base || !lower) {
+      document.getElementById('gScen').innerHTML = '<div class="empty" style="grid-column:1/-1">기초금액과 하한율을 입력하면 계산됩니다.</div>';
+      document.getElementById('gNote').innerHTML = '하한율 ' + (lower ? lower + '%' : '—') + ' · 공고문에 적힌 하한율이 항상 우선입니다.';
+      return;
+    }
+    const r = D.g2bCalc({ base: base, org: org, rate: 'custom', customRate: lower });
+    const card = (label, s, cls) =>
+      '<div class="s ' + (cls || '') + '"><div class="k">' + label + '</div>' +
+      '<div class="v">' + D.won(s.price) + '원</div>' +
+      '<div class="r">투찰률 ' + s.rate.toFixed(3) + '% · 사정률 ' + s.sajung.toFixed(2) + '%</div>' +
+      '<div class="vat">부가세 포함 ' + D.won(s.total) + '원</div></div>';
+    document.getElementById('gScen').innerHTML =
+      card('보수적 (사정률 낮게)', r.safe) + card('표준', r.mid, 'mid') + card('공격적 (사정률 높게)', r.low);
+    document.getElementById('gNote').innerHTML =
+      '· 적용 하한율 <b>' + lower + '%</b> · 최악의 경우(사정률 ' + (org === 'local' ? '97' : '98') + '%, 하한 정확히) 낙찰하한 금액은 <b>' + D.won(r.floor) + '원</b>입니다.<br>' +
+      '· 하한율 바로 위로 쓰면 ‘탈락은 면하지만 낙찰 보장은 없습니다’. 경쟁사 투찰률 분포와 내 원가를 함께 보세요.<br>' +
+      '· 예정가격은 개찰 때 확정되므로, 위 금액은 기초금액과 사정률 가정으로 계산한 참고값입니다.';
+  }
+})();
+</script>
+</body>
+</html>

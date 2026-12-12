@@ -1,5 +1,5 @@
 /* (주)대동기업 공공입찰 세팅 연구소 — 서비스워커 */
-const CACHE = 'daedong-g2b-v23';
+const CACHE = 'daedong-g2b-v24';
 const ASSETS = [
   './',
   './index.html',
@@ -32,6 +32,20 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+
+  // 인증 자료(data/)는 항상 최신을 먼저 받아 옵니다. (캐시는 오프라인 대비)
+  if (url.pathname.indexOf('/data/') !== -1) {
+    event.respondWith(
+      fetch(req).then((res) => {
+        if (res && res.status === 200) {
+          const copy = res.clone();
+          caches.open(CACHE).then((cache) => cache.put(req, copy));
+        }
+        return res;
+      }).catch(() => caches.match(req))
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(req).then((cached) => {

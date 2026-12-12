@@ -90,6 +90,10 @@
 .bd .foot{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
 .bd .foot a{font-size:12.5px;font-weight:800;text-decoration:none;border:1.5px solid var(--line);border-radius:9px;padding:7px 11px;color:var(--teal)}
 .bd .foot a.p{background:var(--teal);border-color:var(--teal);color:#fff}
+.watch{border:1.5px solid #D8E7E2;background:#fff;border-radius:8px;font-size:12px;font-weight:800;color:#12704F;padding:4px 9px;cursor:pointer;margin-left:6px}
+.watch.on{background:#E7F6EF;border-color:#7FC7AC}
+.copy{border:1.5px solid #D8E7E2;background:#fff;border-radius:8px;font-size:11.5px;font-weight:800;color:#41535D;padding:4px 8px;cursor:pointer;margin-left:6px}
+.copy:active{background:#EEF4F6}
 .more{display:block;width:100%;margin-top:16px;padding:13px;border:1.5px dashed #CFDDE2;background:#fff;border-radius:14px;font-weight:900;font-size:14px;color:var(--teal);cursor:pointer}
 /* rule & table */
 .rule{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;font-size:13.5px;line-height:1.75}
@@ -348,7 +352,8 @@ table.t tr.cannot td{color:#7B8C94}
       '<button class="pill on" data-st="">전체 <span class="n">' + DATA.cards.length + '</span></button>' +
       '<button class="pill" data-st="can">참가 가능 <span class="n">' + s.ok + '</span></button>' +
       '<button class="pill" data-st="priced">추천가 있음 <span class="n">' + s.priced + '</span></button>' +
-      '<button class="pill" data-st="no">참가 불가 <span class="n">' + s.no + '</span></button>';
+      '<button class="pill" data-st="no">참가 불가 <span class="n">' + s.no + '</span></button>' +
+      '<button class="pill" data-st="watch">관심 <span class="n" id="nWatch">' + watch().length + '</span></button>';
 
     document.getElementById('chips').querySelectorAll('.pill').forEach(b => b.addEventListener('click', () => {
       document.querySelectorAll('#chips .pill').forEach(x => x.classList.remove('on'));
@@ -378,7 +383,36 @@ table.t tr.cannot td{color:#7B8C94}
     });
     document.getElementById('moreBtn').addEventListener('click', () => { PAGE += 1; render(); });
 
+    document.getElementById('cards').addEventListener('click', ev => {
+      const t = ev.target;
+      if (t && t.dataset && t.dataset.watch) {
+        const on = toggleWatch(t.dataset.watch);
+        t.textContent = on ? '★ 관심' : '☆ 관심';
+        t.classList.toggle('on', on);
+        if (STATE === 'watch') render();
+      } else if (t && t.dataset && t.dataset.copy) {
+        const v = t.dataset.copy;
+        const done = () => { const o = t.textContent; t.textContent = '복사됨'; setTimeout(() => { t.textContent = o; }, 1200); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done, done);
+        else done();
+      }
+    });
+
     renderCal(); render(); renderNoTable();
+  }
+
+  const WKEY = 'ddg_purchase_watch';
+  function watch() {
+    try { return JSON.parse(localStorage.getItem(WKEY) || '[]'); } catch (e) { return []; }
+  }
+  function toggleWatch(no) {
+    const w = watch();
+    const i = w.indexOf(no);
+    if (i >= 0) w.splice(i, 1); else w.push(no);
+    try { localStorage.setItem(WKEY, JSON.stringify(w)); } catch (e) {}
+    const nw = document.getElementById('nWatch');
+    if (nw) nw.textContent = w.length;
+    return w.indexOf(no) >= 0;
   }
 
   function tile(lab, val, unit, sub, hot) {
@@ -404,6 +438,7 @@ table.t tr.cannot td{color:#7B8C94}
       if (STATE === 'can') return c.ok;
       if (STATE === 'no') return !c.ok;
       if (STATE === 'priced') return !!c.rec;
+      if (STATE === 'watch') return watch().indexOf(c.no) >= 0;
       return true;
     });
   }
@@ -478,7 +513,10 @@ table.t tr.cannot td{color:#7B8C94}
         '<h3><a href="' + c.g2b + '" target="_blank" rel="noopener">' + esc(c.title) + '</a></h3>' +
         '<div class="org"><b>' + esc(c.org) + '</b> · ' + c.no + '</div>' +
         (c.rec
-          ? '<div class="amtbox"><div class="k">확정 추천 투찰금액</div><div class="v">' + won(c.rec) + '<i>원</i></div>' +
+          ? '<div class="amtbox"><div class="k">확정 추천 투찰금액' +
+            '<button class="copy" type="button" data-copy="' + c.rec + '">금액 복사</button>' +
+            '<button class="watch' + (watch().indexOf(c.no) >= 0 ? ' on' : '') + '" type="button" data-watch="' + c.no + '">' + (watch().indexOf(c.no) >= 0 ? '★ 관심' : '☆ 관심') + '</button>' +
+            '</div><div class="v">' + won(c.rec) + '<i>원</i></div>' +
             '<div class="f">' + won(c.base) + ' × ' + c.sachung.toFixed(2) + '% × ' + c.lower.toFixed(3) + '% = ' + won(c.rec) + '원</div></div>'
           : '<div class="amtbox none"><div class="k">확정 추천 투찰금액</div><div class="v">공고문에 낙찰하한율 표기 없음 — 참가자격만 확인</div></div>') +
         '<div class="rows">' +

@@ -226,9 +226,10 @@
       '<div class="r">투찰률 ' + s.rate.toFixed(3) + '% · 사정률 ' + s.sajung.toFixed(2) + '%</div>' +
       '<div class="vat">부가세 포함 ' + D.won(s.total) + '원</div></div>';
     document.getElementById('gScen').innerHTML =
-      card('보수적 (사정률 낮게)', r.safe) + card('표준', r.mid, 'mid') + card('공격적 (사정률 높게)', r.low);
+      card('A안 · 예정가 낮게', r.safe) + card('B안 · 표준', r.mid, 'mid') + card('C안 · 예정가 높게', r.low);
     document.getElementById('gNote').innerHTML =
       '· 적용 하한율 <b>' + lower + '%</b> · 최악의 경우(사정률 ' + (org === 'local' ? '97' : '98') + '%, 하한 정확히) 낙찰하한 금액은 <b>' + D.won(r.floor) + '원</b>입니다.<br>' +
+      '· 세 안의 차이는 <b>예정가격이 기초금액보다 얼마나 높게/낮게 잡히느냐</b>입니다. 예정가를 낮게 보면 같은 투찰률로 더 낮은 금액을 쓰게 되어 경쟁에는 유리하지만, 실제 예정가가 높으면 하한 미달로 탈락합니다.<br>' +
       '· 하한율 바로 위로 쓰면 ‘탈락은 면하지만 낙찰 보장은 없습니다’. 경쟁사 투찰률 분포와 내 원가를 함께 보세요.<br>' +
       '· 예정가격은 개찰 때 확정되므로, 위 금액은 기초금액과 사정률 가정으로 계산한 참고값입니다.';
   }

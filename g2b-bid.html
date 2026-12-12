@@ -211,8 +211,8 @@
     const custom = Number(document.getElementById('gCustom').value) || 0;
     const lower = custom > 0 ? custom : (parseFloat(rate.rate) || 0);
     document.getElementById('gSpread').textContent =
-      '기초금액 ' + (org === 'local' ? '±3%' : '±2%') + ' 범위 15개 복수예비가격 중 4개 추첨 평균 → 예정가격. 계산기는 보수 ' +
-      (org === 'local' ? '98.5' : '99.0') + '% · 표준 100.0% · 공격 ' + (org === 'local' ? '100.75' : '100.5') + '%로 가정합니다.';
+      '기초금액 ' + (org === 'local' ? '±3%' : '±2%') + ' 범위 15개 복수예비가격 중 4개 추첨 평균 → 예정가격. 계산기는 A안(예정가 낮게) ' +
+      (org === 'local' ? '98.5' : '99.0') + '% · B안 100.0% · C안(예정가 높게) ' + (org === 'local' ? '100.75' : '100.5') + '%로 가정합니다.';
 
     if (!base || !lower) {
       document.getElementById('gScen').innerHTML = '<div class="empty" style="grid-column:1/-1">기초금액과 하한율을 입력하면 계산됩니다.</div>';

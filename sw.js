@@ -1,5 +1,5 @@
 /* (주)대동기업 공공입찰 세팅 연구소 — 서비스워커 */
-const CACHE = 'daedong-g2b-v25';
+const CACHE = 'daedong-g2b-v26';
 const ASSETS = [
   './',
   './index.html',
@@ -9,6 +9,7 @@ const ASSETS = [
   './og-image.png',
   './apt-bid.html',
   './g2b-bid.html',
+  './purchase-bid.html',
   './assets/bid.css?v=20261212b',
   './assets/gate.js'
 ];

@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0C3B4A">
+<title>구매 입찰 · 대구·경북 물품 공고 추천 투찰금액 (인증) | (주)대동기업</title>
+<link rel="stylesheet" href="assets/bid.css?v=20261212b">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--ink:#12222B;--ink-soft:#41535D;--teal:#0C3B4A;--teal-2:#12566A;--teal-3:#E7F1F3;--amber:#E8A33D;--amber-soft:#FDF3E2;--paper:#fff;--paper-2:#F6F8F9;--line:#DEE5E8;--red:#C0392B;--green:#1E7B5B;--shadow:0 10px 30px rgba(12,59,74,.08);--max:1180px}
+.wrap{max-width:var(--max)}
+/* KPI strip */
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:-26px 0 0;position:relative;z-index:5}
+@media(max-width:860px){.kpi{grid-template-columns:1fr 1fr;margin-top:14px}}
+.kpi .k{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.kpi .k .lab{font-size:12px;font-weight:800;color:var(--ink-soft);letter-spacing:.2px}
+.kpi .k .val{font-size:26px;font-weight:900;letter-spacing:-.8px;color:var(--teal);line-height:1.15;margin-top:2px}
+.kpi .k .val small{font-size:13px;font-weight:800;color:var(--ink-soft);margin-left:3px}
+.kpi .k .sub{font-size:11.5px;color:var(--ink-soft);margin-top:3px}
+.kpi .k.hot .val{color:#B23A1E}
+/* quick tiles */
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:860px){.quick{grid-template-columns:1fr 1fr}}
+.q{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;transition:.15s;position:relative;overflow:hidden}
+.q:hover{border-color:var(--teal-2);box-shadow:var(--shadow);transform:translateY(-1px)}
+.q .ic{width:34px;height:34px;border-radius:10px;background:var(--teal-3);color:var(--teal);display:grid;place-items:center;font-size:16px;font-weight:900;margin-bottom:9px}
+.q b{display:block;font-size:14.5px;color:var(--ink)}
+.q span{display:block;font-size:12px;color:var(--ink-soft);margin-top:3px;line-height:1.5}
+.q .cnt{position:absolute;top:14px;right:14px;font-size:12px;font-weight:900;color:var(--teal-2);background:var(--teal-3);border-radius:999px;padding:2px 8px}
+/* filter bar */
+.fbar{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 2px 10px rgba(12,59,74,.04);display:grid;grid-template-columns:1.4fr repeat(3,.8fr) auto;gap:9px;align-items:end}
+@media(max-width:960px){.fbar{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.fbar{grid-template-columns:1fr}}
+.fbar label{display:block;font-size:11.5px;font-weight:800;color:var(--ink-soft);margin-bottom:4px}
+.fbar input,.fbar select{width:100%;padding:10px 11px;border:1.5px solid var(--line);border-radius:10px;font-size:14px;font-weight:700;background:#fff;color:var(--ink);font-family:inherit}
+.fbar input:focus,.fbar select:focus{outline:none;border-color:var(--teal-2)}
+.fbar .reset{border:1.5px solid var(--line);background:var(--paper-2);border-radius:10px;padding:10px 14px;font-weight:800;font-size:13.5px;color:var(--ink-soft);cursor:pointer;white-space:nowrap}
+/* chips */
+.chips-row{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:14px 0 6px}
+.pill{border:1px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:800;cursor:pointer}
+.pill.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.pill .n{opacity:.75;font-weight:700;margin-left:4px}
+/* calendar */
+.cal{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+.calday{flex:0 0 auto;min-width:86px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:10px 11px;cursor:pointer;text-align:left;transition:.12s}
+.calday:hover{border-color:var(--teal-2)}
+.calday.on{border-color:var(--teal);box-shadow:0 0 0 2px rgba(12,59,74,.12);background:var(--teal-3)}
+.calday .w{font-size:11px;color:#6B7E86;font-weight:800}
+.calday .d{font-size:18px;font-weight:900;color:var(--teal);line-height:1.2}
+.calday .n{font-size:11.5px;color:#41535D;margin-top:2px}
+.calday .n b{color:#B23A1E;font-size:12.5px}
+.calday.zero{opacity:.45}
+.calall{flex:0 0 auto;min-width:64px;border:1px dashed #CFDDE2;border-radius:14px;background:#F7FBFC;padding:10px 11px;cursor:pointer}
+/* cards */
+.bidgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:920px){.bidgrid{grid-template-columns:1fr}}
+.bd{background:#fff;border:1px solid var(--line);border-radius:18px;padding:0;overflow:hidden;box-shadow:0 2px 10px rgba(12,59,74,.04);display:flex;flex-direction:column}
+.bd.can{border-color:#BFDAD2}
+.bd.no{background:#FCFCFC}
+.bd .hd{padding:14px 16px 0;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.badge{font-size:11px;font-weight:900;border-radius:6px;padding:3px 7px;letter-spacing:.2px}
+.badge.goods{background:#EEF2FF;color:#3730A3}
+.badge.region{background:var(--teal-3);color:var(--teal-2)}
+.badge.can{background:#E7F6EF;color:#12704F}
+.badge.no{background:#FBEAE7;color:#A3331C}
+.badge.dday{background:#FFF1EC;color:#B23A1E;margin-left:auto;border-radius:999px;padding:4px 10px;font-size:11.5px}
+.badge.dday.calm{background:#EFF4F6;color:#41535D}
+.bd .body{padding:8px 16px 14px;flex:1;display:flex;flex-direction:column}
+.bd h3{margin:6px 0 4px;font-size:15.5px;line-height:1.42;letter-spacing:-.2px}
+.bd h3 a{text-decoration:none;color:var(--ink)}
+.bd h3 a:hover{text-decoration:underline}
+.bd .org{font-size:12.5px;color:var(--ink-soft)}
+.bd .org b{color:#2C3E47}
+.bd .amtbox{margin:12px 0 10px;border:1px solid #D8E7E2;background:linear-gradient(180deg,#F5FBF8,#FFFFFF);border-radius:14px;padding:12px 14px}
+.bd .amtbox .k{font-size:11.5px;font-weight:900;color:#12704F;letter-spacing:.3px}
+.bd .amtbox .v{font-size:25px;font-weight:900;letter-spacing:-1px;color:#0B3D31;line-height:1.2;margin-top:1px}
+.bd .amtbox .v i{font-style:normal;font-size:14px;font-weight:800;margin-left:2px}
+.bd .amtbox .f{font-size:11.5px;color:#3E5B53;margin-top:3px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.bd .amtbox.none{background:#F7F8F9;border-color:var(--line)}
+.bd .amtbox.none .k{color:#6B7E86}
+.bd .amtbox.none .v{font-size:15px;color:#41535D;letter-spacing:-.2px;font-weight:800}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:12.5px;color:var(--ink-soft);margin-bottom:10px}
+.rows div{display:flex;justify-content:space-between;gap:6px;border-bottom:1px dashed #EDF1F3;padding-bottom:4px}
+.rows b{color:var(--ink);font-weight:800;white-space:nowrap}
+.rows b.hl{color:var(--teal-2)}
+.bd .basis{font-size:11.5px;color:#5A6B73;background:var(--paper-2);border-radius:10px;padding:8px 10px;line-height:1.55;margin-bottom:10px}
+.bd .basis b{color:#2C3E47}
+.bd .foot{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.bd .foot a{font-size:12.5px;font-weight:800;text-decoration:none;border:1.5px solid var(--line);border-radius:9px;padding:7px 11px;color:var(--teal)}
+.bd .foot a.p{background:var(--teal);border-color:var(--teal);color:#fff}
+.more{display:block;width:100%;margin-top:16px;padding:13px;border:1.5px dashed #CFDDE2;background:#fff;border-radius:14px;font-weight:900;font-size:14px;color:var(--teal);cursor:pointer}
+/* rule & table */
+.rule{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;font-size:13.5px;line-height:1.75}
+.rule code{display:inline-block;background:#0C3B4A;color:#fff;border-radius:8px;padding:6px 10px;font-size:13px;margin:6px 0;font-family:ui-monospace,Menlo,monospace}
+.rule .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.rule .grid2{grid-template-columns:1fr}}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+table.t th{font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--ink-soft);background:var(--paper-2)}
+table.t td.num{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.t tr.cannot td{color:#7B8C94}
+.tagcan{display:inline-block;font-size:10.5px;font-weight:900;border-radius:5px;padding:2px 6px;background:#E7F6EF;color:#12704F}
+.tagno{display:inline-block;font-size:10.5px;font-weight:900;border-radius:5px;padding:2px 6px;background:#FBEAE7;color:#A3331C}
+.empty{padding:26px;text-align:center;color:var(--ink-soft);font-size:14px;background:#fff;border:1px dashed var(--line);border-radius:14px}
+.foot-note{font-size:12px;color:var(--ink-soft);line-height:1.7;margin-top:10px}
+.linkcards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:760px){.linkcards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap site-inner">
+    <a class="brand" href="./">
+      <span class="brand-mark">대동</span>
+      <span class="brand-txt"><b>(주)대동기업</b><span>공공입찰 세팅 연구소</span></span>
+    </a>
+    <nav class="menu">
+      <a href="./">홈</a>
+      <a href="apt-bid.html">아파트 입찰</a>
+      <a href="g2b-bid.html">공공입찰</a>
+      <a class="on" href="purchase-bid.html">구매 입찰</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">인증 전용 · 나라장터 물품(구매) · 대구·경북 지역제한</span>
+    <h1>대구·경북 물품 구매입찰 · 확정 추천 투찰금액</h1>
+    <p>진행 중인 물품 공고 4,200건 중 대구·경북 지역제한 후보의 공고문 원문을 열어 참가자격을 확인하고, 공고별 낙찰하한율과 사정률로 투찰금액을 하나로 확정했습니다.</p>
+  </div>
+</section>
+
+<section class="gate" id="gate">
+  <div class="wrap">
+    <form class="gate-box" id="gateForm">
+      <h2>비밀번호</h2>
+      <p>구매입찰 자료실입니다. 비밀번호를 입력하면 대구·경북 물품 공고와 추천 투찰금액이 열립니다.</p>
+      <input id="gateInput" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••">
+      <button id="gateBtn" type="submit">열기</button>
+      <div class="gate-msg" id="gateMsg"></div>
+      <div class="gate-note">자료는 암호화되어 저장되어 있으며, 비밀번호는 서버·화면 어디에도 남지 않습니다.</div>
+    </form>
+  </div>
+</section>
+
+<main id="content" class="hidden">
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="kpi" id="kpi"></div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:24px">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">바로가기</div>
+        <h2>오늘 확인할 것부터</h2>
+      </div>
+      <div class="quick" id="quick"></div>
+    </div>
+  </section>
+
+  <section class="block alt" id="list">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">공고 목록 · 마감 임박순</div>
+        <h2>대구·경북 물품 공고와 확정 추천가</h2>
+        <p id="listSub"></p>
+      </div>
+
+      <div class="fbar">
+        <div>
+          <label for="q">공고명·기관·품목 검색</label>
+          <input id="q" type="search" placeholder="예: 냉난방기, 교복, 식자재, 포항">
+        </div>
+        <div>
+          <label for="fRegion">지역</label>
+          <select id="fRegion"><option value="">지역 전체</option></select>
+        </div>
+        <div>
+          <label for="fState">참가</label>
+          <select id="fState">
+            <option value="">전체</option>
+            <option value="can">참가 가능</option>
+            <option value="no">참가 불가(대구·타 시·군)</option>
+            <option value="priced">추천가 있음</option>
+          </select>
+        </div>
+        <div>
+          <label for="fSort">정렬</label>
+          <select id="fSort">
+            <option value="deadline">마감 임박순</option>
+            <option value="amount">기초금액 큰 순</option>
+            <option value="rec">추천가 큰 순</option>
+            <option value="lower">낙찰하한율 높은 순</option>
+          </select>
+        </div>
+        <button class="reset" id="resetBtn" type="button">초기화</button>
+      </div>
+
+      <div class="chips-row" id="chips"></div>
+      <div class="cal" id="cal"></div>
+
+      <div class="bidgrid" id="cards"></div>
+      <button class="more" id="moreBtn" type="button">더 보기</button>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">산출 근거</div>
+        <h2>추천 투찰금액은 이렇게 나옵니다</h2>
+        <p>단순 계산기가 아닙니다. 공고문에 적힌 낙찰하한율과 예정가격 결정방법을 그대로 넣고, 사정률만 가정했습니다.</p>
+      </div>
+      <div class="rule" id="rule"></div>
+    </div>
+  </section>
+
+  <section class="block alt" id="rates">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">2026 기준표</div>
+        <h2>물품 낙찰하한율 기준</h2>
+        <p>공고문에 하한율이 적혀 있으면 그 값이 항상 우선입니다. 아래는 공고문에 표기가 없을 때 대조하는 기준입니다.</p>
+      </div>
+      <div class="card" style="overflow-x:auto">
+        <table class="t" id="rateTable">
+          <thead><tr><th>구분</th><th>적용 대상</th><th class="num">낙찰하한율</th><th>근거</th><th>시행</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="foot-note" id="notes"></div>
+    </div>
+  </section>
+
+  <section class="block" id="no">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">참고</div>
+        <h2>참가 불가 · 원문 미확인</h2>
+        <p>대구광역시 또는 경북의 다른 시·군만 참가 가능한 공고와, 공고문에서 지역제한 문구를 확인하지 못한 건입니다. 대동기업(포항) 기준입니다. 추측 금액은 넣지 않았습니다.</p>
+      </div>
+      <div class="card" style="overflow-x:auto">
+        <table class="t" id="noTable">
+          <thead><tr><th>마감</th><th>공고</th><th>기관</th><th class="num">기초금액</th><th class="num">낙찰하한율</th><th>지역제한</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">바로 조회</div>
+        <h2>새 공고는 여기서 확인</h2>
+      </div>
+      <div class="linkcards" id="links"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <b>(주)대동기업</b> · 대표 박상준 · 사업자등록번호 506-81-32412 · 포항시 북구 칠성로 7-1, 201호<br>
+    기준일 <span id="upd"></span> · 근거: 나라장터 입찰공고 원문·공고문 첨부, 지방자치단체 입찰시 낙찰자 결정기준(행정안전부 예규), 기획재정부 물품 적격심사 세부기준 · 문의 010-3203-1347
+  </div>
+</footer>
+
+<script src="assets/gate.js?v=20261212b"></script>
+<script>
+(function () {
+  const D = window.DaedongBid;
+  let DATA = null;
+  let Q = '', REG = '', STATE = '', SORT = 'deadline', DAY = '', PAGE = 1;
+  const PER = 20;
+
+  D.mountGate({
+    formId: 'gateForm', inputId: 'gateInput', buttonId: 'gateBtn',
+    msgId: 'gateMsg', gateId: 'gate', contentId: 'content',
+    dataUrl: 'data/purchase-bid.json?v=20261213a',
+    onReady(data) { DATA = data; init(); }
+  });
+
+  const WD = ['일','월','화','수','목','금','토'];
+  function dstr(s) { return s.slice(0, 10); }
+  function wd(s) { const d = new Date(s.slice(0,10) + 'T00:00:00'); return WD[d.getDay()]; }
+  function md(s) { return s.slice(5,10).replace('-', '.'); }
+  function esc(s) { return String(s || '').replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c])); }
+  function dday(c) {
+    const t = new Date(c.deadline.replace(' ', 'T') + ':00').getTime() - Date.now();
+    if (t <= 0) return { lab: '마감', soon: true };
+    const h = Math.ceil(t / 3600000);
+    if (h <= 48) return { lab: 'D-' + h + '시간', soon: true };
+    return { lab: 'D-' + Math.floor(t / 86400000), soon: false };
+  }
+  function won(n) { return n ? Number(n).toLocaleString('ko-KR') : '—'; }
+
+  function init() {
+    document.getElementById('upd').textContent = DATA.updated;
+    document.getElementById('listSub').textContent = DATA.scope + ' · ' + DATA.updated + ' 기준 · 금액은 부가세 포함입니다.';
+
+    const s = DATA.stats;
+    document.getElementById('kpi').innerHTML =
+      tile('참가 가능', s.ok, '건', '포항·경북 소재로 투찰 가능', false) +
+      tile('D-3 이내 마감', s.d3, '건', '참가 가능 공고 중', true) +
+      tile('추천가 확정', s.priced, '건', '낙찰하한율·사정률 반영', false) +
+      tile('원문 확인', s.docChecked, '건', '공고문 참가자격 직접 확인', false);
+
+    document.getElementById('quick').innerHTML =
+      qa('#list', '입찰 캘린더', '요일별 마감 건수와 D-day를 달력으로', s.ok) +
+      qa('#cards', '마감 임박', 'D-3 이내 참가 가능 공고만', s.d3) +
+      qa('#rates', '낙찰하한율 기준표', '물품 적격심사·소액수의 기준', '2026') +
+      qa('#no', '참가 불가 확인', '대구·타 시·군 제한 공고 구분', s.no);
+
+    const regs = [...new Set(DATA.cards.map(c => c.region).filter(Boolean))].sort();
+    const rs = document.getElementById('fRegion');
+    regs.forEach(r => { const o = document.createElement('option'); o.value = r; o.textContent = r; rs.appendChild(o); });
+
+    document.getElementById('rateTable').querySelector('tbody').innerHTML = DATA.rates.map(r =>
+      '<tr><td>' + r.group + '</td><td>' + r.name + '</td><td class="num"><b>' + r.rate + (r.rate !== '공고문' ? '%' : '') + '</b></td>' +
+      '<td>' + r.base + (r.was ? '<br><span style="color:#41535D">종전 ' + r.was + '</span>' : '') + '</td><td>' + r.since + '</td></tr>').join('');
+
+    document.getElementById('rule').innerHTML =
+      '<div class="grid2"><div>' +
+      '<b>계산식</b><br>' +
+      '<code>기초금액 × 사정률 ' + DATA.rule.sach + ' × 낙찰하한율 = 추천 투찰금액</code><br>' +
+      '<b style="display:inline-block;margin-top:8px">사정률을 왜 이렇게 잡나</b><br>' + DATA.rule.why +
+      '<br><br><b>단위</b> ' + DATA.rule.round +
+      '</div><div>' +
+      '<b>최근 낙찰 트렌드</b><br>· ' + DATA.rule.trend.join('<br>· ') +
+      '<br><br><b>기초금액은 어디서</b><br>· 나라장터 전자공고의 배정예산금액(부가세 포함)을 기초금액으로 썼습니다. 배정예산이 없으면 추정가격 × 1.1로 계산했습니다.' +
+      '<br><br><b>주의</b><br>· 예정가격은 개찰 때 확정됩니다. 카드의 하한선(floor)은 예정가가 기초금액보다 낮게 나온 경우의 최저 투찰가입니다.' +
+      '</div></div>';
+
+    document.getElementById('notes').innerHTML = DATA.notes.map(n => '· ' + n).join('<br>');
+    document.getElementById('links').innerHTML = DATA.links.map(l =>
+      '<div class="card"><h3 style="margin:0 0 4px;font-size:15.5px"><a href="' + l.url + '" target="_blank" rel="noopener" style="text-decoration:none;color:#0C3B4A">' + l.name + ' →</a></h3>' +
+      '<div class="note" style="font-size:12.5px;color:#41535D">' + l.note + '</div></div>').join('');
+
+    document.getElementById('chips').innerHTML =
+      '<button class="pill on" data-st="">전체 <span class="n">' + DATA.cards.length + '</span></button>' +
+      '<button class="pill" data-st="can">참가 가능 <span class="n">' + s.ok + '</span></button>' +
+      '<button class="pill" data-st="priced">추천가 있음 <span class="n">' + s.priced + '</span></button>' +
+      '<button class="pill" data-st="no">참가 불가 <span class="n">' + s.no + '</span></button>';
+
+    document.getElementById('chips').querySelectorAll('.pill').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#chips .pill').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      STATE = b.dataset.st;
+      document.getElementById('fState').value = STATE;
+      PAGE = 1; renderCal(); render();
+    }));
+
+    ['q','fRegion','fState','fSort'].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener(id === 'q' ? 'input' : 'change', () => {
+        Q = document.getElementById('q').value.trim();
+        REG = document.getElementById('fRegion').value;
+        STATE = document.getElementById('fState').value;
+        SORT = document.getElementById('fSort').value;
+        document.querySelectorAll('#chips .pill').forEach(x => x.classList.toggle('on', x.dataset.st === (STATE || '')));
+        PAGE = 1; renderCal(); render();
+      });
+    });
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      Q = REG = STATE = ''; SORT = 'deadline'; DAY = ''; PAGE = 1;
+      document.getElementById('q').value = ''; document.getElementById('fRegion').value = '';
+      document.getElementById('fState').value = ''; document.getElementById('fSort').value = 'deadline';
+      document.querySelectorAll('#chips .pill').forEach((x, i) => x.classList.toggle('on', i === 0));
+      renderCal(); render();
+    });
+    document.getElementById('moreBtn').addEventListener('click', () => { PAGE += 1; render(); });
+
+    renderCal(); render(); renderNoTable();
+  }
+
+  function tile(lab, val, unit, sub, hot) {
+    return '<div class="k' + (hot ? ' hot' : '') + '"><div class="lab">' + lab + '</div>' +
+      '<div class="val">' + val + '<small>' + unit + '</small></div><div class="sub">' + sub + '</div></div>';
+  }
+  function qa(href, title, sub, cnt) {
+    return '<a class="q" href="' + href + '"><div class="ic">↗</div><b>' + title + '</b><span>' + sub + '</span><span class="cnt">' + cnt + '</span></a>';
+  }
+
+  function baseList() {
+    return DATA.cards.filter(c => {
+      if (Q) {
+        const hay = (c.title + ' ' + c.org + ' ' + (c.itemnm || '') + ' ' + (c.demand || '')).toLowerCase();
+        if (hay.indexOf(Q.toLowerCase()) < 0) return false;
+      }
+      if (REG && c.region !== REG) return false;
+      return true;
+    });
+  }
+  function stateList(arr) {
+    return arr.filter(c => {
+      if (STATE === 'can') return c.ok;
+      if (STATE === 'no') return !c.ok;
+      if (STATE === 'priced') return !!c.rec;
+      return true;
+    });
+  }
+
+  function renderCal() {
+    const all = stateList(baseList()).slice().sort((a, b) => a.deadline < b.deadline ? -1 : 1);
+    const byDay = {};
+    all.forEach(c => { const d = dstr(c.deadline); (byDay[d] = byDay[d] || []).push(c); });
+    const days = Object.keys(byDay).sort();
+    const cal = document.getElementById('cal');
+    if (!days.length) { cal.innerHTML = ''; return; }
+    const start = new Date(days[0] + 'T00:00:00');
+    const span = Math.min(21, Math.max(7, days.length));
+    let cells = '';
+    for (let i = 0; i < span; i++) {
+      const dt = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+      const key = dt.getFullYear() + '-' + String(dt.getMonth()+1).padStart(2,'0') + '-' + String(dt.getDate()).padStart(2,'0');
+      const arr = byDay[key] || [];
+      const sun = dt.getDay() === 0, sat = dt.getDay() === 6;
+      cells += '<button class="calday' + (arr.length ? '' : ' zero') + (DAY === key ? ' on' : '') + '" data-day="' + key + '"' + (arr.length ? '' : ' disabled') + '>' +
+        '<div class="w" style="color:' + (sun ? '#B23A1E' : sat ? '#1B5E8A' : '#6B7E86') + '">' + WD[dt.getDay()] + '</div>' +
+        '<div class="d">' + (dt.getMonth()+1) + '/' + dt.getDate() + '</div>' +
+        '<div class="n">' + (arr.length ? '<b>' + arr.length + '</b>건' : '—') + '</div></button>';
+    }
+    cal.innerHTML = '<button class="calall' + (DAY_IS_EMPTY() ? ' on' : '') + '" data-day="">전체<br><b style="font-size:15px">' + all.length + '</b>건</button>' + cells;
+    cal.querySelectorAll('[data-day]').forEach(b => b.addEventListener('click', () => {
+      DAY = b.dataset.day; PAGE = 1; renderCal(); render();
+    }));
+  }
+  function DAY_IS_EMPTY() { return !DAY; }
+
+  function visible() {
+    let arr = stateList(baseList()).filter(c => !DAY || dstr(c.deadline) === DAY);
+    arr = arr.slice().sort((a, b) => {
+      if (SORT === 'amount') return b.base - a.base;
+      if (SORT === 'rec') return b.rec - a.rec;
+      if (SORT === 'lower') return b.lower - a.lower;
+      return a.deadline < b.deadline ? -1 : 1;
+    });
+    return arr;
+  }
+
+  function render() {
+    const arr = visible();
+    const shown = arr.slice(0, PAGE * PER);
+    document.getElementById('cards').innerHTML = shown.length
+      ? shown.map(card).join('')
+      : '<div class="empty">조건에 맞는 공고가 없습니다. 검색어나 필터를 바꿔 보세요.</div>';
+    const mb = document.getElementById('moreBtn');
+    mb.style.display = arr.length > shown.length ? 'block' : 'none';
+    mb.textContent = '더 보기 (' + shown.length + ' / ' + arr.length + '건)';
+    if (DAY) {
+      document.getElementById('listSub').innerHTML = DAY.slice(5,7) + '월 ' + DAY.slice(8,10) + '일(' + wd(DAY) + ') 마감 ' + arr.length + '건만 표시 · <a href="#" id="allDay">전체 보기</a>';
+      const a = document.getElementById('allDay');
+      if (a) a.addEventListener('click', e => { e.preventDefault(); DAY = ''; PAGE = 1; renderCal(); render(); });
+    } else {
+      document.getElementById('listSub').textContent = DATA.scope + ' · ' + DATA.updated + ' 기준 · 금액은 부가세 포함입니다.';
+    }
+  }
+
+  function card(c) {
+    const dd = dday(c);
+    const spread = c.estmethod === '복수예가' ? (c.evpick ? '복수예가(' + c.evpick.replace('건','') + '/' + c.evn.replace('건','') + ')' : '복수예가') : c.estmethod;
+    return '<article class="bd ' + (c.ok ? 'can' : 'no') + '">' +
+      '<div class="hd">' +
+        '<span class="badge goods">물품</span>' +
+        '<span class="badge region">' + esc(c.region || '지역 미확인') + '</span>' +
+        '<span class="badge ' + (c.ok ? 'can' : 'no') + '">' + (c.ok ? '참가 가능' : '참가 불가') + '</span>' +
+        '<span class="badge dday' + (dd.soon ? '' : ' calm') + '">' + md(c.deadline) + ' ' + c.deadline.slice(11) + ' · ' + dd.lab + '</span>' +
+      '</div>' +
+      '<div class="body">' +
+        '<h3><a href="' + c.g2b + '" target="_blank" rel="noopener">' + esc(c.title) + '</a></h3>' +
+        '<div class="org"><b>' + esc(c.org) + '</b> · ' + c.no + '</div>' +
+        (c.rec
+          ? '<div class="amtbox"><div class="k">확정 추천 투찰금액</div><div class="v">' + won(c.rec) + '<i>원</i></div>' +
+            '<div class="f">' + won(c.base) + ' × ' + c.sachung.toFixed(2) + '% × ' + c.lower.toFixed(3) + '% = ' + won(c.rec) + '원</div></div>'
+          : '<div class="amtbox none"><div class="k">확정 추천 투찰금액</div><div class="v">공고문에 낙찰하한율 표기 없음 — 참가자격만 확인</div></div>') +
+        '<div class="rows">' +
+          '<div><span>기초금액</span><b>' + won(c.base) + '원</b></div>' +
+          '<div><span>낙찰하한율</span><b class="hl">' + (c.lower ? c.lower.toFixed(3) + '%' : '—') + '</b></div>' +
+          '<div><span>사정률 가정</span><b>' + c.sachung.toFixed(2) + '%</b></div>' +
+          '<div><span>예정가격</span><b>' + spread + '</b></div>' +
+          '<div><span>품목</span><b>' + esc(c.itemnm || '—') + '</b></div>' +
+          '<div><span>입찰방법</span><b>' + esc((c.method || '').split('-')[0] || '—') + '</b></div>' +
+        '</div>' +
+        (c.rec && c.estmethod === '복수예가'
+          ? '<div class="basis">예정가가 기초금액보다 <b>낮게</b> 나오면 하한선 <b>' + won(c.floor) + '원</b>, 높게 나오면 <b>' + won(c.ceil) + '원</b>이 됩니다.</div>'
+          : '') +
+        (c.ev ? '<div class="basis"><b>지역제한 근거</b> ' + esc(c.ev.slice(0, 150)) + (c.ev.length > 150 ? '…' : '') + '</div>' : '') +
+        '<div class="foot">' +
+          '<a class="p" href="' + c.g2b + '" target="_blank" rel="noopener">나라장터 원문 →</a>' +
+          '<a href="' + c.jurl + '" target="_blank" rel="noopener">공고 상세·첨부</a>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderNoTable() {
+    const arr = DATA.cards.filter(c => !c.ok).sort((a, b) => a.deadline < b.deadline ? -1 : 1);
+    const un = (DATA.unverified || []).slice().sort((a, b) => a.deadline < b.deadline ? -1 : 1);
+    const tb = document.getElementById('noTable').querySelector('tbody');
+    tb.innerHTML = arr.slice(0, 60).map(c =>
+      '<tr class="cannot"><td style="white-space:nowrap">' + md(c.deadline) + ' ' + c.deadline.slice(11) + '</td>' +
+      '<td>' + esc(c.title.slice(0, 46)) + '</td><td>' + esc(c.org.slice(0, 22)) + '</td>' +
+      '<td class="num">' + won(c.base) + '</td><td class="num">' + (c.lower ? c.lower.toFixed(3) + '%' : '—') + '</td>' +
+      '<td><span class="tagno">' + esc(c.region) + '</span></td></tr>').join('') +
+      (arr.length > 60 ? '<tr><td colspan="6" style="color:#6B7E86">… 외 ' + (arr.length - 60) + '건은 목록 필터의 “참가 불가”에서 확인하세요.</td></tr>' : '') +
+      un.slice(0, 40).map(c =>
+        '<tr class="cannot"><td style="white-space:nowrap">' + md(c.deadline) + ' ' + c.deadline.slice(11) + '</td>' +
+        '<td>' + esc(c.title.slice(0, 46)) + '</td><td>' + esc(c.org.slice(0, 22)) + '</td>' +
+        '<td class="num">' + won(c.base) + '</td><td class="num">' + (c.lower ? c.lower.toFixed(3) + '%' : '—') + '</td>' +
+        '<td><span class="tagno">원문 미확인</span></td></tr>').join('') +
+      (un.length > 40 ? '<tr><td colspan="6" style="color:#6B7E86">… 원문 미확인 ' + (un.length - 40) + '건은 공고문에서 지역제한 문구를 확인하지 못해 목록에서 제외했습니다.</td></tr>' : '');
+  }
+})();
+</script>
+</body>
+</html>

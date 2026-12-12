@@ -313,8 +313,8 @@
     const start = new Date(days[0] + 'T00:00:00');
     let cells = '';
     for (let i = 0; i < 14; i++) {
-      const d = new Date(start.getTime() + i * 86400000);
-      const key = d.toISOString().slice(0,10);
+      const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+      const key = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
       const arr = byDay[key] || [];
       const sun = d.getDay() === 0, sat = d.getDay() === 6;
       cells += '<button class="calday' + (arr.length ? '' : ' zero') + (DAY === key ? ' on' : '') + '" data-day="' + key + '"' + (arr.length ? '' : ' disabled') + '>' +

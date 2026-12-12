@@ -9,7 +9,7 @@ const ASSETS = [
   './og-image.png',
   './apt-bid.html',
   './g2b-bid.html',
-  './assets/bid.css',
+  './assets/bid.css?v=20261212b',
   './assets/gate.js'
 ];
 

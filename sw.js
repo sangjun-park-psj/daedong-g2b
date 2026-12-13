@@ -12,7 +12,7 @@ const ASSETS = [
   './purchase-bid.html',
   './grants.html',
   './benefits.html',
-  './assets/bid.css?v=20261212b',
+  './assets/bid.css?v=20261213a',
   './assets/gate.js'
 ];
 

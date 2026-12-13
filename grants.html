@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0C3B4A">
+<title>숨은 정부지원금 찾기 (인증) | (주)대동기업</title>
+<link rel="stylesheet" href="assets/bid.css?v=20261212b">
+<link rel="icon" href="icon-192.png">
+<style>
+.gate{padding:36px 0 54px}
+.hero .eyebrow{background:rgba(255,255,255,.09)}
+main .hero-mini{background:linear-gradient(180deg,#0A3240,#0C3B4A);color:#fff;padding:18px 0}
+.matchbar{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:10px}
+@media(max-width:780px){.matchbar{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.matchbar{grid-template-columns:1fr}}
+.fieldbox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.fieldbox label{display:block;font-size:12px;font-weight:800;color:var(--ink-soft);margin-bottom:6px}
+.fieldbox select{width:100%;padding:9px 10px;border:1.5px solid var(--line);border-radius:10px;font-size:14px;font-weight:700;background:#fff;color:var(--ink)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}
+.preset{border:1px solid #CFDDE2;background:#fff;color:var(--teal);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:800;cursor:pointer}
+.preset:hover{background:var(--teal-3)}
+.preset.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.searchrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.searchrow input[type=search]{flex:1 1 220px;min-width:0;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font-size:14px;font-weight:600}
+.searchrow select{padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font-size:13.5px;font-weight:700;background:#fff}
+.summary{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--teal-3);border:1px solid #CFE2E6;border-radius:14px;padding:12px 14px;margin-bottom:16px;font-size:13.5px;color:#154A57}
+.summary b{font-size:17px;color:var(--teal)}
+.summary .sep{color:#8FB4BB}
+.list{display:grid;gap:14px}
+.item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 2px 10px rgba(12,59,74,.04);overflow-wrap:anywhere}
+.item h3{margin:8px 0 4px;font-size:16.5px;line-height:1.45;letter-spacing:-.3px}
+.item .org{font-size:12.5px;color:var(--ink-soft);margin-bottom:10px}
+.item .amt{font-size:20px;font-weight:900;letter-spacing:-.4px;color:var(--teal);line-height:1.3}
+.item .amt small{font-size:12px;font-weight:700;color:var(--ink-soft);margin-left:6px;letter-spacing:0}
+.item .period{font-size:12.5px;color:var(--ink-soft);margin:6px 0 10px}
+.item .sum{font-size:14px;color:#26383F;line-height:1.65;margin-bottom:10px}
+.item details{border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
+.item summary{cursor:pointer;font-size:13.5px;font-weight:800;color:var(--teal-2);padding:4px 0}
+.item .dbody{font-size:13.5px;color:#33454D;line-height:1.65;padding:4px 0 2px}
+.item .dbody ul{margin:6px 0 0;padding-left:18px}
+.item .dbody li{margin:3px 0}
+.docs{list-style:none;padding:0;margin:6px 0 0}
+.docs li{display:flex;gap:8px;align-items:flex-start;padding:5px 0;border-bottom:1px dotted #EDF1F3;font-size:13.5px}
+.docs li:last-child{border-bottom:0}
+.docs input{width:17px;height:17px;margin-top:2px;flex:none;accent-color:#0C3B4A}
+.docs label{cursor:pointer}
+.item .foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.item .foot a{text-decoration:none;font-size:13px;font-weight:800;padding:9px 13px;border-radius:10px;border:1.5px solid var(--teal);color:var(--teal)}
+.item .foot a.primary{background:var(--teal);color:#fff}
+.item .foot .contact{font-size:12px;color:var(--ink-soft);flex:1 1 100%}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:900;padding:4px 9px;border-radius:999px;background:#EEF1F2;color:#41535D}
+.badge.now{background:#E6F3EC;color:#1E7B5B}
+.badge.soon{background:#FBEAE8;color:#A63325}
+.badge.always{background:var(--amber-soft);color:#8A5A12}
+.badge.done{background:#EEF1F2;color:#7A8A92}
+.empty{padding:30px 10px;text-align:center;color:var(--ink-soft);font-size:14px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--ink-soft);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+@media(max-width:560px){
+  .item{padding:15px}
+  .item h3{font-size:15.5px}
+  .item .amt{font-size:18px}
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap site-inner">
+    <a class="brand" href="./">
+      <span class="brand-mark">대동</span>
+      <span class="brand-txt"><b>(주)대동기업</b><span>공공입찰 세팅 연구소</span></span>
+    </a>
+    <nav class="menu">
+      <a href="./">홈</a>
+      <a href="apt-bid.html">아파트 입찰</a>
+      <a href="g2b-bid.html">공공입찰</a>
+      <a href="purchase-bid.html">구매 입찰</a>
+      <a class="on" href="grants.html">정부지원금</a>
+      <a href="benefits.html">숨은혜택 찾기</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">인증 전용 · 기업마당 실제 공고 + 상시제도</span>
+    <h1>숨은 정부지원금 찾기</h1>
+    <p>대표님 사업 4곳(경비·시설관리 / 카페 / 펜션 / 중개)에 해당하는 지원사업을 조건으로 골라, 지금 신청 가능한 것만 마감순으로 보여 드립니다.</p>
+  </div>
+</section>
+
+<section class="gate" id="gate">
+  <div class="wrap">
+    <form class="gate-box" id="gateForm">
+      <h2>비밀번호</h2>
+      <p>지원금 자료실입니다. 비밀번호를 입력하면 내 조건 매칭기가 열립니다.</p>
+      <input id="gateInput" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••">
+      <button id="gateBtn" type="submit">열기</button>
+      <div class="gate-msg" id="gateMsg"></div>
+      <div class="gate-note">자료는 암호화되어 저장되어 있으며, 비밀번호는 서버·화면 어디에도 남지 않습니다.</div>
+    </form>
+  </div>
+</section>
+
+<main id="content" class="hidden">
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">내 조건 맞춤 매칭</div>
+        <h2>대상 · 지역 · 업종 · 관심분야를 고르세요</h2>
+        <p id="updLine"></p>
+      </div>
+
+      <div class="presets" id="presets"></div>
+
+      <div class="matchbar">
+        <div class="fieldbox">
+          <label for="fTarget">대상</label>
+          <select id="fTarget">
+            <option value="">전체</option>
+            <option value="개인">개인(1인 사업자)</option>
+            <option value="소상공인">소상공인</option>
+            <option value="중소기업">중소기업</option>
+            <option value="예비창업">예비창업</option>
+          </select>
+        </div>
+        <div class="fieldbox">
+          <label for="fRegion">지역</label>
+          <select id="fRegion">
+            <option value="">전체</option>
+            <option value="경북">경북</option>
+            <option value="포항">포항</option>
+            <option value="경주">경주</option>
+            <option value="대구">대구</option>
+            <option value="전국">전국(중앙부처)</option>
+          </select>
+        </div>
+        <div class="fieldbox">
+          <label for="fSector">업종</label>
+          <select id="fSector">
+            <option value="">전체</option>
+            <option value="시설·위생">시설·위생·경비</option>
+            <option value="외식·카페">외식·카페</option>
+            <option value="숙박·펜션">숙박·펜션</option>
+            <option value="부동산·중개">부동산·중개</option>
+          </select>
+        </div>
+        <div class="fieldbox">
+          <label for="fField">관심분야</label>
+          <select id="fField">
+            <option value="">전체</option>
+            <option value="운영자금">운영자금</option>
+            <option value="인건비·고용">인건비·고용</option>
+            <option value="마케팅·판로">마케팅·판로</option>
+            <option value="시설·장비">시설·장비</option>
+            <option value="생활·복지">생활·복지</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="searchrow">
+        <input id="fq" type="search" placeholder="지원사업명·기관 검색 (예: 버팀금융, 화재보험료, 고용보험료)">
+        <select id="fSort">
+          <option value="dday">마감 임박순</option>
+          <option value="amount">지원금액 큰 순</option>
+          <option value="recent">최근 등록순</option>
+        </select>
+        <button class="preset" id="reset" type="button">조건 초기화</button>
+      </div>
+
+      <div class="summary" id="summary"></div>
+      <div class="list" id="list"></div>
+      <div class="legend">
+        <span><i class="dot" style="background:#A63325"></i>마감임박(D-7 이내)</span>
+        <span><i class="dot" style="background:#1E7B5B"></i>접수중</span>
+        <span><i class="dot" style="background:#E8A33D"></i>상시·예산 소진 시</span>
+        <span><i class="dot" style="background:#9AA9B0"></i>기간 종료</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">읽는 법</div>
+        <h2>이 목록은 어떻게 만들었나</h2>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <h3 style="margin:0 0 8px;font-size:15.5px">출처</h3>
+          <div class="note" style="font-size:13.5px;color:var(--ink-soft);line-height:1.7">
+            기업마당(bizinfo.go.kr)에 2026년 12월 13일 접수 중인 실제 공고를 사업명·내용으로 검색해 모으고,
+            각 공고 상세의 신청기간·지원대상·지원내용·신청방법·문의처를 원문에서 확인해 정리했습니다.
+            여기에 두루누리·노란우산·고효율기기·소상공인 고용보험료처럼 공고가 아닌 상시 제도는 공식 기관 안내로 보강했습니다.
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 8px;font-size:15.5px">주의</h3>
+          <div class="note" style="font-size:13.5px;color:var(--ink-soft);line-height:1.7">
+            지원 금액·자격·마감일은 공고문 변경으로 달라질 수 있습니다. 카드의 ‘공식 공고 보기’로 원문을 확인한 뒤 신청하세요.
+            표시된 금액은 공고문에 적힌 최대 한도이며, 실제 지급액은 심사 결과에 따라 달라집니다.
+            여러 사업의 한도를 단순 합산할 수 없습니다(중복 수혜 제한).
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <b>(주)대동기업</b> · 대표 박상준 · 사업자등록번호 506-81-32412 · 포항시 북구 칠성로 7-1, 201호<br>
+    기준일 <span id="upd"></span> · 근거: 기업마당 공고 원문, 근로복지공단·중소기업중앙회·한국전력 안내 · 문의 010-3203-1347
+  </div>
+</footer>
+
+<script src="assets/gate.js?v=20261212b"></script>
+<script>
+(function () {
+  const D = window.DaedongBid;
+  let DATA = null;
+  const S = { target: '', region: '', sector: '', field: '', q: '', sort: 'dday', preset: '' };
+  const TODAY = new Date(2026, 11, 13);
+  TODAY.setHours(0, 0, 0, 0);
+
+  const PRESETS = [
+    { k: '대동기업(경비·시설관리)', s: { target: '중소기업', region: '경북', sector: '시설·위생', field: '' } },
+    { k: '마초마린카페', s: { target: '소상공인', region: '포항', sector: '외식·카페', field: '' } },
+    { k: '보문채펜션', s: { target: '소상공인', region: '경주', sector: '숙박·펜션', field: '' } },
+    { k: '스마트팜 중개', s: { target: '소상공인', region: '경북', sector: '부동산·중개', field: '' } }
+  ];
+
+  D.mountGate({
+    formId: 'gateForm', inputId: 'gateInput', buttonId: 'gateBtn',
+    msgId: 'gateMsg', gateId: 'gate', contentId: 'content',
+    dataUrl: 'data/grants.json?v=20261213a',
+    onReady(data) { DATA = data; init(); }
+  });
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c])); }
+  function endDate(it) { return it.end ? new Date(it.end + 'T23:59:59') : null; }
+  function days(it) {
+    const e = endDate(it); if (!e) return null;
+    return Math.ceil((e - new Date()) / 86400000);
+  }
+  function status(it) {
+    const d = days(it);
+    if (d === null) return 'always';
+    if (d < 0) return 'done';
+    if (d <= 7) return 'soon';
+    return 'now';
+  }
+  function statusLabel(it) {
+    const st = status(it), d = days(it);
+    if (st === 'always') return '상시 · 예산 소진 시';
+    if (st === 'done') return '기간 종료';
+    if (d === 0) return '오늘 마감';
+    return 'D-' + d + (st === 'soon' ? ' 마감임박' : '');
+  }
+  function matches(it) {
+    if (S.target && it.targets.indexOf(S.target) < 0) return false;
+    if (S.region && it.region !== S.region && it.region !== '전국') return false;
+    if (S.sector && it.sectors.indexOf(S.sector) < 0) return false;
+    if (S.field && it.fields.indexOf(S.field) < 0) return false;
+    if (S.q) {
+      const q = S.q.toLowerCase();
+      const hay = (it.title + ' ' + it.org + ' ' + it.summary + ' ' + it.qualify + ' ' + it.amount).toLowerCase();
+      if (hay.indexOf(q) < 0) return false;
+    }
+    return true;
+  }
+  function sortItems(arr) {
+    const a = arr.slice();
+    if (S.sort === 'amount') {
+      a.sort((x, y) => (y.amountMax || 0) - (x.amountMax || 0));
+    } else if (S.sort === 'recent') {
+      a.sort((x, y) => (y.start || '') < (x.start || '') ? -1 : 1);
+    } else {
+      const rank = { soon: 0, now: 1, always: 2, done: 3 };
+      a.sort((x, y) => {
+        const rx = rank[status(x)], ry = rank[status(y)];
+        if (rx !== ry) return rx - ry;
+        const dx = days(x), dy = days(y);
+        if (dx !== null && dy !== null) return dx - dy;
+        return (y.amountMax || 0) - (x.amountMax || 0);
+      });
+    }
+    return a;
+  }
+
+  function init() {
+    document.getElementById('upd').textContent = DATA.updated;
+    document.getElementById('updLine').textContent =
+      '기준일 ' + DATA.updated + ' · 실제 접수 중인 공고 ' + DATA.items.length + '건 (기업마당 원문 확인 + 상시제도)';
+
+    document.getElementById('presets').innerHTML = PRESETS.map((p, i) =>
+      '<button class="preset" type="button" data-p="' + i + '">' + esc(p.k) + '</button>').join('');
+
+    document.querySelectorAll('[data-p]').forEach(btn => btn.addEventListener('click', () => {
+      const p = PRESETS[Number(btn.dataset.p)];
+      S.target = p.s.target; S.region = p.s.region; S.sector = p.s.sector; S.field = p.s.field; S.preset = p.k;
+      document.getElementById('fTarget').value = S.target;
+      document.getElementById('fRegion').value = S.region;
+      document.getElementById('fSector').value = S.sector;
+      document.getElementById('fField').value = S.field;
+      document.querySelectorAll('[data-p]').forEach(b => b.classList.remove('on'));
+      btn.classList.add('on');
+      render();
+      document.getElementById('summary').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }));
+
+    ['fTarget', 'fRegion', 'fSector', 'fField'].forEach(id => {
+      document.getElementById(id).addEventListener('change', () => {
+        S.target = document.getElementById('fTarget').value;
+        S.region = document.getElementById('fRegion').value;
+        S.sector = document.getElementById('fSector').value;
+        S.field = document.getElementById('fField').value;
+        S.preset = '';
+        document.querySelectorAll('[data-p]').forEach(b => b.classList.remove('on'));
+        render();
+      });
+    });
+    document.getElementById('fq').addEventListener('input', e => { S.q = e.target.value.trim(); render(); });
+    document.getElementById('fSort').addEventListener('change', e => { S.sort = e.target.value; render(); });
+    document.getElementById('reset').addEventListener('click', () => {
+      S.target = S.region = S.sector = S.field = S.q = S.preset = '';
+      document.getElementById('fTarget').value = '';
+      document.getElementById('fRegion').value = '';
+      document.getElementById('fSector').value = '';
+      document.getElementById('fField').value = '';
+      document.getElementById('fq').value = '';
+      document.querySelectorAll('[data-p]').forEach(b => b.classList.remove('on'));
+      render();
+    });
+
+    render();
+  }
+
+  function render() {
+    const all = DATA.items.filter(matches);
+    const arr = sortItems(all);
+    const soon = all.filter(it => status(it) === 'soon').length;
+    const open = all.filter(it => status(it) === 'now').length;
+    const always = all.filter(it => status(it) === 'always').length;
+    const top = all.slice().sort((x, y) => (y.amountMax || 0) - (x.amountMax || 0))[0];
+
+    document.getElementById('summary').innerHTML =
+      '<span>조건에 맞는 지원사업 <b>' + all.length + '</b>건</span><span class="sep">·</span>' +
+      '<span>마감임박 <b>' + soon + '</b>건</span><span class="sep">·</span>' +
+      '<span>접수중 <b>' + open + '</b>건</span><span class="sep">·</span>' +
+      '<span>상시 <b>' + always + '</b>건</span>' +
+      (top && top.amountMax ? '<span class="sep">·</span><span>최대 한도 <b>' + D.won(top.amountMax) + '원</b> (' + esc(top.title.slice(0, 22)) + '…)</span>' : '');
+
+    const box = document.getElementById('list');
+    if (!arr.length) {
+      box.innerHTML = '<div class="empty">조건에 맞는 지원사업이 없습니다. 대상을 넓히거나 검색어를 지워 보세요.</div>';
+      return;
+    }
+    box.innerHTML = arr.map(card).join('');
+    bindDocs();
+  }
+
+  function card(it) {
+    const st = status(it);
+    const badgeCls = st === 'soon' ? 'soon' : st === 'done' ? 'done' : st === 'always' ? 'always' : 'now';
+    const regionChip = it.region === '전국' ? '전국' : it.region;
+    const docs = it.docs.map((d, i) =>
+      '<li><input type="checkbox" id="' + it.id + '_d' + i + '" data-key="' + it.id + '_' + i + '"><label for="' + it.id + '_d' + i + '">' + esc(d) + '</label></li>').join('');
+    const fields = it.fields.join(' · ');
+    const targets = it.targets.join(' · ');
+    return '<article class="item" id="' + it.id + '">' +
+      '<div class="chips">' +
+        '<span class="chip">' + esc(regionChip) + '</span>' +
+        '<span class="chip gray">' + esc(targets) + '</span>' +
+        '<span class="chip amber">' + esc(fields) + '</span>' +
+        '<span class="badge ' + badgeCls + '">' + statusLabel(it) + '</span>' +
+      '</div>' +
+      '<h3>' + esc(it.title) + '</h3>' +
+      '<div class="org">' + esc(it.org) + '</div>' +
+      '<div class="amt">' + esc(it.amount) + '</div>' +
+      '<div class="period">신청기간 ' + esc(it.period) + '</div>' +
+      '<div class="sum">' + esc(it.summary) + '</div>' +
+      '<details><summary>자격요건 보기</summary><div class="dbody">' + esc(it.qualify) +
+        (it.note ? '<br><br><b>참고</b> ' + esc(it.note) : '') + '</div></details>' +
+      '<details><summary>준비서류 체크리스트 (' + it.docs.length + ')</summary><div class="dbody">' +
+        '<ul class="docs">' + docs + '</ul><div class="hint" style="font-size:12px;color:#6B7E86;margin-top:6px">공고문마다 요구서류가 다르니 최종 확인은 원문으로 하세요. 체크 상태는 이 기기 브라우저에만 저장됩니다.</div></div></details>' +
+      '<details><summary>신청 방법 · 문의처</summary><div class="dbody">' + esc(it.apply) + '<br><b>문의</b> ' + esc(it.contact) + '</div></details>' +
+      '<div class="foot">' +
+        '<a class="primary" href="' + it.url + '" target="_blank" rel="noopener">공식 공고 보기 →</a>' +
+        '<span class="contact">' + esc(it.contact) + '</span>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function bindDocs() {
+    document.querySelectorAll('.docs input[type=checkbox]').forEach(cb => {
+      const key = 'dd_grants_' + cb.dataset.key;
+      try { cb.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+      cb.addEventListener('change', () => {
+        try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>

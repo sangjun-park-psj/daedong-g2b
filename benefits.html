@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0C3B4A">
+<title>숨은혜택 찾기 (인증) | (주)대동기업</title>
+<link rel="stylesheet" href="assets/bid.css?v=20261212b">
+<link rel="icon" href="icon-192.png">
+<style>
+.gate{padding:36px 0 54px}
+.diag{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);margin-bottom:18px}
+.diag h3{margin:0 0 4px;font-size:17px}
+.diag p{margin:0 0 14px;font-size:13.5px;color:var(--ink-soft)}
+.checks{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+@media(max-width:700px){.checks{grid-template-columns:1fr 1fr}}
+@media(max-width:380px){.checks{grid-template-columns:1fr}}
+.chk{display:flex;gap:9px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;cursor:pointer;font-size:14px;font-weight:800;color:#2A3B43;background:#fff}
+.chk input{width:18px;height:18px;accent-color:#0C3B4A;flex:none}
+.chk.on{border-color:var(--teal);background:var(--teal-3)}
+.diagfoot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px;font-size:13px;color:var(--ink-soft)}
+.diagfoot b{color:var(--teal)}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 14px}
+.tab{border:1px solid #CFDDE2;background:#fff;color:var(--teal);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:800;cursor:pointer}
+.tab.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.summary{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--amber-soft);border:1px solid #F0D6A8;border-radius:14px;padding:12px 14px;margin-bottom:16px;font-size:13.5px;color:#6B4A12}
+.summary b{font-size:18px;color:#8A5A12}
+.ben{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:17px;box-shadow:0 2px 10px rgba(12,59,74,.04);overflow-wrap:anywhere}
+.ben .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ben .rank{width:26px;height:26px;border-radius:8px;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:900;flex:none}
+.ben h3{margin:9px 0 3px;font-size:16px;line-height:1.45;letter-spacing:-.3px}
+.ben .org{font-size:12.5px;color:var(--ink-soft)}
+.ben .gain{margin:10px 0 2px;font-size:17px;font-weight:900;color:#1E7B5B;letter-spacing:-.4px}
+.ben .who{font-size:12.5px;color:var(--ink-soft);margin-bottom:8px}
+.ben ol{margin:8px 0 0;padding-left:20px;font-size:13.5px;color:#33454D;line-height:1.65}
+.ben ol li{margin:4px 0}
+.ben .caution{margin-top:10px;font-size:12.5px;color:#7A4A3A;background:#FDF6F3;border:1px solid #F0DCD4;border-radius:10px;padding:9px 11px;line-height:1.6}
+.ben .go{display:inline-block;margin-top:11px;text-decoration:none;font-size:13px;font-weight:800;padding:9px 13px;border-radius:10px;background:var(--teal);color:#fff}
+.badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:900;padding:4px 9px;border-radius:999px;background:#EEF1F2;color:#41535D}
+.badge.hi{background:#FBEAE8;color:#A63325}
+.badge.mid{background:var(--amber-soft);color:#8A5A12}
+.badge.low{background:#E6F3EC;color:#1E7B5B}
+.list{display:grid;gap:13px}
+.empty{padding:30px 10px;text-align:center;color:var(--ink-soft);font-size:14px}
+.miss{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--ink-soft);margin-top:10px}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap site-inner">
+    <a class="brand" href="./">
+      <span class="brand-mark">대동</span>
+      <span class="brand-txt"><b>(주)대동기업</b><span>공공입찰 세팅 연구소</span></span>
+    </a>
+    <nav class="menu">
+      <a href="./">홈</a>
+      <a href="apt-bid.html">아파트 입찰</a>
+      <a href="g2b-bid.html">공공입찰</a>
+      <a href="purchase-bid.html">구매 입찰</a>
+      <a href="grants.html">정부지원금</a>
+      <a class="on" href="benefits.html">숨은혜택 찾기</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">인증 전용 · 놓친 혜택 다 찾아드립니다</span>
+    <h1>숨은혜택 찾기</h1>
+    <p>살면서 한 번은 받을 수 있었는데 그냥 지나친 돈 — 휴면예금·숨은 보험금·세금 환급·통신 미환급·건보 환급·각종 감면을 공식 조회처와 함께 정리했습니다.</p>
+  </div>
+</section>
+
+<section class="gate" id="gate">
+  <div class="wrap">
+    <form class="gate-box" id="gateForm">
+      <h2>비밀번호</h2>
+      <p>숨은혜택 자료실입니다. 비밀번호를 입력하면 내 혜택 진단기가 열립니다.</p>
+      <input id="gateInput" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••">
+      <button id="gateBtn" type="submit">열기</button>
+      <div class="gate-msg" id="gateMsg"></div>
+      <div class="gate-note">자료는 암호화되어 저장되어 있으며, 비밀번호는 서버·화면 어디에도 남지 않습니다.</div>
+    </form>
+  </div>
+</section>
+
+<main id="content" class="hidden">
+  <section class="block">
+    <div class="wrap">
+      <div class="diag">
+        <h3>내 숨은 혜택 진단기</h3>
+        <p>해당하는 항목을 모두 고르세요. 고른 조건에서 실제로 놓치기 쉬운 혜택부터 순서대로 추려 드립니다.</p>
+        <div class="checks" id="checks"></div>
+        <div class="diagfoot">
+          <span>선택 <b id="cnt">0</b>/6</span>
+          <span>·</span>
+          <span>추려진 혜택 <b id="hit">0</b>건</span>
+          <button class="tab" id="allBtn" type="button">전체 혜택 보기</button>
+          <button class="tab" id="clearBtn" type="button">선택 지우기</button>
+        </div>
+      </div>
+
+      <div class="summary" id="summary"></div>
+
+      <div class="tabs" id="tabs"></div>
+      <div class="searchrow" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+        <input id="fq" type="search" placeholder="혜택 이름·기관 검색 (예: 휴면, 환급, 자동차, 통신)" style="flex:1 1 220px;min-width:0;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font-size:14px;font-weight:600">
+      </div>
+      <div class="list" id="list"></div>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">순서대로 하면 30분</div>
+        <h2>오늘 바로 해볼 5가지</h2>
+        <p>조회만으로 끝나는 것부터. 신청이 필요한 것은 링크로 바로 들어갑니다.</p>
+      </div>
+      <div class="grid g2">
+        <div class="card"><h3 style="margin:0 0 6px;font-size:15px">1. 휴면예금 · 숨은 보험금</h3><div class="note" style="font-size:13.5px;color:var(--ink-soft)">어카운트인포 → 내보험찾아줌 순서로. 10분이면 끝납니다.</div></div>
+        <div class="card"><h3 style="margin:0 0 6px;font-size:15px">2. 세금 환급금</h3><div class="note" style="font-size:13.5px;color:var(--ink-soft)">홈택스(국세) + 위택스(지방세)를 각각 조회. 한쪽만 보면 놓칩니다.</div></div>
+        <div class="card"><h3 style="margin:0 0 6px;font-size:15px">3. 통신 · 카드</h3><div class="note" style="font-size:13.5px;color:var(--ink-soft)">스마트초이스 미환급액, 카드포인트 현금화, 선택약정 25% 확인.</div></div>
+        <div class="card"><h3 style="margin:0 0 6px;font-size:15px">4. 사업자라면</h3><div class="note" style="font-size:13.5px;color:var(--ink-soft)">두루누리, 자영업자 고용보험료, 노란우산 소득공제, 매장 고효율기기.</div></div>
+        <div class="card"><h3 style="margin:0 0 6px;font-size:15px">5. 부모님 · 가족</h3><div class="note" style="font-size:13.5px;color:var(--ink-soft)">건강보험 본인부담상한액, 전기요금 복지할인, 문화누리카드, 상속인 금융거래 조회.</div></div>
+        <div class="card"><h3 style="margin:0 0 6px;font-size:15px">보조금24로 마무리</h3><div class="note" style="font-size:13.5px;color:var(--ink-soft)">정부24 보조금24에서 내가 받을 수 있는 혜택을 한 번 더 훑습니다.</div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <b>(주)대동기업</b> · 대표 박상준 · 사업자등록번호 506-81-32412 · 포항시 북구 칠성로 7-1, 201호<br>
+    기준일 <span id="upd"></span> · 근거: 정부24·국세청·건강보험공단·금융결제원·한국전력 등 공식 안내 · 문의 010-3203-1347
+  </div>
+</footer>
+
+<script src="assets/gate.js?v=20261212b"></script>
+<script>
+(function () {
+  const D = window.DaedongBid;
+  let DATA = null;
+  const GROUPS = ['직장인', '사업자', '자동차', '통신·카드', '전세·부동산', '부모님·가족'];
+  const CATS = ['전체', '금융·세금·보험', '통신·자동차·에너지', '생활·교통·부동산', '사업자·소상공인'];
+  const picked = new Set();
+  let cat = '전체';
+  let q = '';
+
+  D.mountGate({
+    formId: 'gateForm', inputId: 'gateInput', buttonId: 'gateBtn',
+    msgId: 'gateMsg', gateId: 'gate', contentId: 'content',
+    dataUrl: 'data/benefits.json?v=20261213a',
+    onReady(data) { DATA = data; init(); }
+  });
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c])); }
+
+  function init() {
+    document.getElementById('upd').textContent = DATA.updated;
+    document.getElementById('checks').innerHTML = GROUPS.map(g =>
+      '<label class="chk" for="g_' + esc(g) + '"><input type="checkbox" id="g_' + esc(g) + '" value="' + esc(g) + '">' + esc(g) + '</label>').join('');
+    document.querySelectorAll('#checks input').forEach(cb => {
+      cb.addEventListener('change', () => {
+        if (cb.checked) picked.add(cb.value); else picked.delete(cb.value);
+        cb.closest('.chk').classList.toggle('on', cb.checked);
+        render();
+      });
+    });
+    document.getElementById('allBtn').addEventListener('click', () => {
+      picked.clear();
+      document.querySelectorAll('#checks input').forEach(cb => { cb.checked = false; cb.closest('.chk').classList.remove('on'); });
+      render();
+    });
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      picked.clear();
+      document.querySelectorAll('#checks input').forEach(cb => { cb.checked = false; cb.closest('.chk').classList.remove('on'); });
+      render();
+    });
+    document.getElementById('tabs').innerHTML = CATS.map(c =>
+      '<button class="tab' + (c === cat ? ' on' : '') + '" type="button" data-c="' + esc(c) + '">' + esc(c) + '</button>').join('');
+    document.querySelectorAll('[data-c]').forEach(b => b.addEventListener('click', () => {
+      cat = b.dataset.c;
+      document.querySelectorAll('[data-c]').forEach(x => x.classList.toggle('on', x === b));
+      render();
+    }));
+    document.getElementById('fq').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); render(); });
+    render();
+  }
+
+  function matched(it) {
+    if (picked.size && it.tags.indexOf('모두') < 0 && !it.tags.some(t => picked.has(t))) return false;
+    if (cat !== '전체' && it.cat !== cat) return false;
+    if (q) {
+      const hay = (it.title + ' ' + it.org + ' ' + it.who + ' ' + it.gain + ' ' + it.how.join(' ')).toLowerCase();
+      if (hay.indexOf(q) < 0) return false;
+    }
+    return true;
+  }
+
+  function render() {
+    document.getElementById('cnt').textContent = picked.size;
+    const arr = DATA.items.filter(matched).slice().sort((a, b) => b.priority - a.priority || b.gainMax - a.gainMax);
+    document.getElementById('hit').textContent = arr.length;
+
+    const gmin = arr.reduce((s, x) => s + (x.gainMin || 0), 0);
+    const gmax = arr.reduce((s, x) => s + (x.gainMax || 0), 0);
+    document.getElementById('summary').innerHTML = picked.size
+      ? '<span>선택한 조건에서 놓치기 쉬운 혜택 <b>' + arr.length + '</b>건 · 예상 회수 범위 <b>' + D.won(gmin) + '~' + D.won(gmax) + '원</b></span>' +
+        '<span style="flex:1 1 100%;font-size:12px;color:#8A6A32">※ 각 혜택의 최대치를 단순 합산한 참고값입니다. 실제 수령액·중복 수혜 여부는 조회·심사 결과에 따릅니다.</span>'
+      : '<span>전체 혜택 <b>' + arr.length + '</b>건</span><span style="flex:1 1 100%;font-size:12px;color:#8A6A32">위에서 내 상황을 고르면 놓치기 쉬운 순서로 추려 드립니다.</span>';
+
+    const box = document.getElementById('list');
+    if (!arr.length) {
+      box.innerHTML = '<div class="empty">조건에 맞는 혜택이 없습니다. 선택을 줄이거나 검색어를 지워 보세요.</div>';
+      return;
+    }
+    box.innerHTML = arr.map((it, i) => card(it, i + 1)).join('');
+  }
+
+  function priBadge(p) {
+    if (p >= 5) return '<span class="badge hi">놓치기 매우 쉬움</span>';
+    if (p >= 4) return '<span class="badge mid">놓치기 쉬움</span>';
+    return '<span class="badge low">알아두면 좋음</span>';
+  }
+
+  function card(it, n) {
+    return '<article class="ben">' +
+      '<div class="top"><span class="rank">' + n + '</span>' + priBadge(it.priority) +
+        '<span class="badge">' + esc(it.cat) + '</span></div>' +
+      '<h3>' + esc(it.title) + '</h3>' +
+      '<div class="org">' + esc(it.org) + '</div>' +
+      '<div class="gain">' + esc(it.gain) + '</div>' +
+      '<div class="who">대상 · ' + esc(it.who) + '</div>' +
+      '<ol>' + it.how.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' +
+      (it.caution ? '<div class="caution"><b>주의</b> ' + esc(it.caution) + '</div>' : '') +
+      '<a class="go" href="' + it.url + '" target="_blank" rel="noopener">' + esc(it.urlLabel) + ' →</a>' +
+      '<div class="miss">' + it.tags.map(t => '<span>#' + esc(t) + '</span>').join('') + '</div>' +
+    '</article>';
+  }
+})();
+</script>
+</body>
+</html>

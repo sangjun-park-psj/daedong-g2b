@@ -672,6 +672,18 @@ details.faq .a{padding:0 20px 18px;color:var(--ink-soft);font-size:15.5px}
 .contact-card .kakao{display:block;font-size:13.5px;color:#BFD8DD;text-decoration:none;border-top:1px solid rgba(255,255,255,.14);padding-top:14px}
 .kakao-pending{font-size:13px;color:#9FBFC6;border-top:1px solid rgba(255,255,255,.14);padding-top:14px}
 
+/* channels */
+#channels .ch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+#channels .ch-card{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px;text-decoration:none;color:var(--ink);transition:.18s ease;box-shadow:0 1px 0 rgba(18,34,43,.03)}
+#channels .ch-card:hover{border-color:#BBD3D9;transform:translateY(-2px);box-shadow:0 10px 24px rgba(18,34,43,.07)}
+#channels .ch-k{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.06em;color:#fff;background:var(--teal);border-radius:999px;padding:5px 11px;margin-bottom:12px}
+#channels .ch-card b{display:block;font-size:18px;line-height:1.4;margin-bottom:7px}
+#channels .ch-card span.ch-d{display:block;font-size:14.5px;color:var(--ink-soft);line-height:1.65}
+#channels .ch-card em{display:inline-block;margin-top:14px;font-style:normal;font-weight:800;font-size:14px;color:#0E6B62}
+#channels .ch-note{margin-top:20px;font-size:14px;color:var(--ink-soft)}
+@media(max-width:900px){#channels .ch-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){#channels .ch-grid{grid-template-columns:1fr}}
+
 /* footer */
 footer.site{background:#081F27;color:#8FAAB1;padding:34px 0 96px;font-size:13px}
 footer.site .row{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
@@ -760,6 +772,7 @@ footer.site .meta{margin-top:12px;line-height:1.7}
       <a href="apt-bid.html">아파트 입찰</a>
       <a href="g2b-bid.html">공공입찰</a>
       <a href="purchase-bid.html">구매 입찰</a>
+      <a href="#channels">채널</a>
     </nav>
     <a class="head-cta" href="tel:01032031347">
       <span>무료 자격 진단</span><small>15분</small>
@@ -1417,6 +1430,38 @@ footer.site .meta{margin-top:12px;line-height:1.7}
 </section>
 
 <!-- ================= LEGAL ================= -->
+<!-- ================= CHANNELS ================= -->
+<section class="alt" id="channels" aria-labelledby="chTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">공식 채널</div>
+      <h2 id="chTitle">영상·글로 먼저 확인하고, <em>전화로 15분</em> 진단</h2>
+      <p>실제 낙찰 계약 5건, 초보 업체가 틀리는 투찰 실수, 건물위생관리업 영업신고 8단계를 유튜브와 블로그에 그대로 올리고 있습니다. 채널에서 먼저 보시고, 판단이 서면 전화 주세요.</p>
+    </div>
+    <div class="ch-grid">
+      <a class="ch-card" href="https://www.youtube.com/@daedong-g2b" target="_blank" rel="noopener">
+        <span class="ch-k">YOUTUBE</span>
+        <b>주식회사 대동기업 공공입찰연구소</b>
+        <span class="ch-d">1분 안에 보는 나라장터 입찰 팁 · 실제 낙찰 5건(6억 4,639만 원) · 실패 비용 프레이밍 쇼츠</span>
+        <em>youtube.com/@daedong-g2b →</em>
+      </a>
+      <a class="ch-card" href="https://daedongg2b.blogspot.com/" target="_blank" rel="noopener">
+        <span class="ch-k">BLOG</span>
+        <b>공공입찰 블로그 (구글)</b>
+        <span class="ch-d">실제 계약 전부 공개 · 투찰·사정률 실수 3가지 · 건물위생관리업(1162) 첫 준비 8단계</span>
+        <em>daedongg2b.blogspot.com →</em>
+      </a>
+      <a class="ch-card" href="tel:01032031347">
+        <span class="ch-k">상담</span>
+        <b>15분 무료 자격 진단 (0원)</b>
+        <span class="ch-d">평일 09:00~18:00 · 상담 후 미진행 시 비용 0원 · 세팅은 월 3개사 1:1</span>
+        <em>010-3203-1347 →</em>
+      </a>
+    </div>
+    <p class="ch-note">관련 사업: <a href="https://sangjun-park-psj.github.io/thehyunjang-auction/" target="_blank" rel="noopener">더현장 경매임장센터</a> — 법원 경매 임장·매수신청대리 (공인중개사 제47113-2025-00056호 · 매수신청대리인 제12-24-9호)</p>
+  </div>
+</section>
+
 <section>
   <div class="wrap">
     <div class="legal">
@@ -1469,6 +1514,7 @@ footer.site .meta{margin-top:12px;line-height:1.7}
       주식회사 대동기업 · 대표 박상준 · 사업자등록번호 506-81-32412<br>
       경상북도 포항시 북구 칠성로 7-1, 201호(남빈동, 디자인상가)<br>
       상담 010-3203-1347 · 평일 09:00~18:00<br>
+      채널: <a href="https://www.youtube.com/@daedong-g2b" target="_blank" rel="noopener">유튜브</a> · <a href="https://daedongg2b.blogspot.com/" target="_blank" rel="noopener">블로그</a> · <a href="#channels">전체 채널 보기</a><br>
       본 페이지는 서비스 안내용이며, 계약 조건은 상담 후 서면으로 확정합니다.<br>
       방문자 통계: Google Analytics(GA4) 사용 — 쿠키로 익명 방문 정보가 수집됩니다.
     </div>

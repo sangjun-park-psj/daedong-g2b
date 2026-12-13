@@ -472,7 +472,7 @@ footer.site-footer b{color:#fff}
       '<span>접수중 <b>' + open + '</b></span><span class="sep">·</span>' +
       '<span>상시 <b>' + always + '</b></span><span class="sep">·</span>' +
       '<span>정기 <b>' + annual + '</b></span>' +
-      (top && top.amountMax ? '<span class="sep">·</span><span class="max">최대 한도 <b>' + D.won(top.amountMax) + '원</b></span>' : '');
+      (top && top.amountMax ? '<span class="sep">·</span><span class="max">최대 한도 <b>' + wonShort(top.amountMax) + '원</b></span>' : '');
 
     const box = document.getElementById('list');
     if (!arr.length) {

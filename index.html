@@ -262,8 +262,15 @@ header.site{
 .head-menu a:hover{background:var(--teal-3);color:var(--teal)}
 .head-menu + .head-cta{margin-left:10px}
 @media(max-width:1080px){
-  .site-inner{height:auto;min-height:64px;flex-wrap:wrap;padding:6px 0}
-  .head-menu{flex-wrap:wrap;justify-content:flex-end}
+  .head-menu a{font-size:12.5px;padding:7px 8px}
+  .head-menu + .head-cta{margin-left:6px}
+}
+@media(max-width:900px){
+  .site-inner{height:auto;min-height:0;padding:8px 0 4px;flex-wrap:wrap;row-gap:0}
+  .head-menu{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .head-menu::-webkit-scrollbar{display:none}
+  .head-menu a{flex:0 0 auto;font-size:12.5px;padding:7px 9px}
+  .head-cta{display:none}
 }
 @media(max-width:720px){
   .head-menu a{font-size:12.5px;padding:7px 7px}

@@ -44,6 +44,9 @@
 .list{display:grid;gap:13px}
 .empty{padding:30px 10px;text-align:center;color:var(--ink-soft);font-size:14px}
 .miss{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--ink-soft);margin-top:10px}
+
+.tier{margin:18px 0 4px;font-size:13px;font-weight:900;color:#0C3B4A;letter-spacing:-.2px;border-left:4px solid #E8A33D;padding-left:9px;line-height:1.5}
+.tier:first-child{margin-top:0}
 </style>
 </head>
 <body>
@@ -199,6 +202,14 @@
     return true;
   }
 
+
+  function tierOf(p) { return p >= 5 ? 'a' : p >= 4 ? 'b' : 'c'; }
+  function tierTitle(t) {
+    return t === 'a' ? '① 먼저 확인 — 놓치기 매우 쉬운 돈'
+         : t === 'b' ? '② 이어서 확인 — 신청 한 번이면 되는 혜택'
+         : '③ 알아두면 좋은 혜택';
+  }
+
   function render() {
     document.getElementById('cnt').textContent = picked.size;
     const arr = DATA.items.filter(matched).slice().sort((a, b) => b.priority - a.priority || b.gainMax - a.gainMax);
@@ -216,7 +227,14 @@
       box.innerHTML = '<div class="empty">조건에 맞는 혜택이 없습니다. 선택을 줄이거나 검색어를 지워 보세요.</div>';
       return;
     }
-    box.innerHTML = arr.map((it, i) => card(it, i + 1)).join('');
+    let html = '', last = '', n = 0;
+    arr.forEach(it => {
+      const t = tierOf(it.priority);
+      if (t !== last) { html += '<div class="tier">' + tierTitle(t) + '</div>'; last = t; }
+      n += 1;
+      html += card(it, n);
+    });
+    box.innerHTML = html;
   }
 
   function priBadge(p) {

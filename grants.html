@@ -148,6 +148,7 @@ footer.site-footer b{color:#fff}
   .summary b{font-size:15px}
   .presets{gap:6px}.preset{font-size:12px;padding:7px 11px}
 }
+
 </style>
 </head>
 <body>
@@ -351,6 +352,12 @@ footer.site-footer b{color:#fff}
   });
 
   function esc(s) { return String(s == null ? '' : s).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c])); }
+  function wonShort(n) {
+    if (!n) return '—';
+    if (n >= 100000000) { const e = n / 100000000; return (Number.isInteger(e) ? e : e.toFixed(1)) + '억'; }
+    if (n >= 10000) { return Math.round(n / 10000).toLocaleString('ko-KR') + '만'; }
+    return D.won(n);
+  }
   function endDate(it) { return it.end ? new Date(it.end + 'T23:59:59') : null; }
   function days(it) {
     const e = endDate(it); if (!e) return null;

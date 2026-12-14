@@ -249,11 +249,11 @@ table.t tr.cannot td{color:#7B8C94}
       <div class="sec-head">
         <div class="sec-kicker">참고</div>
         <h2>참가 불가 · 원문 미확인</h2>
-        <p>대구광역시 또는 경북의 다른 시·군만 참가 가능한 공고와, 공고문에서 지역제한 문구를 확인하지 못한 건입니다. 대동기업(포항) 기준입니다. 추측 금액은 넣지 않았습니다.</p>
+        <p>지역제한이 대구광역시·다른 시·군이라 참가할 수 없는 공고와, 지역은 맞지만 공고문이 요구한 업종·세부품명·직접생산확인·영업허가를 대동기업이 보유하지 못한 공고, 공고문에서 지역제한 문구를 확인하지 못한 건입니다. 대동기업 보유 업종은 건물위생관리업(1162)·경비업(1164)·건물시설관리용역(1260)입니다.</p>
       </div>
       <div class="card" style="overflow-x:auto">
         <table class="t" id="noTable">
-          <thead><tr><th>마감</th><th>공고</th><th>기관</th><th class="num">기초금액</th><th class="num">낙찰하한율</th><th>지역제한</th></tr></thead>
+          <thead><tr><th>마감</th><th>공고</th><th>기관</th><th class="num">기초금액</th><th class="num">낙찰하한율</th><th>지역제한 · 불가 사유</th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
@@ -289,7 +289,7 @@ table.t tr.cannot td{color:#7B8C94}
   D.mountGate({
     formId: 'gateForm', inputId: 'gateInput', buttonId: 'gateBtn',
     msgId: 'gateMsg', gateId: 'gate', contentId: 'content',
-    dataUrl: 'data/purchase-bid.json?v=20261214b',
+    dataUrl: 'data/purchase-bid.json?v=20261215a',
     onReady(data) { DATA = data; init(); }
   });
 
@@ -312,20 +312,20 @@ table.t tr.cannot td{color:#7B8C94}
     document.getElementById('upd').textContent = DATA.updated;
     document.getElementById('listSub').textContent = DATA.scope + ' · ' + DATA.updated + ' 기준 · 금액은 부가세 포함입니다.';
     var hero = document.getElementById('heroSub');
-    if (hero) hero.innerHTML = '진행 중인 물품 공고 ' + Number(DATA.stats.collected).toLocaleString('ko-KR') + '건 중 대구·경북 지역제한 후보의 공고문 원문을 열어 참가자격을 확인하고, 공고별 낙찰하한율과 사정률로 투찰금액을 하나로 확정했습니다.';
+    if (hero) hero.innerHTML = '진행 중인 물품 공고 ' + Number(DATA.stats.collected).toLocaleString('ko-KR') + '건 중 대구·경북 지역제한 후보 ' + Number(DATA.stats.candidates).toLocaleString('ko-KR') + '건의 공고문 원문을 열어 지역제한과 업종·품목 요건을 확인하고, 통과한 공고만 낙찰하한율과 사정률로 투찰금액을 하나로 확정했습니다.';
 
     const s = DATA.stats;
     document.getElementById('kpi').innerHTML =
-      tile('참가 가능', s.ok, '건', '포항·경북 소재로 투찰 가능', false) +
-      tile('D-3 이내 마감', s.d3, '건', '참가 가능 공고 중', true) +
-      tile('추천가 확정', s.priced, '건', '낙찰하한율·사정률 반영', false) +
+      tile('참가 가능', s.ok, '건', '지역·업종 요건 모두 통과', false) +
+      tile('지역제한 통과', s.regionOk, '건', '대구·경북 안에서 참가 가능', false) +
+      tile('업종·품목 미달', s.qualNo, '건', '미보유 업종·세부품명이 필수', true) +
       tile('원문 확인', s.docChecked, '건', '공고문 참가자격 직접 확인', false);
 
     document.getElementById('quick').innerHTML =
-      qa('#list', '입찰 캘린더', '요일별 마감 건수와 D-day를 달력으로', s.ok) +
-      qa('#cards', '마감 임박', 'D-3 이내 참가 가능 공고만', s.d3) +
+      qa('#list', '입찰 목록', '지역·업종 요건까지 반영한 참가 가능 여부', s.candidates) +
+      qa('#cards', '참가 가능', '지역·업종 요건을 모두 통과한 공고', s.ok) +
       qa('#rates', '낙찰하한율 기준표', '물품 적격심사·소액수의 기준', '2026') +
-      qa('#no', '참가 불가 확인', '대구·타 시·군 제한 공고 구분', s.no);
+      qa('#no', '참가 불가 확인', '지역제한·업종 요건 사유별 정리', s.no);
 
     const regs = [...new Set(DATA.cards.map(c => c.region).filter(Boolean))].sort();
     const rs = document.getElementById('fRegion');
@@ -356,6 +356,7 @@ table.t tr.cannot td{color:#7B8C94}
       '<button class="pill on" data-st="">전체 <span class="n">' + DATA.cards.length + '</span></button>' +
       '<button class="pill" data-st="can">참가 가능 <span class="n">' + s.ok + '</span></button>' +
       '<button class="pill" data-st="priced">추천가 있음 <span class="n">' + s.priced + '</span></button>' +
+      '<button class="pill" data-st="qual">업종·품목 미달 <span class="n">' + s.qualNo + '</span></button>' +
       '<button class="pill" data-st="no">참가 불가 <span class="n">' + s.no + '</span></button>' +
       '<button class="pill" data-st="watch">관심 <span class="n" id="nWatch">' + watch().length + '</span></button>';
 
@@ -441,6 +442,7 @@ table.t tr.cannot td{color:#7B8C94}
     return arr.filter(c => {
       if (STATE === 'can') return c.ok;
       if (STATE === 'no') return !c.ok;
+      if (STATE === 'qual') return !c.ok && c.regionOk;
       if (STATE === 'priced') return !!c.rec;
       if (STATE === 'watch') return watch().indexOf(c.no) >= 0;
       return true;
@@ -511,6 +513,7 @@ table.t tr.cannot td{color:#7B8C94}
         '<span class="badge goods">물품</span>' +
         '<span class="badge region">' + esc(c.region || '지역 미확인') + '</span>' +
         '<span class="badge ' + (c.ok ? 'can' : 'no') + '">' + (c.ok ? '참가 가능' : '참가 불가') + '</span>' +
+        (c.regionOk && c.qual ? '<span class="badge no">업종·품목 미달</span>' : '') +
         '<span class="badge dday' + (dd.soon ? '' : ' calm') + '">' + md(c.deadline) + ' ' + c.deadline.slice(11) + ' · ' + dd.lab + '</span>' +
       '</div>' +
       '<div class="body">' +
@@ -534,6 +537,7 @@ table.t tr.cannot td{color:#7B8C94}
         (c.rec && c.estmethod === '복수예가'
           ? '<div class="basis">예정가가 기초금액보다 <b>낮게</b> 나오면 하한선 <b>' + won(c.floor) + '원</b>, 높게 나오면 <b>' + won(c.ceil) + '원</b>이 됩니다.</div>'
           : '') +
+        '<div class="basis"><b>' + (c.ok ? '참가자격' : '참가 불가 사유') + '</b> ' + esc(c.why || '공고문 참가자격 참조') + '</div>' +
         '<div class="basis"><b>지역제한</b> ' + esc(c.region) + ' · ' + (c.ev ? esc(c.ev) : '공고문 참가자격에서 확인(첨부 원문 참조)') + '</div>' +
         '<div class="foot">' +
           '<a class="p" href="' + c.g2b + '" target="_blank" rel="noopener">나라장터 원문 →</a>' +
@@ -551,7 +555,7 @@ table.t tr.cannot td{color:#7B8C94}
       '<tr class="cannot"><td style="white-space:nowrap">' + md(c.deadline) + ' ' + c.deadline.slice(11) + '</td>' +
       '<td>' + esc(c.title.slice(0, 46)) + '</td><td>' + esc(c.org.slice(0, 22)) + '</td>' +
       '<td class="num">' + won(c.base) + '</td><td class="num">' + (c.lower ? c.lower.toFixed(3) + '%' : '—') + '</td>' +
-      '<td><span class="tagno">' + esc(c.region) + '</span></td></tr>').join('') +
+      '<td><span class="tagno">' + esc((c.regionOk && c.qual ? c.qual : c.region).slice(0, 42)) + '</span></td></tr>').join('') +
       (arr.length > 60 ? '<tr><td colspan="6" style="color:#6B7E86">… 외 ' + (arr.length - 60) + '건은 목록 필터의 “참가 불가”에서 확인하세요.</td></tr>' : '') +
       un.slice(0, 40).map(c =>
         '<tr class="cannot"><td style="white-space:nowrap">' + md(c.deadline) + ' ' + c.deadline.slice(11) + '</td>' +

@@ -537,7 +537,7 @@ table.t tr.cannot td{color:#7B8C94}
         (c.rec && c.estmethod === '복수예가'
           ? '<div class="basis">예정가가 기초금액보다 <b>낮게</b> 나오면 하한선 <b>' + won(c.floor) + '원</b>, 높게 나오면 <b>' + won(c.ceil) + '원</b>이 됩니다.</div>'
           : '') +
-        '<div class="basis"><b>' + (c.ok ? '참가자격' : '참가 불가 사유') + '</b> ' + esc(c.why || '공고문 참가자격 참조') + '</div>' +
+        '<div class="basis"><b>' + (c.ok ? '업종·품목 요건' : '참가 불가 사유') + '</b> ' + esc(c.ok ? '공고문이 요구하는 업종·세부품명·직접생산·영업허가 제한 없음' : (c.why || '공고문 참가자격 참조')) + '</div>' +
         '<div class="basis"><b>지역제한</b> ' + esc(c.region) + ' · ' + (c.ev ? esc(c.ev) : '공고문 참가자격에서 확인(첨부 원문 참조)') + '</div>' +
         '<div class="foot">' +
           '<a class="p" href="' + c.g2b + '" target="_blank" rel="noopener">나라장터 원문 →</a>' +

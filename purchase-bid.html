@@ -262,7 +262,7 @@ table.t tr.cannot td{color:#7B8C94}
   D.mountGate({
     formId: 'gateForm', inputId: 'gateInput', buttonId: 'gateBtn',
     msgId: 'gateMsg', gateId: 'gate', contentId: 'content',
-    dataUrl: 'data/purchase-bid.json?v=20261215b',
+    dataUrl: 'data/purchase-bid.json?v=20261216a',
     onReady(data) { DATA = data; init(); }
   });
 
@@ -471,7 +471,7 @@ table.t tr.cannot td{color:#7B8C94}
 
   function card(c) {
     const dd = dday(c);
-    const spread = c.estmethod === '복수예가' ? (c.evpick ? '복수예가(' + c.evpick.replace('건','') + '/' + c.evn.replace('건','') + ')' : '복수예가') : c.estmethod;
+    const spread = c.estmethod === '복수예가' ? (c.evpick ? '복수예가(±' + (c.spread || 2) + '%, ' + c.evpick.replace('건','') + '/' + c.evn.replace('건','') + ')' : '복수예가(±' + (c.spread || 2) + '%)') : c.estmethod;
     return '<article class="bd can">' +
       '<div class="hd">' +
         '<span class="badge goods">물품</span>' +

@@ -149,7 +149,9 @@ footer.site b{color:var(--ink)}
 @media(max-width:860px){
   header.site .site-inner{height:auto;min-height:0;padding:8px 0 4px;flex-wrap:wrap;row-gap:0}
   header.site .brand{flex:0 0 auto}
-  header.site .brand-txt span{display:none}
+  /* 모바일에서도 결합 상호 표시 */
+  header.site .brand-txt{flex-direction:row;align-items:baseline;gap:4px}
+  header.site .brand-txt span{display:inline;font-size:10.5px}
   nav.menu{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;gap:2px;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   nav.menu::-webkit-scrollbar{display:none}
   nav.menu a{flex:0 0 auto;font-size:12.5px;padding:7px 9px}

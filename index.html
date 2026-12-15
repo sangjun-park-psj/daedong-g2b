@@ -772,7 +772,9 @@ footer.site .meta{margin-top:12px;line-height:1.7}
   header.site nav.head-menu::-webkit-scrollbar{display:none}
   header.site nav.head-menu a{flex:0 0 auto;font-size:12.5px;padding:7px 9px}
   header.site .head-cta{display:none!important}
-  header.site .brand-txt span{display:none}
+  /* 모바일에서도 결합 상호가 보이도록: (주)대동기업 + 공공입찰연구소 */
+  header.site .brand-txt{flex-direction:row;align-items:baseline;gap:4px}
+  header.site .brand-txt span{display:inline;font-size:10.5px;letter-spacing:0}
 }
 </style>
 </head>

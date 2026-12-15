@@ -21,8 +21,8 @@
 .kpi .k .sub{font-size:11.5px;color:var(--ink-soft);margin-top:3px}
 .kpi .k.hot .val{color:#B23A1E}
 /* quick tiles */
-.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-@media(max-width:860px){.quick{grid-template-columns:1fr 1fr}}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:860px){.quick{grid-template-columns:1fr}}
 .q{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;transition:.15s;position:relative;overflow:hidden}
 .q:hover{border-color:var(--teal-2);box-shadow:var(--shadow);transform:translateY(-1px)}
 .q .ic{width:34px;height:34px;border-radius:10px;background:var(--teal-3);color:var(--teal);display:grid;place-items:center;font-size:16px;font-weight:900;margin-bottom:9px}
@@ -30,7 +30,7 @@
 .q span{display:block;font-size:12px;color:var(--ink-soft);margin-top:3px;line-height:1.5}
 .q .cnt{position:absolute;top:14px;right:14px;font-size:12px;font-weight:900;color:var(--teal-2);background:var(--teal-3);border-radius:999px;padding:2px 8px}
 /* filter bar */
-.fbar{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 2px 10px rgba(12,59,74,.04);display:grid;grid-template-columns:1.4fr repeat(3,.8fr) auto;gap:9px;align-items:end}
+.fbar{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 2px 10px rgba(12,59,74,.04);display:grid;grid-template-columns:1.6fr repeat(2,.8fr) auto;gap:9px;align-items:end}
 @media(max-width:960px){.fbar{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.fbar{grid-template-columns:1fr}}
 .fbar label{display:block;font-size:11.5px;font-weight:800;color:var(--ink-soft);margin-bottom:4px}
@@ -105,8 +105,6 @@ table.t th,table.t td{border-bottom:1px solid var(--line);padding:9px 8px;text-a
 table.t th{font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--ink-soft);background:var(--paper-2)}
 table.t td.num{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 table.t tr.cannot td{color:#7B8C94}
-.tagcan{display:inline-block;font-size:10.5px;font-weight:900;border-radius:5px;padding:2px 6px;background:#E7F6EF;color:#12704F}
-.tagno{display:inline-block;font-size:10.5px;font-weight:900;border-radius:5px;padding:2px 6px;background:#FBEAE7;color:#A3331C}
 .empty{padding:26px;text-align:center;color:var(--ink-soft);font-size:14px;background:#fff;border:1px dashed var(--line);border-radius:14px}
 .foot-note{font-size:12px;color:var(--ink-soft);line-height:1.7;margin-top:10px}
 .linkcards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -135,7 +133,7 @@ table.t tr.cannot td{color:#7B8C94}
   <div class="wrap">
     <span class="eyebrow">인증 전용 · 나라장터 물품(구매) · 대구·경북 지역제한</span>
     <h1>대구·경북 물품 구매입찰 · 확정 추천 투찰금액</h1>
-    <p id="heroSub">진행 중인 물품 공고 중 대구·경북 지역제한 후보의 공고문 원문을 열어 참가자격을 확인하고, 공고별 낙찰하한율과 사정률로 투찰금액을 하나로 확정했습니다.</p>
+    <p id="heroSub">진행 중인 물품 공고 중 대구·경북 후보의 공고문 원문을 열어 참가자격을 확인하고, 대동기업이 실제로 참가할 수 있는 공고만 낙찰하한율과 사정률로 투찰금액을 확정했습니다.</p>
   </div>
 </section>
 
@@ -173,8 +171,8 @@ table.t tr.cannot td{color:#7B8C94}
   <section class="block alt" id="list">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-kicker">공고 목록 · 마감 임박순</div>
-        <h2>대구·경북 물품 공고와 확정 추천가</h2>
+        <div class="sec-kicker">참가 가능 공고 · 마감 임박순</div>
+        <h2>참가할 수 있는 공고와 확정 추천가</h2>
         <p id="listSub"></p>
       </div>
 
@@ -186,15 +184,6 @@ table.t tr.cannot td{color:#7B8C94}
         <div>
           <label for="fRegion">지역</label>
           <select id="fRegion"><option value="">지역 전체</option></select>
-        </div>
-        <div>
-          <label for="fState">참가</label>
-          <select id="fState">
-            <option value="">전체</option>
-            <option value="can">참가 가능</option>
-            <option value="no">참가 불가(지역·업종)</option>
-            <option value="priced">추천가 있음</option>
-          </select>
         </div>
         <div>
           <label for="fSort">정렬</label>
@@ -244,22 +233,6 @@ table.t tr.cannot td{color:#7B8C94}
     </div>
   </section>
 
-  <section class="block" id="no">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-kicker">참고</div>
-        <h2>참가 불가 · 원문 미확인</h2>
-        <p>지역제한이 대구광역시·다른 시·군이라 참가할 수 없는 공고와, 지역은 맞지만 공고문이 요구한 업종·세부품명·직접생산확인·영업허가를 대동기업이 보유하지 못한 공고, 공고문에서 지역제한 문구를 확인하지 못한 건입니다. 대동기업 보유 업종은 건물위생관리업(1162)·경비업(1164)·건물시설관리용역(1260)입니다.</p>
-      </div>
-      <div class="card" style="overflow-x:auto">
-        <table class="t" id="noTable">
-          <thead><tr><th>마감</th><th>공고</th><th>기관</th><th class="num">기초금액</th><th class="num">낙찰하한율</th><th>지역제한 · 불가 사유</th></tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
   <section class="block alt">
     <div class="wrap">
       <div class="sec-head">
@@ -289,7 +262,7 @@ table.t tr.cannot td{color:#7B8C94}
   D.mountGate({
     formId: 'gateForm', inputId: 'gateInput', buttonId: 'gateBtn',
     msgId: 'gateMsg', gateId: 'gate', contentId: 'content',
-    dataUrl: 'data/purchase-bid.json?v=20261215a',
+    dataUrl: 'data/purchase-bid.json?v=20261215b',
     onReady(data) { DATA = data; init(); }
   });
 
@@ -309,23 +282,23 @@ table.t tr.cannot td{color:#7B8C94}
   function won(n) { return n ? Number(n).toLocaleString('ko-KR') : '—'; }
 
   function init() {
+    DATA.cards = DATA.cards.filter(c => c.ok);
     document.getElementById('upd').textContent = DATA.updated;
     document.getElementById('listSub').textContent = DATA.scope + ' · ' + DATA.updated + ' 기준 · 금액은 부가세 포함입니다.';
     var hero = document.getElementById('heroSub');
-    if (hero) hero.innerHTML = '진행 중인 물품 공고 ' + Number(DATA.stats.collected).toLocaleString('ko-KR') + '건 중 대구·경북 지역제한 후보 ' + Number(DATA.stats.candidates).toLocaleString('ko-KR') + '건의 공고문 원문을 열어 지역제한과 업종·품목 요건을 확인하고, 통과한 공고만 낙찰하한율과 사정률로 투찰금액을 하나로 확정했습니다.';
+    if (hero) hero.innerHTML = '진행 중인 물품 공고 ' + Number(DATA.stats.collected).toLocaleString('ko-KR') + '건 중 대구·경북 후보 ' + Number(DATA.stats.candidates).toLocaleString('ko-KR') + '건의 공고문 원문을 열어 참가자격을 확인하고, 대동기업이 실제로 참가할 수 있는 공고만 낙찰하한율과 사정률로 투찰금액을 하나로 확정했습니다.';
 
     const s = DATA.stats;
     document.getElementById('kpi').innerHTML =
       tile('참가 가능', s.ok, '건', '지역·업종 요건 모두 통과', false) +
-      tile('지역제한 통과', s.regionOk, '건', '대구·경북 안에서 참가 가능', false) +
-      tile('업종·품목 미달', s.qualNo, '건', '미보유 업종·세부품명이 필수', true) +
+      tile('추천가 확정', s.priced, '건', '기초금액 × 사정률 × 하한율', false) +
+      tile('3일 내 마감', s.d3, '건', '참가 가능 공고 중 임박', true) +
       tile('원문 확인', s.docChecked, '건', '공고문 참가자격 직접 확인', false);
 
     document.getElementById('quick').innerHTML =
-      qa('#list', '입찰 목록', '지역·업종 요건까지 반영한 참가 가능 여부', s.candidates) +
-      qa('#cards', '참가 가능', '지역·업종 요건을 모두 통과한 공고', s.ok) +
+      qa('#list', '참가 가능 공고', '지역·업종 요건을 모두 통과한 공고와 확정 추천가', s.ok) +
       qa('#rates', '낙찰하한율 기준표', '물품 적격심사·소액수의 기준', '2026') +
-      qa('#no', '참가 불가 확인', '지역제한·업종 요건 사유별 정리', s.no);
+      qa('#links', '새 공고 조회', '나라장터 입찰공고·조달청 원문', DATA.links.length);
 
     const regs = [...new Set(DATA.cards.map(c => c.region).filter(Boolean))].sort();
     const rs = document.getElementById('fRegion');
@@ -354,26 +327,21 @@ table.t tr.cannot td{color:#7B8C94}
 
     document.getElementById('chips').innerHTML =
       '<button class="pill on" data-st="">전체 <span class="n">' + DATA.cards.length + '</span></button>' +
-      '<button class="pill" data-st="can">참가 가능 <span class="n">' + s.ok + '</span></button>' +
       '<button class="pill" data-st="priced">추천가 있음 <span class="n">' + s.priced + '</span></button>' +
-      '<button class="pill" data-st="qual">업종·품목 미달 <span class="n">' + s.qualNo + '</span></button>' +
-      '<button class="pill" data-st="no">참가 불가 <span class="n">' + s.no + '</span></button>' +
       '<button class="pill" data-st="watch">관심 <span class="n" id="nWatch">' + watch().length + '</span></button>';
 
     document.getElementById('chips').querySelectorAll('.pill').forEach(b => b.addEventListener('click', () => {
       document.querySelectorAll('#chips .pill').forEach(x => x.classList.remove('on'));
       b.classList.add('on');
       STATE = b.dataset.st;
-      document.getElementById('fState').value = STATE;
       PAGE = 1; renderCal(); render();
     }));
 
-    ['q','fRegion','fState','fSort'].forEach(id => {
+    ['q','fRegion','fSort'].forEach(id => {
       const el = document.getElementById(id);
       el.addEventListener(id === 'q' ? 'input' : 'change', () => {
         Q = document.getElementById('q').value.trim();
         REG = document.getElementById('fRegion').value;
-        STATE = document.getElementById('fState').value;
         SORT = document.getElementById('fSort').value;
         document.querySelectorAll('#chips .pill').forEach(x => x.classList.toggle('on', x.dataset.st === (STATE || '')));
         PAGE = 1; renderCal(); render();
@@ -382,7 +350,7 @@ table.t tr.cannot td{color:#7B8C94}
     document.getElementById('resetBtn').addEventListener('click', () => {
       Q = REG = STATE = ''; SORT = 'deadline'; DAY = ''; PAGE = 1;
       document.getElementById('q').value = ''; document.getElementById('fRegion').value = '';
-      document.getElementById('fState').value = ''; document.getElementById('fSort').value = 'deadline';
+      document.getElementById('fSort').value = 'deadline';
       document.querySelectorAll('#chips .pill').forEach((x, i) => x.classList.toggle('on', i === 0));
       renderCal(); render();
     });
@@ -403,7 +371,7 @@ table.t tr.cannot td{color:#7B8C94}
       }
     });
 
-    renderCal(); render(); renderNoTable();
+    renderCal(); render();
   }
 
   const WKEY = 'ddg_purchase_watch';
@@ -440,9 +408,6 @@ table.t tr.cannot td{color:#7B8C94}
   }
   function stateList(arr) {
     return arr.filter(c => {
-      if (STATE === 'can') return c.ok;
-      if (STATE === 'no') return !c.ok;
-      if (STATE === 'qual') return !c.ok && c.regionOk;
       if (STATE === 'priced') return !!c.rec;
       if (STATE === 'watch') return watch().indexOf(c.no) >= 0;
       return true;
@@ -492,7 +457,7 @@ table.t tr.cannot td{color:#7B8C94}
     const shown = arr.slice(0, PAGE * PER);
     document.getElementById('cards').innerHTML = shown.length
       ? shown.map(card).join('')
-      : '<div class="empty">조건에 맞는 공고가 없습니다. 검색어나 필터를 바꿔 보세요.</div>';
+      : '<div class="empty">지금은 대동기업이 참가할 수 있는 공고가 없습니다. 매일 07:00 갱신에서 새로 확인해 올립니다.</div>';
     const mb = document.getElementById('moreBtn');
     mb.style.display = arr.length > shown.length ? 'block' : 'none';
     mb.textContent = '더 보기 (' + shown.length + ' / ' + arr.length + '건)';
@@ -501,19 +466,18 @@ table.t tr.cannot td{color:#7B8C94}
       const a = document.getElementById('allDay');
       if (a) a.addEventListener('click', e => { e.preventDefault(); DAY = ''; PAGE = 1; renderCal(); render(); });
     } else {
-      document.getElementById('listSub').textContent = DATA.scope + ' · ' + DATA.updated + ' 기준 · 금액은 부가세 포함입니다.';
+      document.getElementById('listSub').textContent = DATA.scope + ' · ' + DATA.updated + ' 기준 · 참가 가능한 공고만 표시 · 금액은 부가세 포함입니다.';
     }
   }
 
   function card(c) {
     const dd = dday(c);
     const spread = c.estmethod === '복수예가' ? (c.evpick ? '복수예가(' + c.evpick.replace('건','') + '/' + c.evn.replace('건','') + ')' : '복수예가') : c.estmethod;
-    return '<article class="bd ' + (c.ok ? 'can' : 'no') + '">' +
+    return '<article class="bd can">' +
       '<div class="hd">' +
         '<span class="badge goods">물품</span>' +
         '<span class="badge region">' + esc(c.region || '지역 미확인') + '</span>' +
-        '<span class="badge ' + (c.ok ? 'can' : 'no') + '">' + (c.ok ? '참가 가능' : '참가 불가') + '</span>' +
-        (c.regionOk && c.qual ? '<span class="badge no">업종·품목 미달</span>' : '') +
+        '<span class="badge can">참가 가능</span>' +
         '<span class="badge dday' + (dd.soon ? '' : ' calm') + '">' + md(c.deadline) + ' ' + c.deadline.slice(11) + ' · ' + dd.lab + '</span>' +
       '</div>' +
       '<div class="body">' +
@@ -537,7 +501,7 @@ table.t tr.cannot td{color:#7B8C94}
         (c.rec && c.estmethod === '복수예가'
           ? '<div class="basis">예정가가 기초금액보다 <b>낮게</b> 나오면 하한선 <b>' + won(c.floor) + '원</b>, 높게 나오면 <b>' + won(c.ceil) + '원</b>이 됩니다.</div>'
           : '') +
-        '<div class="basis"><b>' + (c.ok ? '업종·품목 요건' : '참가 불가 사유') + '</b> ' + esc(c.ok ? '공고문이 요구하는 업종·세부품명·직접생산·영업허가 제한 없음' : (c.why || '공고문 참가자격 참조')) + '</div>' +
+        '<div class="basis"><b>참가자격</b> 공고문이 요구하는 업종·세부품명·직접생산·영업허가 제한 없음</div>' +
         '<div class="basis"><b>지역제한</b> ' + esc(c.region) + ' · ' + (c.ev ? esc(c.ev) : '공고문 참가자격에서 확인(첨부 원문 참조)') + '</div>' +
         '<div class="foot">' +
           '<a class="p" href="' + c.g2b + '" target="_blank" rel="noopener">나라장터 원문 →</a>' +
@@ -547,23 +511,6 @@ table.t tr.cannot td{color:#7B8C94}
     '</article>';
   }
 
-  function renderNoTable() {
-    const arr = DATA.cards.filter(c => !c.ok).sort((a, b) => a.deadline < b.deadline ? -1 : 1);
-    const un = (DATA.unverified || []).slice().sort((a, b) => a.deadline < b.deadline ? -1 : 1);
-    const tb = document.getElementById('noTable').querySelector('tbody');
-    tb.innerHTML = arr.slice(0, 60).map(c =>
-      '<tr class="cannot"><td style="white-space:nowrap">' + md(c.deadline) + ' ' + c.deadline.slice(11) + '</td>' +
-      '<td>' + esc(c.title.slice(0, 46)) + '</td><td>' + esc(c.org.slice(0, 22)) + '</td>' +
-      '<td class="num">' + won(c.base) + '</td><td class="num">' + (c.lower ? c.lower.toFixed(3) + '%' : '—') + '</td>' +
-      '<td><span class="tagno">' + esc((c.regionOk && c.qual ? c.qual : c.region).slice(0, 42)) + '</span></td></tr>').join('') +
-      (arr.length > 60 ? '<tr><td colspan="6" style="color:#6B7E86">… 외 ' + (arr.length - 60) + '건은 목록 필터의 “참가 불가”에서 확인하세요.</td></tr>' : '') +
-      un.slice(0, 40).map(c =>
-        '<tr class="cannot"><td style="white-space:nowrap">' + md(c.deadline) + ' ' + c.deadline.slice(11) + '</td>' +
-        '<td>' + esc(c.title.slice(0, 46)) + '</td><td>' + esc(c.org.slice(0, 22)) + '</td>' +
-        '<td class="num">' + won(c.base) + '</td><td class="num">' + (c.lower ? c.lower.toFixed(3) + '%' : '—') + '</td>' +
-        '<td><span class="tagno">원문 미확인</span></td></tr>').join('') +
-      (un.length > 40 ? '<tr><td colspan="6" style="color:#6B7E86">… 원문 미확인 ' + (un.length - 40) + '건은 공고문에서 지역제한 문구를 확인하지 못해 목록에서 제외했습니다.</td></tr>' : '');
-  }
 })();
 </script>
 </body>

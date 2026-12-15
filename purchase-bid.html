@@ -12,8 +12,8 @@
 :root{--ink:#12222B;--ink-soft:#41535D;--teal:#0C3B4A;--teal-2:#12566A;--teal-3:#E7F1F3;--amber:#E8A33D;--amber-soft:#FDF3E2;--paper:#fff;--paper-2:#F6F8F9;--line:#DEE5E8;--red:#C0392B;--green:#1E7B5B;--shadow:0 10px 30px rgba(12,59,74,.08);--max:1180px}
 .wrap{max-width:var(--max)}
 /* KPI strip */
-.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:-26px 0 0;position:relative;z-index:5}
-@media(max-width:860px){.kpi{grid-template-columns:1fr 1fr;margin-top:14px}}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:-26px 0 0;position:relative;z-index:5}
+@media(max-width:860px){.kpi{grid-template-columns:1fr;margin-top:14px}}
 .kpi .k{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
 .kpi .k .lab{font-size:12px;font-weight:800;color:var(--ink-soft);letter-spacing:.2px}
 .kpi .k .val{font-size:26px;font-weight:900;letter-spacing:-.8px;color:var(--teal);line-height:1.15;margin-top:2px}
@@ -292,8 +292,7 @@ table.t tr.cannot td{color:#7B8C94}
     document.getElementById('kpi').innerHTML =
       tile('참가 가능', s.ok, '건', '지역·업종 요건 모두 통과', false) +
       tile('추천가 확정', s.priced, '건', '기초금액 × 사정률 × 하한율', false) +
-      tile('3일 내 마감', s.d3, '건', '참가 가능 공고 중 임박', true) +
-      tile('원문 확인', s.docChecked, '건', '공고문 참가자격 직접 확인', false);
+      tile('3일 내 마감', s.d3, '건', '참가 가능 공고 중 임박', true);
 
     document.getElementById('quick').innerHTML =
       qa('#list', '참가 가능 공고', '지역·업종 요건을 모두 통과한 공고와 확정 추천가', s.ok) +
@@ -502,7 +501,7 @@ table.t tr.cannot td{color:#7B8C94}
           ? '<div class="basis">예정가가 기초금액보다 <b>낮게</b> 나오면 하한선 <b>' + won(c.floor) + '원</b>, 높게 나오면 <b>' + won(c.ceil) + '원</b>이 됩니다.</div>'
           : '') +
         '<div class="basis"><b>참가자격</b> 공고문이 요구하는 업종·세부품명·직접생산·영업허가 제한 없음</div>' +
-        '<div class="basis"><b>지역제한</b> ' + esc(c.region) + ' · ' + (c.ev ? esc(c.ev) : '공고문 참가자격에서 확인(첨부 원문 참조)') + '</div>' +
+        '<div class="basis"><b>지역제한</b> ' + esc(c.region) + (c.ev && c.ev !== '지역제한(' + c.region + ')' ? ' · ' + esc(c.ev) : '') + '</div>' +
         '<div class="foot">' +
           '<a class="p" href="' + c.g2b + '" target="_blank" rel="noopener">나라장터 원문 →</a>' +
           '<a href="' + c.jurl + '" target="_blank" rel="noopener">공고 상세·첨부</a>' +

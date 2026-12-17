@@ -15,8 +15,11 @@
   단일 HTML 파일 (외부 CDN·웹폰트 없이 동작)
   ------------------------------------------------------------
   · 자주 바꾸는 값은 아래 SITE_CONFIG 한 곳에서 수정합니다.
-  · 금액은 <section id="package"> 의 3단 선택지(.tiers)에 있습니다 — 0원 진단 / 1,000,000원 추천 패키지 /
-    프리미엄 별도 견적. 전화번호는 tel: 링크(상단·하단 CTA·각 카드)에 있습니다.
+  · 금액은 <section id="package"> 의 3단 선택지(.tiers)에 있습니다 — 0원 진단 / 초기 세팅비 0원·낙찰 시
+    성공보수 200만 원 추천 패키지 / 프리미엄 별도 견적. 전화번호는 tel: 링크(상단·하단 CTA·각 카드)에 있습니다.
+  · 2026-12-17: 성과형(성공보수) 모델로 개편 — 초기 세팅비 0원 · 낙찰 안 되면 0원 · 실제 낙찰 시 성공보수
+    200만 원(부가세 별도). 성과형 계약 조건(.terms) 블록 신설, 3단 카드 · 진행 순서 · FAQ · 법적 고지 수정,
+    계약서(DD-G2B-2026-001) 조건과 일치. sw v48 → v49.
   · 2026-12-08: 단일가 가격 박스를 3단 선택지 카드로 개편(11교시 미끼 효과), sw v15 → v17.
   · 2026-12-08: 13교시 마감선(월 3개사 집중 세팅 · 2027년 1분기 발주 대비 사전 접수)을 #package 아래에 추가, sw v17 → v18.
   · 2026-12-08: 14교시 지인 소개 우대(.referral)를 .deadline 바로 아래에 추가 — 동종 대표님·자문사 소개 시 소개사·신규사 양쪽 월간 공고 분석 추가 지원. sw v18 → v19.
@@ -39,9 +42,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="(주)대동기업 공공입찰연구소">
 
-<title>건물위생관리업 나라장터 입찰 첫 세팅 100만 원 | 대동기업 공공입찰연구소</title>
-<meta name="description" content="건물위생관리업·건물시설유지관리업 나라장터 입찰 첫 세팅을 100만 원 올인원으로 잡아 드립니다. 2006년 조달업체 등록 후 20년 넘게 매년 낙찰받은 대동기업 공공입찰연구소 대표가 조달청 입찰 자문·적격심사·투찰 준비를 직접 코칭합니다. 15분 무료 자격 진단.">
-<meta name="keywords" content="대동기업 공공입찰연구소, 공공입찰연구소, 건물위생관리업 나라장터, 건물시설유지관리업 입찰 컨설팅, 대동기업 나라장터, 공공입찰 첫 세팅, 조달청 입찰 자문, 나라장터 입찰 세팅, 나라장터 경쟁입찰참가자격, 건물위생관리업 1162, 적격심사, 청소용역 입찰, 시설관리 용역 입찰, 포항 나라장터, 대구경북 나라장터">
+<title>나라장터 입찰 첫 세팅 0원 · 낙찰 시 성공보수 200만 원 | 대동기업 공공입찰연구소</title>
+<meta name="description" content="초기 세팅비 0원, 낙찰되지 않으면 0원. 실제로 낙찰되어 공공기관과 계약하면 성공보수 200만 원(부가세 별도)만 받습니다. 1999년 설립·2006년 조달업체 등록 이후 20년 넘게 매년 낙찰받아 온 대동기업 공공입찰연구소 대표가 건물위생관리업·건물시설유지관리업 입찰 자격 세팅부터 첫 낙찰까지 직접 코칭합니다. 15분 무료 자격 진단.">
+<meta name="keywords" content="대동기업 공공입찰연구소, 공공입찰연구소, 건물위생관리업 나라장터, 건물시설유지관리업 입찰 컨설팅, 대동기업 나라장터, 공공입찰 첫 세팅, 조달청 입찰 자문, 나라장터 입찰 세팅, 나라장터 경쟁입찰참가자격, 건물위생관리업 1162, 적격심사, 청소용역 입찰, 시설관리 용역 입찰, 포항 나라장터, 대구경북 나라장터, 나라장터 입찰 무료 세팅, 낙찰 성공보수, 성과형 입찰 컨설팅, 정년 없는 평생 직장">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta name="author" content="(주)대동기업 공공입찰연구소">
 <meta name="google-site-verification" content="FE_GxrnO0ksI136RzCyYmPQtonTNvVFYFIijVWwTkmk">
@@ -49,8 +52,8 @@
 <meta name="geo.region" content="KR-47">
 <meta name="geo.placename" content="포항">
 <link rel="canonical" href="https://sangjun-park-psj.github.io/daedong-g2b/">
-<meta property="og:title" content="건물위생관리업 나라장터 입찰 첫 세팅 100만 원 | 대동기업 공공입찰연구소">
-<meta property="og:description" content="건물위생관리업·건물시설유지관리업 나라장터 입찰 첫 세팅을 100만 원 올인원으로. 2006년 조달업체 등록 후 20년 넘게 매년 낙찰받은 대동기업 공공입찰연구소 대표가 조달청 입찰 자문부터 첫 투찰까지 직접 코칭합니다.">
+<meta property="og:title" content="나라장터 입찰 첫 세팅 0원 · 낙찰 시 성공보수 200만 원 | 대동기업 공공입찰연구소">
+<meta property="og:description" content="초기 세팅비 0원, 낙찰되지 않으면 0원. 실제 낙찰로 공공기관과 계약하면 성공보수 200만 원(부가세 별도). 자격 세팅부터 첫 낙찰 코칭까지 대표가 직접 진행합니다.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="(주)대동기업 공공입찰연구소">
 <meta property="og:locale" content="ko_KR">
@@ -58,10 +61,10 @@
 <meta property="og:image" content="https://sangjun-park-psj.github.io/daedong-g2b/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="(주)대동기업 공공입찰연구소 — 건물위생관리업·건물시설유지관리업 나라장터 입찰 첫 세팅 100만 원">
+<meta property="og:image:alt" content="(주)대동기업 공공입찰연구소 — 나라장터 입찰 첫 세팅 0원, 낙찰 시 성공보수 200만 원">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="건물위생관리업 나라장터 입찰 첫 세팅 100만 원 | 대동기업 공공입찰연구소">
-<meta name="twitter:description" content="건물위생관리업·건물시설유지관리업 나라장터 입찰 첫 세팅 올인원 자문. 2006년부터 매년 낙찰, 15분 무료 자격 진단.">
+<meta name="twitter:title" content="나라장터 입찰 첫 세팅 0원 · 낙찰 시 성공보수 200만 원 | 대동기업 공공입찰연구소">
+<meta name="twitter:description" content="초기 세팅비 0원 · 낙찰 안 되면 0원 · 실제 낙찰 시 성공보수 200만 원. 15분 무료 자격 진단.">
 <meta name="twitter:image" content="https://sangjun-park-psj.github.io/daedong-g2b/og-image.png">
 <meta name="twitter:image:alt" content="(주)대동기업 공공입찰연구소 안내 페이지 공유 이미지">
 
@@ -83,7 +86,9 @@
       "taxID": "506-81-32412",
       "foundingDate": "1999-07-06",
       "founder": { "@type": "Person", "name": "박상준" },
-      "priceRange": "100만 원 (부가세 별도)",
+      "priceRange": "초기 세팅비 0원 · 실제 낙찰 시 성공보수 200만 원 (부가세 별도)",
+      "additionalType": "https://schema.org/Service",
+      "serviceType": "나라장터 공공입찰 입찰자격 세팅 및 첫 낙찰 코칭 (성과형)",
       "currenciesAccepted": "KRW",
       "address": {
         "@type": "PostalAddress",
@@ -114,8 +119,8 @@
       "@type": "WebPage",
       "@id": "https://sangjun-park-psj.github.io/daedong-g2b/#webpage",
       "url": "https://sangjun-park-psj.github.io/daedong-g2b/",
-      "name": "건물위생관리업 나라장터 입찰 첫 세팅 100만 원 | 대동기업 공공입찰연구소",
-      "description": "건물위생관리업·건물시설유지관리업 나라장터 입찰 첫 세팅을 100만 원 올인원으로 잡아 드립니다. 15분 무료 자격 진단.",
+      "name": "나라장터 입찰 첫 세팅 0원 · 낙찰 시 성공보수 200만 원 | 대동기업 공공입찰연구소",
+      "description": "초기 세팅비 0원, 낙찰되지 않으면 0원. 실제 낙찰 시 성공보수 200만 원(부가세 별도). 건물위생관리업·건물시설유지관리업 입찰 자격 세팅과 첫 낙찰 코칭. 15분 무료 자격 진단.",
       "inLanguage": "ko-KR",
       "about": { "@id": "https://sangjun-park-psj.github.io/daedong-g2b/#organization" },
       "publisher": { "@id": "https://sangjun-park-psj.github.io/daedong-g2b/#organization" }
@@ -126,10 +131,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "회사가 아직 작은데 100만 원을 쓸 가치가 있나요?",
+          "name": "초기 세팅비가 0원이면 정말 낙찰 전에는 돈을 안 내나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "첫 세팅을 한 번 제대로 해 두면 다음 공고부터는 직접 투찰할 수 있습니다. 반대로 등록이 어긋난 채로 몇 달을 보내면 그 사이 마감되는 공고를 그냥 흘려보내게 됩니다. 진단에서 참가 가능한 공고 범위가 좁다고 판단되면 계약을 권하지 않습니다."
+            "text": "네. 착수금·선불 컨설팅비·등록 대행비를 받지 않습니다. 실제로 낙찰되어 공공기관과 계약이 체결되면 성공보수 200만 원(부가세 별도)을 정산하고, 세팅 완료일부터 12개월 안에 낙찰·계약이 없으면 컨설팅 보수를 청구하지 않습니다. 대표님이 부담하시는 것은 공동인증서·보증보험 같은 법정 실비와 성실 투찰 예치금 10만 원(미낙찰 시 전액 환불)뿐입니다."
           }
         },
         {
@@ -301,7 +306,7 @@ header.site{
 }
 .hero h1 em{font-style:normal;color:var(--amber);white-space:nowrap;}
 .hero p.lead{font-size:17.5px;color:#D6E6EA;margin:0 0 26px;max-width:36em}
-/* 손실회피 훅 — 가격(100만 원)보다 먼저 보이는 자리 */
+/* 손실회피 훅 — 가격(성공보수 200만 원)보다 먼저 보이는 자리 */
 .loss-hook{
   margin:0 0 24px;padding:16px 19px 16px;max-width:37em;
   background:rgba(232,163,61,.10);border:1px solid rgba(232,163,61,.4);
@@ -447,7 +452,7 @@ section.alt{background:var(--paper-2)}
 #package{background:linear-gradient(180deg,#0C3B4A,#0A3240);color:#fff}
 #package .sec-kicker{color:#9FCFD8}
 #package .sec-head p{color:#C8DDE2}
-/* 앵커링 박스 — 100만 원 표보다 먼저 보이는 시장 규모 */
+/* 앵커링 박스 — 성공보수 200만 원 표보다 먼저 보이는 시장 규모 */
 .anchor-box{
   margin:0 0 26px;padding:20px 22px;border-radius:14px;
   background:rgba(232,163,61,.08);border:1px solid rgba(232,163,61,.34);
@@ -517,6 +522,21 @@ section.alt{background:var(--paper-2)}
   letter-spacing:-.2px;padding:5px 12px;border-radius:999px;
 }
 .tier--rec .cta-trust{margin-top:11px;font-size:12.5px;padding:9px 11px}
+/* 2026-12-17 — 성과형(성공보수) 계약 조건 */
+.terms{margin:4px 0 28px;border:1px solid rgba(255,255,255,.22);border-radius:16px;overflow:hidden;background:#fff;color:var(--ink);box-shadow:0 18px 44px rgba(0,0,0,.26)}
+.terms-head{padding:20px 24px;background:var(--paper-2);border-bottom:1px solid var(--line)}
+.terms-head b{display:block;font-size:18px;letter-spacing:-.5px;color:var(--teal)}
+.terms-head span{display:block;margin-top:5px;font-size:13px;line-height:1.6;color:var(--ink-soft)}
+.terms-row{display:grid;grid-template-columns:168px 1fr;gap:18px;padding:15px 24px;border-top:1px solid var(--line)}
+.terms-k{font-size:13.5px;font-weight:800;color:var(--teal);line-height:1.65}
+.terms-v{font-size:14px;line-height:1.72;color:var(--ink-soft);word-break:keep-all;overflow-wrap:anywhere}
+.terms-v b{color:var(--ink);font-weight:800}
+@media(max-width:720px){
+  .terms-row{grid-template-columns:1fr;gap:4px;padding:14px 16px}
+  .terms-head{padding:16px}
+  .terms-head b{font-size:16.5px}
+  .terms-v{font-size:13.5px}
+}
 /* 13교시 — 마감선(긴급성 + 한정 수량) */
 .deadline{
   display:flex;gap:14px;align-items:flex-start;margin:0 0 26px;
@@ -811,11 +831,10 @@ footer.site .meta{margin-top:12px;line-height:1.7}
   <div class="wrap hero-grid">
     <div>
       <span class="eyebrow">건물위생관리업 · 건물시설유지관리업 전문</span>
-      <h1>나라장터 첫 세팅,<br>1999년 설립 법인의<br><em>실전 방식</em>으로.</h1>
+      <h1>나라장터 첫 세팅,<br><em>돈은 낙찰된 뒤에</em> 받습니다.</h1>
       <p class="lead">
-        아버지 때부터 이어온 경비·건물위생관리 가업을 1999년 주식회사 대동기업으로 설립하고,
-        2006년 나라장터 조달업체 등록 이후 20년 넘게 한 해도 거르지 않고 매년 실제로 낙찰받아 온 대표가,
-        처음 입찰하는 사업자의 등록부터 첫 투찰까지 직접 잡아 드립니다.
+        초기 세팅비 <b>0원</b>, 낙찰되지 않으면 <b>0원</b>. 실제로 낙찰되어 공공기관과 계약하면 성공보수 <b>200만 원</b>(부가세 별도)만 받습니다.
+        아버지 때부터 이어온 경비·건물위생관리 가업을 1999년 주식회사 대동기업으로 설립하고, 2006년 나라장터 조달업체 등록 이후 매년 실제로 낙찰받아 온 대표가 처음 입찰하는 사업자의 등록부터 첫 낙찰까지 직접 잡아 드립니다.
       </p>
       <div class="loss-hook">
         <span class="lh-k">놓치는 쪽부터 보세요</span>
@@ -825,18 +844,18 @@ footer.site .meta{margin-top:12px;line-height:1.7}
       </div>
       <div class="hero-btns">
         <a class="btn btn-primary" href="tel:01032031347">15분 무료 자격 진단 받기</a>
-        <a class="btn btn-ghost" href="#package">100만 원 패키지 보기</a>
+        <a class="btn btn-ghost" href="#package">성과형 조건 보기</a>
       </div>
       <div class="cta-trust">
         <span class="ck">✓</span>
-        <span><b>15분 무료 자격 진단</b> · 상담 후 미진행 시 <b>비용 0원</b> · 2006년 조달등록, 실제 낙찰 실적 <b>5건(6.46억 원)</b> 보유한 대표가 직접 자문</span>
+        <span><b>초기 세팅비 0원</b> · <b>낙찰 안 되면 0원</b> · 실제 낙찰 시 성공보수 <b>200만 원</b>(부가세 별도) · 낙찰 실적 <b>5건(6.46억 원)</b> 보유한 대표가 직접 자문</span>
       </div>
-      <p class="hero-note">전화 010-3203-1347 · 진단은 무료, 세팅 계약은 자격이 맞을 때만 진행합니다.</p>
+      <p class="hero-note">전화 010-3203-1347 · 15분 진단은 무료, 세팅은 초기 0원 성과형 계약으로 진행합니다(자격이 맞을 때만).</p>
 
       <div class="stats">
-        <div class="stat"><b>1999</b><span>주식회사 대동기업 설립</span></div>
-        <div class="stat"><b>2006~</b><span>20년 넘게 매년 나라장터 낙찰</span></div>
-        <div class="stat"><b>100만 원</b><span>첫 세팅 패키지 기준가</span></div>
+        <div class="stat"><b>0원</b><span>초기 세팅비 · 착수금 없음</span></div>
+        <div class="stat"><b>200만 원</b><span>실제 낙찰 시 성공보수</span></div>
+        <div class="stat"><b>2006~</b><span>매년 나라장터 낙찰</span></div>
       </div>
     </div>
 
@@ -854,8 +873,8 @@ footer.site .meta{margin-top:12px;line-height:1.7}
         <b>27억 5,354만 원</b>
       </div>
       <div class="price-line">
-        <b>1,000,000원</b>
-        <span>부가세 별도 · 단일 패키지</span>
+        <b>0원</b>
+        <span>초기 세팅비 · 낙찰 시 성공보수 200만 원(부가세 별도)</span>
       </div>
     </aside>
   </div>
@@ -1050,16 +1069,16 @@ footer.site .meta{margin-top:12px;line-height:1.7}
   <div class="wrap">
     <div class="sec-head">
       <div class="sec-kicker">가격 · 3단 선택</div>
-      <h2>진단 0원 · 첫 세팅 100만 원 · 낙찰 동행 별도 견적</h2>
+      <h2>진단 0원 · 세팅 0원 · 낙찰되면 성공보수 200만 원</h2>
       <p>칸이 하나면 “할까 말까”를 고민하게 됩니다. 지금 단계에 맞는 칸을 고르시면 됩니다. 등록만 해 주는 곳이 아니라, 실제 투찰까지 되는 상태로 끝냅니다.</p>
     </div>
 
     <div class="anchor-box">
-      <div class="ab-k">100만 원을 쓰기 전에, 놓치는 쪽부터 보세요</div>
+      <div class="ab-k">세팅비를 쓰기 전에, 낙찰되면 얼마인지부터 보세요</div>
       <p>
         <b>2026년 12월 7일 하루.</b> 나라장터에 올라온 청소·시설관리 공고 5건의 금액만
         <b>1억 8,348만 원 ~ 10억 6,638만 원</b>, 합계 <b>27억 5,354만 원</b>입니다.
-        가장 작은 공고 한 건도 세팅비 100만 원의 <b>180배가 넘습니다.</b>
+        가장 작은 공고 한 건도 성공보수 200만 원의 <b>90배가 넘습니다.</b>
       </p>
       <p>
         첫 세팅을 몰라 1년을 흘려보내면, 그 1년 동안 매주 올라온 공고는 내 회사와 상관없이 마감됩니다.
@@ -1085,22 +1104,23 @@ footer.site .meta{margin-top:12px;line-height:1.7}
       </article>
 
       <article class="tier tier--rec">
-        <span class="tier-badge">추천 · 가장 많이 선택</span>
-        <span class="tier-tag">두 번째 단계</span>
-        <h3>나라장터 입찰 첫 세팅 패키지</h3>
-        <p class="tier-for">인증서·조달업체 등록·적격심사 서류 세팅 + 첫 한 달 실전 코칭</p>
-        <div class="tier-amt"><b>1,000,000</b><span>원</span></div>
-        <p class="tier-cond">부가세 별도 · 4항목 올인원 · 진단 후 계약</p>
+        <span class="tier-badge">추천 · 성과형</span>
+        <span class="tier-tag">평생직장 만들기</span>
+        <h3>나라장터 입찰 첫 세팅 + 첫 낙찰 코칭</h3>
+        <p class="tier-for">자격·인증서·적격심사 서류 세팅부터 실제 투찰 코칭까지. 낙찰 전에는 비용이 없습니다.</p>
+        <div class="tier-amt"><b>0</b><span>원 · 초기 세팅비</span></div>
+        <p class="tier-cond">낙찰 시 성공보수 <b>200만 원</b>(부가세 별도) · 성실 투찰 예치금 10만 원(미낙찰 시 전액 환불)</p>
         <ul>
           <li>입찰 가능한 상태로 <b>등록·업종코드 정비</b> 완료</li>
           <li><b>공동인증서·보안매체</b>까지 화면 단위로 세팅</li>
           <li><b>적격심사 서류 한 세트</b> + 참가 가능 공고 점수 계산</li>
-          <li>첫 한 달 <b>공고 분석·투찰 코칭 3~5건</b></li>
+          <li>공고 분석·투찰 코칭 <b>3~5건</b> · 낙찰 후 12개월 귀속</li>
+          <li>낙찰이 없으면 <b>컨설팅 보수 0원</b> — 예치금만 환불</li>
         </ul>
-        <a class="btn btn-dark" href="tel:01032031347">전화로 무료 진단 신청</a>
+        <a class="btn btn-dark" href="tel:01032031347">성과형 세팅 상담 신청</a>
         <div class="cta-trust cta-trust--light">
           <span class="ck">✓</span>
-          <span>상담 후 미진행 시 <b>비용 0원</b> · 낙찰 실적 <b>5건(6.46억 원)</b> 보유 대표가 직접 진행</span>
+          <span>초기 0원 · 낙찰 안 되면 0원 · 낙찰 실적 <b>5건(6.46억 원)</b> 보유 대표가 직접 진행</span>
         </div>
       </article>
 
@@ -1120,11 +1140,51 @@ footer.site .meta{margin-top:12px;line-height:1.7}
       </article>
     </div>
 
+    <div class="terms" role="note" aria-label="성과형 계약 조건">
+      <div class="terms-head">
+        <b>성과형 계약, 이렇게 정합니다</b>
+        <span>아래 조건은 그대로 서면 계약서(성과형 입찰컨설팅 계약서)에 담깁니다. 구두 약속이 아니라 문서로 남깁니다.</span>
+      </div>
+      <div class="terms-row">
+        <div class="terms-k">초기 세팅비</div>
+        <div class="terms-v"><b>0원</b> — 착수금·선불 컨설팅비·등록 대행비를 받지 않습니다.</div>
+      </div>
+      <div class="terms-row">
+        <div class="terms-k">낙찰되지 않으면</div>
+        <div class="terms-v"><b>0원</b> — 세팅 완료 후 12개월 안에 낙찰·계약이 없으면 컨설팅 보수를 청구하지 않습니다.</div>
+      </div>
+      <div class="terms-row">
+        <div class="terms-k">성공보수</div>
+        <div class="terms-v">실제 낙찰로 공공기관과 계약하면 <b>200만 원 정액</b>(부가세 별도). 누적 낙찰금액이 <b>3,000만 원 이상</b>이면 계약일로부터 14일 안에 지급합니다.</div>
+      </div>
+      <div class="terms-row">
+        <div class="terms-k">소액 낙찰이면</div>
+        <div class="terms-v">누적 3,000만 원에 못 미치면 <b>건별 낙찰금액의 10%</b>씩만 정산합니다. 800만 원 낙찰이면 80만 원, 합계 200만 원에 도달하면 완납입니다. 12개월이 끝날 때까지 200만 원에 미치지 못한 부분은 <b>청구하지 않습니다.</b></div>
+      </div>
+      <div class="terms-row">
+        <div class="terms-k">성실 투찰 예치금</div>
+        <div class="terms-v"><b>10만 원</b> — 낙찰되면 성공보수에서 차감하고, 6개월 성실 투찰에도 낙찰이 없으면 <b>전액 환불</b>합니다. 정당한 사유 없이 2개월 넘게 투찰하지 않으면 위약으로 정산하며, 해당 업종·지역 공고가 없던 기간은 방치로 보지 않습니다.</div>
+      </div>
+      <div class="terms-row">
+        <div class="terms-k">우회·단독 투찰</div>
+        <div class="terms-v">세팅 완료 후 <b>12개월 안에</b> 협의 없이 단독으로 투찰해 계약해도 성공보수 대상입니다. 확인은 나라장터에 공개되는 개찰·계약 데이터로만 합니다.</div>
+      </div>
+      <div class="terms-row">
+        <div class="terms-k">실비는 본인 부담</div>
+        <div class="terms-v">공동인증서·지문보안토큰·보증보험료·증명서 발급비 같은 법정 실비는 대표님 부담입니다. 성공보수에 포함되지 않습니다.</div>
+      </div>
+      <div class="terms-row">
+        <div class="terms-k">낙찰 보장은 없습니다</div>
+        <div class="terms-v">낙찰은 경쟁과 예정가격 추첨으로 결정됩니다. 저희는 <b>자격·서류·투찰 준비</b>를 책임지고, 결과를 약속하지 않습니다.</div>
+      </div>
+    </div>
+
     <div class="honest" role="note" aria-label="솔직한 안내">
       <span class="honest-ic" aria-hidden="true">!</span>
       <p>
         <span class="hn-k">솔직히 말씀드립니다</span>
         <b>낙찰 100% 보장은 하지 않습니다</b> — 입찰 첫 달엔 떨어질 수 있습니다.
+        그래서 세팅비를 미리 받지 않고, 실제 낙찰된 뒤에만 성공보수를 받습니다.
         대신 1999년 설립·2006년 조달등록 이래 매년 낙찰을 이어온 <b>실전 서류·자격 기준</b>을 그대로 잡아드리고,
         조건이 안 맞으면 시작 전에 솔직히 말씀드립니다.
       </p>
@@ -1149,7 +1209,7 @@ footer.site .meta{margin-top:12px;line-height:1.7}
     </div>
 
     <div class="pkg-detail">
-      <h3>추천 패키지(100만 원)에 들어가는 것 — 항목을 쪼개 팔지 않습니다</h3>
+      <h3>성과형 패키지(초기 세팅비 0원)에 들어가는 것 — 항목을 쪼개 팔지 않습니다</h3>
       <div class="pkg-list">
         <div class="pkg-item">
           <span class="n">1</span>
@@ -1189,8 +1249,8 @@ footer.site .meta{margin-top:12px;line-height:1.7}
   <div class="wrap">
     <div class="sec-head">
       <div class="sec-kicker">진행 순서</div>
-      <h2>15분 진단 → 계약 → 입찰 가능 상태</h2>
-      <p>세 단계뿐입니다. 진단에서 “안 된다”고 판정되면 거기서 끝납니다.</p>
+      <h2>15분 진단 → 성과형 계약 → 세팅·낙찰</h2>
+      <p>세 단계뿐입니다. 진단에서 “안 된다”고 판정되면 거기서 끝나고, 계약은 초기 0원으로 시작합니다.</p>
     </div>
 
     <div class="steps">
@@ -1202,15 +1262,15 @@ footer.site .meta{margin-top:12px;line-height:1.7}
       </div>
       <div class="step">
         <div class="no">2</div>
-        <h3>적합 판정 → 100만 원 세팅 계약</h3>
-        <p>참가 가능한 업종과 예상 공고 범위, 필요한 서류를 정리해 드리고 범위를 확정한 뒤 계약합니다. 세팅을 미루는 동안에도 마감되는 공고가 있다는 점만 기억하세요.</p>
-        <span class="t">1,000,000원</span>
+        <h3>적합 판정 → 성과형 계약(초기 0원)</h3>
+        <p>참가 가능한 업종과 예상 공고 범위, 필요한 서류를 정리해 드리고 계약서로 조건을 확정합니다. 초기 세팅비는 0원이고, 성실 투찰 예치금 10만 원만 맡기십니다.</p>
+        <span class="t">0원 · 예치금 10만 원</span>
       </div>
       <div class="step">
         <div class="no">3</div>
-        <h3>입찰 가능 상태 완성</h3>
-        <p>등록·인증서·서류 세트를 끝내고, 첫 1개월(또는 3~5건) 공고 분석과 투찰 코칭까지 진행합니다.</p>
-        <span class="t">1개월</span>
+        <h3>세팅 완료 → 첫 낙찰 코칭</h3>
+        <p>등록·인증서·서류 세트를 끝내고 공고 분석과 투찰 코칭 3~5건을 진행합니다. 낙찰로 계약이 체결되면 성공보수 200만 원(부가세 별도)을 정산합니다.</p>
+        <span class="t">낙찰 후 200만 원</span>
       </div>
     </div>
 
@@ -1403,12 +1463,59 @@ footer.site .meta{margin-top:12px;line-height:1.7}
     </div>
 
     <details class="faq">
-      <summary>회사가 아직 작은데 100만 원을 쓸 가치가 있나요?</summary>
-      <div class="a">첫 세팅을 한 번 제대로 해 두면 다음 공고부터는 직접 투찰할 수 있습니다. 반대로 등록이 어긋난 채로 몇 달을 보내면 그 사이 마감되는 공고를 그냥 흘려보내게 됩니다. 진단에서 참가 가능한 공고 범위가 좁다고 판단되면 계약을 권하지 않습니다.</div>
+      <summary>초기 세팅비가 0원이면 정말 낙찰 전에는 돈을 안 내나요?</summary>
+      <div class="a">
+        네. 착수금·선불 컨설팅비·등록 대행비를 받지 않습니다. 실제로 낙찰되어 공공기관과 <b>계약이 체결되면 성공보수 200만 원(부가세 별도)</b>을 정산하고,
+        세팅 완료일부터 <b>12개월 안에 낙찰·계약이 없으면 컨설팅 보수는 0원</b>입니다.
+        대표님이 부담하시는 것은 공동인증서·보증보험 같은 <b>법정 실비</b>와 <b>성실 투찰 예치금 10만 원</b>(미낙찰 시 전액 환불)뿐입니다.
+      </div>
+    </details>
+    <details class="faq">
+      <summary>성공보수 200만 원은 언제 내나요?</summary>
+      <div class="a">
+        <b>실제 낙찰되어 계약이 체결된 뒤에만</b> 청구합니다. 누적 낙찰금액이 <b>3,000만 원 이상</b>이면 그 계약일로부터 14일 안에 200만 원(부가세 별도)을 정산하고 세금계산서를 발행합니다.
+        개찰 1순위나 적격심사 통과만으로는 성과로 보지 않습니다 — 계약까지 가야 성과입니다.
+      </div>
+    </details>
+    <details class="faq">
+      <summary>첫 낙찰이 500만 원짜리 소액인데 200만 원을 내야 하나요?</summary>
+      <div class="a">
+        아닙니다. 누적 낙찰금액이 <b>3,000만 원에 미치지 않으면 그 건 낙찰금액의 10%만</b> 정산합니다(500만 원이면 50만 원).
+        합계 200만 원에 도달하면 완납이고, 12개월이 끝날 때까지 200만 원에 미치지 못한 부분은 <b>청구하지 않습니다.</b>
+        소액 낙찰을 여러 건따서 누적 3,000만 원을 넘기면 그 시점에 200만 원이 확정됩니다.
+      </div>
+    </details>
+    <details class="faq">
+      <summary>세팅만 받고 혼자 투찰하면 어떻게 되나요?</summary>
+      <div class="a">
+        세팅 완료일부터 <b>12개월 안에 협의 없이 단독 투찰</b>해 공공기관과 계약해도 성공보수 대상입니다. 확인은 나라장터에 공개되는 개찰·계약 데이터로만 하고, 12개월이 지나면 적용되지 않습니다.
+        반대로 저희와 상의하고 투찰하시면 공고 선별과 투찰가 점검을 계속 도와드리므로, 숨기실 이유가 없습니다.
+      </div>
+    </details>
+    <details class="faq">
+      <summary>예치금 10만 원은 왜 받나요?</summary>
+      <div class="a">
+        세팅만 받고 사라지는 일을 막기 위한 최소한의 장치입니다. 낙찰되면 성공보수에서 차감하고, <b>6개월 동안 성실하게 투찰했는데 낙찰이 없으면 전액 돌려드립니다.</b>
+        해당 업종·지역에 공고가 아예 없던 기간이나 천재지변·질병 같은 사유는 방치로 보지 않습니다.
+      </div>
+    </details>
+    <details class="faq">
+      <summary>공동인증서·보증보험 비용은 누가 내나요?</summary>
+      <div class="a">
+        <b>법정 실비는 대표님 부담</b>입니다. 공동인증서·지문보안토큰·입찰·계약보증보험료·증명서 발급비 등이고, 쓰기 전에 항목과 예상 금액을 먼저 알려드립니다.
+        200만 원 성공보수에 이 비용이 포함되지는 않습니다.
+      </div>
+    </details>
+    <details class="faq">
+      <summary>계약서를 쓰나요? 조건이 바뀔 수 있나요?</summary>
+      <div class="a">
+        서면 계약서로 진행합니다. 초기 0원 · 낙찰 시 성공보수 200만 원 · 소액 분할(10%) · 예치금 환불 · 12개월 귀속 조건이 모두 들어가고,
+        양쪽이 서명한 서면(전자문서 포함) 없이는 조건을 바꾸지 않습니다.
+      </div>
     </details>
     <details class="faq">
       <summary>낙찰을 보장해 주시나요?</summary>
-      <div class="a">보장하지 않습니다. 낙찰은 경쟁과 예정가격 추첨으로 결정되며, 어떤 자문도 결과를 보장할 수 없습니다. 저희가 하는 일은 참가 자격을 갖추고, 조건을 정확히 읽고, 떨어지지 않을 서류를 준비하는 것까지입니다.</div>
+      <div class="a">보장하지 않습니다. 낙찰은 경쟁과 예정가격 추첨으로 결정되며, 어떤 자문도 결과를 보장할 수 없습니다. 그래서 결과에 돈을 거는 구조로 바꿨습니다 — 낙찰 전에는 세팅비를 받지 않고, 실제 낙찰된 뒤에만 성공보수를 받습니다.</div>
     </details>
     <details class="faq">
       <summary>대리 투찰이나 대신 입찰해 주는 서비스인가요?</summary>
@@ -1479,7 +1586,7 @@ footer.site .meta{margin-top:12px;line-height:1.7}
       <a class="ch-card" href="tel:01032031347">
         <span class="ch-k">상담</span>
         <b>15분 무료 자격 진단 (0원)</b>
-        <span class="ch-d">평일 09:00~18:00 · 상담 후 미진행 시 비용 0원 · 세팅은 월 3개사 1:1</span>
+        <span class="ch-d">평일 09:00~18:00 · 초기 세팅비 0원 · 낙찰 안 되면 0원 · 세팅은 월 3개사 1:1</span>
         <em>010-3203-1347 →</em>
       </a>
     </div>
@@ -1492,8 +1599,9 @@ footer.site .meta{margin-top:12px;line-height:1.7}
     <div class="legal">
       <b>법적 고지</b>
       본 서비스는 조달청 규정을 준수하는 입찰 준비 세팅 및 실전 코칭 자문이며, 타인 명의 대리 투찰이나 낙찰 보장은 제공하지 않습니다.
+      초기 세팅비는 0원이고, 실제 낙찰로 공공기관과 계약이 체결된 경우에만 성공보수 200만 원(부가세 별도)을 청구합니다. 세부 조건은 성과형 입찰컨설팅 계약서로 확정합니다.
       모든 입찰은 사업자 본인 명의로 직접 진행하셔야 하며, 공고별 참가자격·과업 내용은 나라장터 공고 원문과 발주기관 안내가 기준입니다.
-      본 페이지의 금액·일정은 작성 시점(2026년 12월 7일) 기준 공개 정보이며, 이후 변경될 수 있습니다.
+      본 페이지의 금액·일정은 작성 시점(2026년 12월 17일) 기준 공개 정보이며, 이후 변경될 수 있습니다.
       <br><br>
       사업자 정보 : 주식회사 대동기업 · 대표 박상준 · 사업자등록번호 506-81-32412 · 경상북도 포항시 북구 칠성로 7-1, 201호(남빈동, 디자인상가)
     </div>
@@ -1510,7 +1618,7 @@ footer.site .meta{margin-top:12px;line-height:1.7}
       <a class="btn btn-primary" href="tel:01032031347">010-3203-1347 로 전화하기</a>
       <div class="cta-trust">
         <span class="ck">✓</span>
-        <span><b>15분 무료 자격 진단</b> · 상담 후 미진행 시 <b>비용 0원</b> · 2006년 조달등록, 실제 낙찰 실적 <b>5건(6.46억 원)</b> 보유한 대표가 직접 자문 · 세팅은 <b>월 3개사</b> 한정</span>
+        <span><b>15분 무료 자격 진단</b> · <b>초기 세팅비 0원</b> · 낙찰 안 되면 0원 · 실제 낙찰 시 성공보수 <b>200만 원</b>(부가세 별도) · 세팅은 <b>월 3개사</b> 한정</span>
       </div>
     </div>
     <div class="contact-card">

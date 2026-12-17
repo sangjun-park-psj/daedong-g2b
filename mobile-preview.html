@@ -14,7 +14,7 @@
 <figure><figcaption>① 첫 화면</figcaption><iframe id="f0" src="https://sangjun-park-psj.github.io/daedong-g2b/"></iframe></figure>
 <figure><figcaption>② 가격·성과형 카드</figcaption><iframe id="f1" src="https://sangjun-park-psj.github.io/daedong-g2b/"></iframe></figure>
 <figure><figcaption>③ 성과형 계약 조건</figcaption><iframe id="f2" src="https://sangjun-park-psj.github.io/daedong-g2b/"></iframe></figure>
-<figure><figcaption>④ FAQ</figcaption><iframe id="f3" src="https://sangjun-park-psj.github.io/daedong-g2b/#faq"></iframe></figure>
+<figure><figcaption>④ FAQ</figcaption><iframe id="f3" src="https://sangjun-park-psj.github.io/daedong-g2b/"></iframe></figure>
 <script>
   function jump(id, sel){
     var f = document.getElementById(id);
@@ -25,11 +25,11 @@
         if(el) f.contentWindow.scrollTo(0, el.getBoundingClientRect().top + f.contentWindow.scrollY - 8);
       }catch(e){}
     }
-    f.addEventListener('load', function(){ setTimeout(go, 500); });
+    f.addEventListener('load', function(){ setTimeout(go, 1400); });
   }
   jump('f1', '#package .tiers');
   jump('f2', '#package .terms');
-  jump('f3', '#faq');
+  jump('f3', 'details.faq');
 </script>
 </body>
 </html>

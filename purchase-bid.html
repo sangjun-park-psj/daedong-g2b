@@ -212,7 +212,7 @@ table.t tr.cannot td{color:#7B8C94}
       <div class="sec-head">
         <div class="sec-kicker">산출 근거</div>
         <h2>추천 투찰금액은 이렇게 나옵니다</h2>
-        <p>단순 계산기가 아닙니다. 공고문에 적힌 낙찰하한율과 예정가격 결정방법을 그대로 넣고, 사정률만 가정했습니다.</p>
+        <p>단순 계산기가 아닙니다. 공고문에 적힌 낙찰하한율과 예정가격 결정방법을 그대로 넣고, 사정률은 최근 개찰 분포(중앙값)로 잡았습니다.</p>
       </div>
       <div class="rule" id="rule"></div>
     </div>
@@ -264,7 +264,7 @@ table.t tr.cannot td{color:#7B8C94}
   D.mountGate({
     formId: 'gateForm', inputId: 'gateInput', buttonId: 'gateBtn',
     msgId: 'gateMsg', gateId: 'gate', contentId: 'content',
-    dataUrl: 'data/purchase-bid.json?v=20261221a',
+    dataUrl: 'data/purchase-bid.json?v=20261222a',
     onReady(data) { DATA = data; init(); }
   });
 
